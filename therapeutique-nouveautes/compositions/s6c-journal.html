@@ -1,0 +1,123 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .jn { position: absolute; left: 14px; right: 14px; display: flex; gap: 10px; }
+    .jn .av { width: 30px; height: 30px; font-size: 10.5px; }
+    .jn .bub { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 4px 14px 14px 14px; padding: 8px 12px; font-size: 13.5px; line-height: 1.35; color: #0f172a; }
+    .jn .bub small { display: block; font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 2px; }
+    .je { position: absolute; left: 18px; right: 14px; height: 26px; display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: #64748b; }
+    .je .ji { width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 10.5px; }
+    .drop { position: absolute; left: 14px; right: 14px; top: 12px; height: 86px; border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .drop i { font-size: 22px; color: #2563eb; } .drop b { font-size: 14px; } .drop small { font-size: 11.5px; color: #64748b; }
+    .frow { position: absolute; left: 14px; right: 14px; height: 56px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .frow .fti { position: absolute; left: 10px; top: 9px; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .frow b { position: absolute; left: 60px; top: 10px; font-size: 14px; font-weight: 600; }
+    .frow small { position: absolute; left: 60px; top: 30px; font-size: 11.5px; color: #64748b; }
+    .frow .dl { position: absolute; right: 16px; top: 20px; color: #94a3b8; font-size: 14px; }
+    .thumb { position: absolute; width: 176px; height: 96px; border-radius: 12px; object-fit: cover; }
+    .priv { position: absolute; left: 14px; right: 14px; top: 354px; height: 34px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .priv i { color: #16a34a; }
+    #s6c-pdf { width: 360px; height: 120px; display: flex; align-items: center; gap: 20px; padding: 0 24px; left: 140px; top: 1040px; }
+    #s6c-pdf .tile { width: 72px; height: 72px; border-radius: 18px; background: #fee2e2; color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 36px; }
+    #s6c-pdf b { font-size: 30px; font-weight: 800; }
+    #s6c-ph { left: 560px; top: 980px; width: 330px; height: 210px; padding: 10px; }
+    #s6c-ph img { width: 100%; height: 100%; object-fit: cover; border-radius: 18px; display: block; }
+    #s6c-t .seg { display: inline; }
+    #s6c-fl, #s6c-f1, #s6c-g1, #s6c-g2, #s6c-f2, #s6c-pv { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s6c" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s6c-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s6c-t"><span class="seg" id="s6c-w1">Notes ·</span> <span class="seg acc" id="s6c-w2">Documents ·</span><br /><span class="seg" id="s6c-w3">Images ·</span> <span class="seg acc" id="s6c-w4">Liens</span></div>
+    <div class="cam" id="s6c-cam"><div class="phone" id="s6c-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s6c-url">therapeutique.eu/membres/projet.php?id=12</span></div></div>
+      <div class="page" id="s6c-page">
+<div class="pj" id="s6c-pj">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="pj-h">
+            <div class="pj-back" id="s6c-back"><i class="fa-solid fa-arrow-left"></i>&nbsp; Projets</div>
+            <div class="pj-title">Mission dépistage 2027</div>
+            <div class="pj-st">
+              <span class="chip blue" id="s6c-c1"><i class="fa-solid fa-circle-play"></i> En cours</span>
+              <span class="chip orange" id="s6c-c2" style="opacity:0"><i class="fa-solid fa-pause"></i> Suspendu</span>
+              <span class="chip green" id="s6c-c3" style="opacity:0"><i class="fa-solid fa-circle-check"></i> Terminé</span>
+            </div>
+            <div class="pj-dates"><i class="fa-regular fa-calendar"></i>&nbsp; 15 janv. → 30 juin 2027</div>
+            <div class="pj-avs"><span class="av s">S</span><span class="av p">PL</span><span class="av i">ID</span><span class="n">3 participants</span></div>
+            <div class="pj-pl"><span>Avancement</span><span id="s6c-pct">33%</span></div>
+            <div class="bar pj-bar"><div id="s6c-bar" style="width:100%"></div></div>
+          </div>
+          <div class="pj-tabs">
+            <div class="pj-tab" id="s6c-tb1" style="left:0;color:#64748b"><i class="fa-solid fa-list-check"></i> Tâches <small>3</small></div>
+            <div class="pj-tab" id="s6c-tb2" style="left:130px;color:#1d4ed8"><i class="fa-regular fa-comment-dots"></i> Journal</div>
+            <div class="pj-tab" id="s6c-tb3" style="left:260px;color:#64748b"><i class="fa-regular fa-folder-open"></i> Fichiers <small>0</small></div>
+            <div class="pj-ul" id="s6c-ul" style="left:150px"></div>
+          </div>
+<div class="pj-body" id="s6c-jr">
+            <div class="pj-compose" style="border-style:solid"><i class="fa-regular fa-comment"></i> Écrire une note…<span style="margin-left:auto;width:28px;height:28px;border-radius:50%;background:#1d4ed8;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px"><i class="fa-solid fa-paper-plane"></i></span></div>
+            <div class="jn" id="s6c-j1" style="top:66px"><span class="av s">S</span><div class="bub"><small>Sarah · 09:12</small>Salle réservée pour le 12 mars.</div></div>
+            <div class="je" id="s6c-j2" style="top:136px"><span class="ji"><i class="fa-solid fa-user-plus"></i></span>Paul a rejoint le projet · 09:30</div>
+            <div class="jn" id="s6c-j3" style="top:174px"><span class="av i">ID</span><div class="bub"><small>Inès · 10:20</small>Budget relu : j'ai ajusté le poste impression.</div></div>
+            <div class="je" id="s6c-j4" style="top:262px"><span class="ji" style="background:#dcfce7;color:#16a34a"><i class="fa-solid fa-check"></i></span>Inès a terminé « Relire le budget »</div>
+          </div><div class="pj-body" id="s6c-fl">
+            <div class="drop" id="s6c-drop"><i class="fa-solid fa-cloud-arrow-up"></i><b>Glissez vos fichiers ici</b><small>ou parcourir · PDF, images, documents</small></div>
+            <div class="frow" id="s6c-f1" style="top:110px"><span class="fti" style="background:#fee2e2;color:#dc2626"><i class="fa-solid fa-file-pdf"></i></span><b>Budget_2027.pdf</b><small>248 Ko · Sarah · à l'instant</small><i class="fa-solid fa-download dl"></i></div>
+            <img class="thumb" id="s6c-g1" src="assets/img/photo_sante.jpg" style="left:14px;top:176px" alt="" />
+            <img class="thumb" id="s6c-g2" src="assets/img/photo_edu.jpg" style="left:200px;top:176px" alt="" />
+            <div class="frow" id="s6c-f2" style="top:284px"><span class="fti" style="background:#dcfce7;color:#15803d"><i class="fa-brands fa-google-drive"></i></span><b>Dossier Drive · Affiches</b><small>Lien · drive.google.com</small><i class="fa-solid fa-arrow-up-right-from-square dl"></i></div>
+            <div class="priv" id="s6c-pv"><i class="fa-solid fa-lock"></i> Visible uniquement par les participants du projet</div>
+          </div></div>
+      </div>
+
+      <div class="cursor" id="s6c-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+    <div class="callout" id="s6c-pdf"><div class="tile"><i class="fa-solid fa-file-pdf"></i></div><b>Budget_2027.pdf</b></div>
+    <div class="callout" id="s6c-ph"><img src="assets/img/photo_sante.jpg" alt="" /></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cam = $("s6c-cam"), cur = $("s6c-cur");
+      gsap.set(cam, { transformOrigin: "0 0" });
+      gsap.set("#s6c-bar", { scaleX: 0.33 });
+      tl.fromTo("#s6c-tb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      TH.titleIn(tl, $("s6c-w1"), 0.2);
+      TH.titleIn(tl, $("s6c-w2"), 2.75);
+      TH.titleIn(tl, $("s6c-w3"), 3.6);
+      TH.titleIn(tl, $("s6c-w4"), 4.35);
+      // journal
+      tl.fromTo("#s6c-jr .pj-compose", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.3);
+      ["#s6c-j1", "#s6c-j2", "#s6c-j3", "#s6c-j4"].forEach(function (s, i) {
+        tl.fromTo(s, { opacity: 0, y: 18, scale: 0.96 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "expo.out" }, 0.6 + i * 0.35);
+      });
+      // files
+      TH.cursorIn(tl, cur, 330, 720, 326, 352, 1.95, 0.55);
+      TH.click(tl, cur, 2.55, "#s6c-tb3");
+      tl.to("#s6c-tb2", { color: "#64748b", duration: 0.15 }, 2.62);
+      tl.to("#s6c-tb3", { color: "#1d4ed8", duration: 0.15 }, 2.62);
+      tl.fromTo("#s6c-ul", { x: 0 }, { x: 130, duration: 0.35, ease: "power3.inOut" }, 2.62);
+      tl.to("#s6c-jr", { opacity: 0, duration: 0.2 }, 2.62);
+      tl.to("#s6c-fl", { opacity: 1, duration: 0.01 }, 2.8);
+      tl.fromTo("#s6c-drop", { opacity: 0, scale: 0.96 }, { opacity: 1, scale: 1, duration: 0.35, ease: "expo.out" }, 2.8);
+      TH.cursorOut(tl, cur, 2.75);
+      tl.fromTo("#s6c-pdf", { opacity: 0, x: -620, y: -120, rotation: -8 }, { opacity: 1, x: 0, y: 0, rotation: -3, duration: 0.6, ease: "expo.out" }, 2.95);
+      tl.fromTo("#s6c-ph", { opacity: 0, x: 620, y: -160, rotation: 9 }, { opacity: 1, x: 0, y: 0, rotation: 4, duration: 0.6, ease: "expo.out" }, 3.15);
+      tl.to("#s6c-drop", { backgroundColor: "#dbeafe", borderColor: "#2563eb", duration: 0.2 }, 3.5);
+      tl.to("#s6c-pdf", { x: 40, y: 100, scale: 0.25, opacity: 0, duration: 0.3, ease: "power3.in" }, 3.65);
+      tl.to("#s6c-ph", { x: -180, y: 110, scale: 0.25, opacity: 0, duration: 0.3, ease: "power3.in" }, 3.75);
+      tl.to("#s6c-drop", { backgroundColor: "#eff6ff", borderColor: "#93c5fd", duration: 0.3 }, 4.1);
+      tl.fromTo("#s6c-f1", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 3.95);
+      tl.fromTo("#s6c-g1", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 4.1);
+      tl.fromTo("#s6c-g2", { opacity: 0, scale: 0.8 }, { opacity: 1, scale: 1, duration: 0.4, ease: "expo.out" }, 4.22);
+      tl.fromTo("#s6c-f2", { opacity: 0, y: -14 }, { opacity: 1, y: 0, duration: 0.4, ease: "expo.out" }, 4.55);
+      TH.cam(tl, cam, 195, 680, 1.5, 540, 1230, 5.0, 0.65);
+      tl.fromTo("#s6c-pv", { opacity: 0, scale: 0.9 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(2)" }, 5.4);
+      TH.camReset(tl, cam, 7.1, 0.6);
+      TH.titleOut(tl, $("s6c-t"), 7.9);
+      window.__timelines["s6c"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s3-bg { position: absolute; inset: 0; background: linear-gradient(150deg,#0f172a 0%,#1e3a8a 55%,#1e40af 80%,#0f172a 100%); }
+    #s3-login { position: absolute; inset: 0; }
+    #s3-logo { position: absolute; left: 158px; top: 18px; width: 74px; height: 77px; object-fit: contain; }
+    #s3-brand { position: absolute; left: 0; right: 0; top: 102px; text-align: center; color: #fff; font-size: 23px; font-weight: 800; letter-spacing: -0.01em; }
+    #s3-espace { position: absolute; left: 0; right: 0; top: 134px; text-align: center; color: #93c5fd; font-size: 15px; font-weight: 500; }
+    #s3-card { position: absolute; left: 14px; top: 172px; width: 362px; height: 378px; border-radius: 18px; background: #fff; padding: 26px 24px; overflow: hidden; }
+    .s3-strip { position: absolute; left: 0; right: 0; top: 0; height: 4px; background: linear-gradient(90deg,#1e3a8a,#2563eb 50%,#dc2626); }
+    #s3-btn { position: absolute; left: 24px; right: 24px; top: 306px; height: 44px; background: linear-gradient(90deg,#1e40af,#1d4ed8); box-shadow: 0 8px 18px rgba(29,78,216,.3); font-size: 15px; }
+    #s3-back { position: absolute; left: 0; right: 0; top: 568px; text-align: center; color: #94a3b8; font-size: 13.5px; }
+    .caret { display: inline-block; width: 1.5px; height: 18px; background: #1d4ed8; margin-left: 1px; opacity: 0; }
+    #s3-dash { position: absolute; inset: 0; background: #f1f5f9; }
+    #s3-chip { left: 230px; top: 1530px; width: 620px; height: 92px; border-radius: 46px; display: flex; align-items: center; justify-content: center; gap: 16px; font-size: 38px; font-weight: 800; }
+    #s3-chip i { color: #1d4ed8; font-size: 34px; }
+    #s3-lines { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; z-index: 29; overflow: visible; }
+    .s3-c { top: 1696px; width: 430px; height: 150px; display: flex; align-items: center; gap: 22px; padding: 0 28px; }
+    #s3-cl { left: 80px; } #s3-cr { left: 570px; }
+    .s3-c .tile { width: 84px; height: 84px; border-radius: 22px; background: #dbeafe; color: #1d4ed8; display: flex; align-items: center; justify-content: center; font-size: 40px; flex: none; }
+    .s3-c b { display: block; font-size: 34px; font-weight: 800; letter-spacing: -0.01em; }
+    .s3-c span { display: block; font-size: 25px; color: #64748b; margin-top: 4px; font-weight: 500; }
+    .s3-ok { position: absolute; right: -14px; top: -14px; width: 52px; height: 52px; border-radius: 50%; background: #16a34a; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 26px; box-shadow: 0 0 0 5px #fff; }
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s3-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s3-t1">Votre adresse pro =<br /><span class="acc">votre identifiant</span></div>
+    <div class="title" data-layout-allow-overlap id="s3-t2"><span class="acc">Un seul</span> mot de passe pour le site et la boîte mail</div>
+    <div class="cam" id="s3-cam"><div class="phone" id="s3-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s3-url">therapeutique.eu/membres/login.php</span></div></div>
+      <div class="page" id="s3-page">
+        <div id="s3-bg"></div>
+        <div id="s3-login">
+          <img id="s3-logo" src="assets/img/logo_blanc.png" alt="" />
+          <div id="s3-brand">Thérapeutique Europe</div>
+          <div id="s3-espace">Espace Membre</div>
+          <div id="s3-card">
+            <div class="s3-strip"></div>
+            <div style="font-size:21px;font-weight:700">Connexion</div>
+            <div style="font-size:13.5px;color:#64748b;margin-top:4px;line-height:1.4">Entrez vos identifiants pour accéder à votre espace.</div>
+            <div class="lbl" style="margin-top:16px">Adresse e-mail</div>
+            <div class="input" id="s3-email"><span class="ph" id="s3-email-ph">votre@email.com</span><span id="s3-email-t"></span><span class="caret" id="s3-caret1"></span></div>
+            <div class="lbl" style="margin-top:14px">Mot de passe</div>
+            <div class="input" id="s3-pwd"><span id="s3-pwd-t" style="letter-spacing:2px;font-size:16px"></span><i class="fa-solid fa-eye" style="position:absolute;right:14px;top:14px;color:#94a3b8"></i></div>
+            <div class="btn" id="s3-btn"><i class="fa-solid fa-arrow-right-to-bracket"></i><span id="s3-btn-t">Se connecter</span></div>
+          </div>
+          <div id="s3-back"><i class="fa-solid fa-arrow-left"></i> Retour au site public</div>
+        </div>
+        <div id="s3-dash">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="mtop"><h1>Tableau de bord</h1><p>Bonjour, <span class="hl">Sarah</span> <i class="fa-solid fa-hand" style="color:#f59e0b"></i></p>
+            <div class="row" style="gap:10px;margin-top:12px"><span class="btn ghost"><i class="fa-solid fa-plus" style="color:#1d4ed8"></i>Nouveau projet</span><span class="btn"><i class="fa-solid fa-cloud-arrow-up"></i>Déposer un document</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="cursor" id="s3-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+    <svg id="s3-lines" viewBox="0 0 1080 1920"><path id="s3-l1" d="M540 1622 C540 1660 300 1660 300 1700" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/><path id="s3-l2" d="M540 1622 C540 1660 780 1660 780 1700" fill="none" stroke="#1d4ed8" stroke-width="6" stroke-linecap="round"/></svg>
+    <div class="callout" id="s3-chip"><i class="fa-solid fa-at"></i>sarah@therapeutique.eu</div>
+    <div class="callout s3-c" id="s3-cl"><div class="tile"><i class="fa-solid fa-globe"></i></div><div><b>Espace membre</b><span>therapeutique.eu</span></div><div class="s3-ok" id="s3-okl"><i class="fa-solid fa-check"></i></div></div>
+    <div class="callout s3-c" id="s3-cr"><div class="tile"><i class="fa-solid fa-envelope"></i></div><div><b>Boîte mail</b><span>Webmail pro</span></div><div class="s3-ok" id="s3-okr"><i class="fa-solid fa-check"></i></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cur = $("s3-cur");
+      // page builds
+      tl.fromTo(["#s3-logo", "#s3-brand", "#s3-espace"], { opacity: 0, y: -10 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.08 }, 0.05);
+      tl.fromTo("#s3-card", { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 0.25);
+      tl.fromTo("#s3-back", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 0.6);
+      gsap.set("#s3-dash", { x: 390 });
+      // email
+      TH.cursorIn(tl, cur, 330, 820, 220, 268, 0.9, 0.6);
+      TH.click(tl, cur, 1.5);
+      tl.set("#s3-email", { attr: { class: "input focus" } }, 1.55);
+      tl.set("#s3-email-ph", { display: "none" }, 1.6);
+      tl.fromTo("#s3-caret1", { opacity: 0 }, { opacity: 1, duration: 0.01 }, 1.6);
+      TH.type(tl, $("s3-email-t"), "sarah@therapeutique.eu", 1.65, 1.35);
+      tl.to(cur, { x: 300, y: 330, opacity: 0, duration: 0.4, ease: "power2.out" }, 2.0);
+      TH.titleIn(tl, $("s3-t1"), 2.4);
+      tl.fromTo("#s3-tb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 2.3);
+      // email lifts out -> two destinations
+      tl.fromTo("#s3-chip", { opacity: 0, y: -330, scale: 0.55 }, { opacity: 1, y: 0, scale: 1, duration: 0.6, ease: "expo.out" }, 3.15);
+      tl.fromTo(["#s3-l1", "#s3-l2"], { strokeDasharray: 400, strokeDashoffset: 400 }, { strokeDashoffset: 0, duration: 0.45, ease: "power2.inOut" }, 3.55);
+      tl.fromTo("#s3-cl", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 3.85);
+      tl.fromTo("#s3-cr", { opacity: 0, y: 30, scale: 0.9 }, { opacity: 1, y: 0, scale: 1, duration: 0.5, ease: "expo.out" }, 4.0);
+      tl.to("#s3-back", { opacity: 0, duration: 0.2 }, 3.1);
+      // password
+      TH.titleOut(tl, $("s3-t1"), 5.2);
+      TH.titleIn(tl, $("s3-t2"), 5.55);
+      tl.set("#s3-email", { attr: { class: "input" } }, 5.3);
+      tl.set("#s3-caret1", { opacity: 0 }, 5.3);
+      tl.set("#s3-pwd", { attr: { class: "input focus" } }, 5.35);
+      TH.type(tl, $("s3-pwd-t"), "••••••••••••", 5.5, 0.9);
+      tl.to(["#s3-l1", "#s3-l2"], { stroke: "#16a34a", duration: 0.3 }, 6.55);
+      tl.fromTo("#s3-okl", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 6.6);
+      tl.fromTo("#s3-okr", { scale: 0, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.35, ease: "back.out(2.2)" }, 6.75);
+      // diagram leaves, log in
+      tl.to(["#s3-chip", "#s3-cl", "#s3-cr", "#s3-lines"], { opacity: 0, y: 40, filter: "blur(6px)", duration: 0.3, ease: "power2.in", stagger: 0.03 }, 8.5);
+      tl.set("#s3-pwd", { attr: { class: "input" } }, 8.7);
+      TH.cursorIn(tl, cur, 330, 760, 190, 418, 8.6, 0.55);
+      TH.click(tl, cur, 9.25, "#s3-btn");
+      TH.swap(tl, document.querySelector("#s3-btn-t"), document.querySelector("#s3-btn-t").textContent, "Connexion…", 9.35);
+      TH.cursorOut(tl, cur, 9.5);
+      TH.titleOut(tl, $("s3-t2"), 9.3);
+      tl.to("#s3-tb", { opacity: 0, duration: 0.3 }, 9.6);
+      tl.to("#s3-login", { x: -390, duration: 0.6, ease: "power3.inOut" }, 9.75);
+      tl.to("#s3-dash", { x: 0, duration: 0.6, ease: "power3.inOut" }, 9.75);
+      TH.swap(tl, document.querySelector("#s3-url"), document.querySelector("#s3-url").textContent, "therapeutique.eu/membres/index.php", 9.85);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>

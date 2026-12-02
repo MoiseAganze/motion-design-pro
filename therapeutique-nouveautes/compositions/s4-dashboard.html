@@ -1,0 +1,118 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s4-wm { position: absolute; left: 14px; top: 146px; width: 362px; height: 200px; border-radius: 18px; overflow: hidden;
+      background: linear-gradient(135deg,#1e3a8a 0%,#1d4ed8 60%,#2563eb 100%); color: #fff; box-shadow: 0 10px 24px rgba(29,78,216,.28); }
+    #s4-wm .dc { position: absolute; border-radius: 50%; background: rgba(255,255,255,.08); }
+    #s4-wm-ic { position: absolute; left: 18px; top: 16px; width: 46px; height: 46px; border-radius: 12px; background: rgba(255,255,255,.16); display: flex; align-items: center; justify-content: center; font-size: 21px; }
+    #s4-wm-l { position: absolute; left: 18px; top: 74px; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; color: #bfdbfe; }
+    #s4-wm-e { position: absolute; left: 18px; top: 91px; font-size: 19px; font-weight: 800; }
+    #s4-wm-s { position: absolute; left: 18px; top: 120px; font-size: 12px; color: #dbeafe; }
+    #s4-wm-b { position: absolute; left: 18px; right: 18px; top: 146px; height: 38px; border-radius: 10px; background: #fff; color: #1e40af; font-weight: 700; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    #s4-tk { position: absolute; left: 14px; top: 360px; width: 362px; height: 150px; }
+    .s4-tr { position: relative; height: 46px; margin: 0 16px; border-top: 1px solid #f1f5f9; display: flex; align-items: center; gap: 12px; }
+    .s4-tr .cb { width: 18px; height: 18px; border-radius: 5px; border: 2px solid #cbd5e1; flex: none; }
+    .s4-tr b { display: block; font-size: 14px; font-weight: 600; }
+    .s4-tr small { display: block; font-size: 11.5px; color: #64748b; margin-top: 1px; }
+    .s4-due { position: absolute; right: 0; top: 12px; }
+    #s4-st { position: absolute; left: 14px; top: 524px; width: 362px; height: 162px; }
+    .s4-tile { position: absolute; width: 176px; height: 76px; }
+    #s4-st1 { left: 0; top: 0; } #s4-st2 { left: 186px; top: 0; } #s4-st3 { left: 0; top: 86px; } #s4-st4 { left: 186px; top: 86px; }
+    .s4-tile .ti { position: absolute; left: 12px; top: 18px; width: 40px; height: 40px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .s4-tile b { position: absolute; left: 62px; top: 12px; font-size: 21px; font-weight: 800; }
+    .s4-tile small { position: absolute; left: 62px; top: 42px; font-size: 12px; color: #64748b; }
+    #s4-pj { position: absolute; left: 14px; top: 700px; width: 362px; height: 178px; }
+    .s4-pr { padding: 10px 16px; border-top: 1px solid #f1f5f9; }
+    .s4-pr b { font-size: 14px; } .s4-pr span { font-size: 12.5px; font-weight: 700; color: #334155; }
+    .s4-pr .bar { margin: 8px 0 6px; } .s4-pr small { font-size: 11.5px; color: #64748b; }
+    #s4-load { position: absolute; inset: 0; background: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; color: #64748b; font-size: 14px; }
+    #s4-load i { font-size: 34px; color: #1d4ed8; }
+  </style>
+  <div id="root" data-composition-id="s4" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s4-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s4-t">Tout l'essentiel,<br /><span class="acc">dès la connexion</span></div>
+    <div class="cam" id="s4-cam"><div class="phone" id="s4-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s4-url">therapeutique.eu/membres/index.php</span></div></div>
+      <div class="page" id="s4-page">
+<div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+        <div class="scroll" id="s4-sc" style="top:56px;height:960px">
+          <div class="mtop" style="height:132px"><h1>Tableau de bord</h1><p>Bonjour, <span class="hl">Sarah</span> <i class="fa-solid fa-hand" style="color:#f59e0b"></i></p>
+            <div class="row" style="gap:10px;margin-top:12px"><span class="btn ghost"><i class="fa-solid fa-plus" style="color:#1d4ed8"></i>Nouveau projet</span><span class="btn"><i class="fa-solid fa-cloud-arrow-up"></i>Déposer un document</span></div>
+          </div>
+          <div id="s4-wm">
+            <div class="dc" style="left:236px;top:-60px;width:190px;height:190px"></div>
+            <div class="dc" style="left:150px;top:160px;width:120px;height:120px"></div>
+            <div id="s4-wm-ic"><i class="fa-solid fa-envelope-open-text"></i></div>
+            <div id="s4-wm-l">MA BOÎTE MAIL PROFESSIONNELLE</div>
+            <div id="s4-wm-e">sarah@therapeutique.eu</div>
+            <div id="s4-wm-s"><i class="fa-solid fa-bolt"></i> Connexion directe, sans ressaisir votre mot de passe</div>
+            <div id="s4-wm-b">Ouvrir ma boîte mail <i class="fa-solid fa-arrow-up-right-from-square"></i></div>
+          </div>
+          <div class="card" id="s4-tk">
+            <div class="row" style="justify-content:space-between;padding:14px 16px 8px"><div class="row" style="gap:9px;font-size:15px;font-weight:700"><i class="fa-solid fa-list-check" style="color:#2563eb"></i>Mes tâches à faire</div><span class="chip slate" style="width:24px;justify-content:center;padding:0">2</span></div>
+            <div class="s4-tr" id="s4-tr1"><span class="cb"></span><div><b>Valider le programme</b><small>Congrès annuel 2026</small></div>
+              <span class="chip slate s4-due" id="s4-d1a"><i class="fa-regular fa-calendar"></i> Demain</span><span class="chip red s4-due" id="s4-d1b"><i class="fa-solid fa-calendar-day"></i> Aujourd'hui</span></div>
+            <div class="s4-tr" id="s4-tr2"><span class="cb"></span><div><b>Envoyer les invitations</b><small>Journée santé Bruxelles</small></div>
+              <span class="chip slate s4-due"><i class="fa-regular fa-calendar"></i> 12 mars</span></div>
+          </div>
+          <div id="s4-st">
+            <div class="card s4-tile" id="s4-st1"><span class="ti" style="background:#dbeafe;color:#1d4ed8"><i class="fa-solid fa-diagram-project"></i></span><b id="s4-n1">0</b><small>Projets en cours</small></div>
+            <div class="card s4-tile" id="s4-st2"><span class="ti" style="background:#e0e7ff;color:#4338ca"><i class="fa-solid fa-inbox"></i></span><b id="s4-n2">0</b><small>Documents reçus</small></div>
+            <div class="card s4-tile" id="s4-st3"><span class="ti" style="background:#dcfce7;color:#15803d"><i class="fa-solid fa-cloud-arrow-up"></i></span><b id="s4-n3">0</b><small>Documents déposés</small></div>
+            <div class="card s4-tile" id="s4-st4"><span class="ti" style="background:#f3e8ff;color:#7e22ce"><i class="fa-solid fa-users"></i></span><b id="s4-n4">0</b><small>Membres actifs</small></div>
+          </div>
+          <div class="card" id="s4-pj">
+            <div class="row" style="justify-content:space-between;padding:14px 16px 6px"><b style="font-size:15px">Mes projets en cours</b><span style="color:#1d4ed8;font-weight:600;font-size:13px">Voir tout</span></div>
+            <div class="s4-pr" id="s4-pr1"><div class="row" style="justify-content:space-between"><b>Congrès annuel 2026</b><span id="s4-p1">0%</span></div><div class="bar"><div id="s4-b1" style="width:60%"></div></div><small>3 participants · échéance 20 juin</small></div>
+            <div class="s4-pr" id="s4-pr2"><div class="row" style="justify-content:space-between"><b>Journée santé Bruxelles</b><span id="s4-p2">0%</span></div><div class="bar"><div id="s4-b2" style="width:35%"></div></div><small>4 participants · échéance 28 sept.</small></div>
+          </div>
+        </div>
+        <div id="s4-load"><i class="fa-solid fa-envelope-open-text"></i><div>Ouverture de votre boîte mail…</div></div>
+      </div>
+
+      <div class="cursor" id="s4-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cam = $("s4-cam"), cur = $("s4-cur");
+      gsap.set(cam, { transformOrigin: "0 0" });
+      gsap.set("#s4-load", { x: 390 });
+      tl.fromTo("#s4-tb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
+      TH.titleIn(tl, $("s4-t"), 0.2);
+      // 1. webmail card
+      tl.fromTo("#s4-wm", { opacity: 0, y: 36, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 1.1);
+      tl.fromTo(["#s4-wm-ic", "#s4-wm-l", "#s4-wm-e", "#s4-wm-s", "#s4-wm-b"], { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.07 }, 1.35);
+      // 2. tasks card
+      tl.fromTo("#s4-tk", { opacity: 0, y: 36, scale: 0.94 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "expo.out" }, 2.3);
+      tl.fromTo(["#s4-tr1", "#s4-tr2"], { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.4, ease: "power3.out", stagger: 0.1 }, 2.5);
+      TH.cam(tl, cam, 195, 390, 1.32, 540, 1180, 2.7, 0.7);
+      TH.cam(tl, cam, 195, 580, 1.32, 540, 1180, 3.75, 0.6);
+      gsap.set("#s4-d1b", { opacity: 0 });
+      tl.to("#s4-d1a", { opacity: 0, scale: 0.8, duration: 0.15 }, 4.35);
+      tl.fromTo("#s4-d1b", { opacity: 0, scale: 1.5 }, { opacity: 1, scale: 1, duration: 0.3, ease: "back.out(2.5)" }, 4.38);
+      // 3. stats + 4. projects
+      TH.camReset(tl, cam, 4.95, 0.6);
+      tl.fromTo("#s4-sc", { y: 0 }, { y: -232, duration: 0.75, ease: "power3.inOut" }, 5.0);
+      tl.fromTo(["#s4-st1", "#s4-st2", "#s4-st3", "#s4-st4"], { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out", stagger: 0.07 }, 5.1);
+      TH.count(tl, $("s4-n1"), 2, 5.25, 0.7); TH.count(tl, $("s4-n2"), 5, 5.3, 0.7); TH.count(tl, $("s4-n3"), 3, 5.35, 0.7); TH.count(tl, $("s4-n4"), 18, 5.4, 0.8);
+      tl.fromTo("#s4-pj", { opacity: 0, y: 36 }, { opacity: 1, y: 0, duration: 0.6, ease: "expo.out" }, 5.7);
+      tl.fromTo(["#s4-b1", "#s4-b2"], { scaleX: 0 }, { scaleX: 1, duration: 0.8, ease: "power3.out", stagger: 0.12 }, 6.0);
+      TH.count(tl, $("s4-p1"), 60, 6.0, 0.8, "%"); TH.count(tl, $("s4-p2"), 35, 6.12, 0.8, "%");
+      // back to the top, open the mailbox
+      tl.to("#s4-sc", { y: 0, duration: 0.7, ease: "power3.inOut" }, 7.0);
+      TH.cursorIn(tl, cur, 340, 760, 205, 452, 7.55, 0.6);
+      TH.click(tl, cur, 8.3, "#s4-wm-b");
+      TH.cursorOut(tl, cur, 8.5);
+      TH.titleOut(tl, $("s4-t"), 8.3);
+      tl.to("#s4-load", { x: 0, duration: 0.55, ease: "power3.inOut" }, 8.55);
+      TH.swap(tl, document.querySelector("#s4-url"), document.querySelector("#s4-url").textContent, "therapeutique.eu/membres/webmail.php", 8.65);
+      window.__timelines["s4"] = tl;
+    })();
+  </script>
+</template>

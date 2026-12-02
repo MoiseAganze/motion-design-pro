@@ -1,0 +1,179 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s6a-form { position: absolute; inset: 0; background: #f1f5f9; }
+    #s6a-fv { position: absolute; left: 0; right: 0; top: 108px; bottom: 0; overflow: hidden; }
+    .s6a-l { position: absolute; left: 30px; }
+    .s6a-i { position: absolute; left: 30px; right: 30px; }
+    .s6a-m { position: absolute; left: 30px; right: 30px; height: 50px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; }
+    .s6a-m .cb { position: absolute; left: 14px; top: 15px; width: 20px; height: 20px; border-radius: 5px; border: 2px solid #cbd5e1; }
+    .s6a-m .cbk { position: absolute; left: 14px; top: 15px; width: 20px; height: 20px; border-radius: 5px; background: #1d4ed8; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 11px; }
+    .s6a-m .av { position: absolute; left: 46px; top: 9px; width: 32px; height: 32px; }
+    .s6a-m b { position: absolute; left: 90px; top: 15px; font-size: 14.5px; font-weight: 600; }
+    .s6a-fly { position: absolute; left: 0; top: 0; width: 32px; height: 32px; opacity: 0; z-index: 40; box-shadow: 0 0 0 2px #fff, 0 6px 14px rgba(0,0,0,.2); }
+    #s6a-next { position: absolute; inset: 0; }
+    .s6a-env { width: 310px; height: 136px; display: flex; align-items: center; gap: 20px; padding: 0 24px; }
+    .s6a-env .tile { width: 84px; height: 84px; border-radius: 22px; background: #1d4ed8; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 40px; flex: none; }
+    .s6a-env b { font-size: 40px; font-weight: 800; display: block; } .s6a-env span { font-size: 27px; color: #16a34a; font-weight: 700; display: block; }
+    #s6a-k1, #s6a-k2, #s6a-k3 { opacity: 0; }
+  </style>
+  <div id="root" data-composition-id="s6a" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s6a-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s6a-t">Nouveau : le <span class="acc">suivi de projets</span></div>
+    <div class="cam" id="s6a-cam"><div class="phone" id="s6a-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s6a-url">therapeutique.eu/membres/projets.php</span></div></div>
+      <div class="page" id="s6a-page">
+<div id="s6a-plist" style="position:absolute;inset:0;background:#f1f5f9">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="mtop"><h1>Suivi de projets</h1><p>Les projets auxquels vous participez</p>
+            <div class="row" style="margin-top:12px"><span class="btn" id="s6a-newbtn"><i class="fa-solid fa-plus"></i>Nouveau projet</span></div></div>
+          <div class="tabs" style="position:absolute;left:14px;right:14px;top:200px;flex-direction:column;gap:4px">
+            <div class="row" style="gap:6px"><div class="tab on">En cours <small>2</small></div><div class="tab">Suspendus <small>0</small></div></div><div class="row" style="gap:6px"><div class="tab">Terminés <small>0</small></div><div class="tab">Tous <small>2</small></div></div>
+          </div>
+          <div class="row" style="position:absolute;left:14px;right:14px;top:300px;gap:8px">
+            <div class="input" style="flex:1"><span class="ph">Rechercher un projet...</span></div>
+            <div style="width:44px;height:44px;border-radius:12px;background:#1e293b;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+          <div class="card pad" id="s6a-pc0" style="position:absolute;left:14px;right:14px;top:358px;height:124px">
+            <div class="row" style="justify-content:space-between"><b style="font-size:15.5px">Congrès annuel 2026</b><span class="chip blue">En cours</span></div>
+            <div style="font-size:12.5px;color:#64748b;margin-top:5px">Organisation du congrès scientifique de juin.</div>
+            <div class="row" style="justify-content:space-between;margin-top:10px"><div class="row"><span class="av s" style="margin-left:0px;box-shadow:0 0 0 2px #fff">S</span><span class="av c" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">CM</span><span class="av j" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">JD</span></div><span style="font-size:12.5px;font-weight:700;color:#334155">60%</span></div>
+            <div class="bar" style="margin-top:8px"><div style="width:60%;background:#2563eb"></div></div>
+          </div>
+          <div class="card pad" id="s6a-pc1" style="position:absolute;left:14px;right:14px;top:494px;height:124px">
+            <div class="row" style="justify-content:space-between"><b style="font-size:15.5px">Journée santé Bruxelles</b><span class="chip blue">En cours</span></div>
+            <div style="font-size:12.5px;color:#64748b;margin-top:5px">Dépistage gratuit et stands de prévention.</div>
+            <div class="row" style="justify-content:space-between;margin-top:10px"><div class="row"><span class="av p" style="margin-left:0px;box-shadow:0 0 0 2px #fff">PL</span><span class="av i" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">ID</span><span class="av s" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">S</span><span class="av c" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">CM</span></div><span style="font-size:12.5px;font-weight:700;color:#334155">35%</span></div>
+            <div class="bar" style="margin-top:8px"><div style="width:35%;background:#2563eb"></div></div>
+          </div>
+        </div>
+        <div id="s6a-form">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="row" style="position:absolute;left:0;right:0;top:56px;height:52px;background:#fff;padding:0 16px;gap:14px;font-size:18px;font-weight:700;border-bottom:1px solid #e2e8f0"><i class="fa-solid fa-arrow-left" style="color:#64748b;font-size:16px"></i>Nouveau projet</div>
+          <div id="s6a-fv"><div class="scroll" id="s6a-fs">
+            <div class="card" style="position:absolute;left:14px;right:14px;top:12px;height:358px"></div>
+            <div class="lbl s6a-l" style="top:28px">Titre du projet <span style="color:#dc2626">*</span></div>
+            <div class="input s6a-i" id="s6a-ti" style="top:50px"><span class="ph" id="s6a-tph">Ex. Mission de dépistage à Kinshasa 2027</span><span id="s6a-tt" style="font-weight:600"></span></div>
+            <div class="lbl s6a-l" style="top:106px">Description</div>
+            <div class="input s6a-i" style="top:128px;height:70px;align-items:flex-start;padding-top:11px"><span class="ph">Objectifs, contexte, résultats attendus...</span></div>
+            <div class="lbl s6a-l" style="top:210px">Début</div>
+            <div class="input s6a-i" style="top:232px"><span id="s6a-d1" class="ph">jj/mm/aaaa</span><i class="fa-regular fa-calendar" style="position:absolute;right:14px;top:14px"></i></div>
+            <div class="lbl s6a-l" style="top:288px">Échéance <span style="color:#94a3b8;font-weight:500">(facultatif)</span></div>
+            <div class="input s6a-i" style="top:310px"><span id="s6a-d2" class="ph">jj/mm/aaaa</span><i class="fa-regular fa-calendar" style="position:absolute;right:14px;top:14px"></i></div>
+            <div class="card" style="position:absolute;left:14px;right:14px;top:384px;height:392px"></div>
+            <div class="caps" style="position:absolute;left:30px;top:400px">Membres concernés</div>
+            <div style="position:absolute;left:30px;right:30px;top:422px;font-size:12.5px;color:#64748b;line-height:1.4">Seuls les participants voient le projet. <b style="color:#1d4ed8" id="s6a-cnt">1 participant sélectionné</b></div>
+            <div style="position:absolute;left:30px;top:460px;font-size:12.5px;color:#1d4ed8;font-weight:700">Tout sélectionner</div>
+            <div class="input s6a-i" style="top:484px"><span class="ph">Rechercher un membre...</span></div>
+            <div class="s6a-m" style="top:540px"><span class="cb"></span><span class="cbk" id="s6a-ck0" style="opacity:0"><i class="fa-solid fa-check"></i></span><span class="av c" id="s6a-av0">CM</span><b>Claire MBUYI</b></div><div class="s6a-m" style="top:598px"><span class="cb"></span><span class="cbk" id="s6a-ck1" style="opacity:0"><i class="fa-solid fa-check"></i></span><span class="av j" id="s6a-av1">JD</span><b>Jean DUPONT</b></div><div class="s6a-m" style="top:656px"><span class="cb"></span><span class="cbk" id="s6a-ck2" style="opacity:0"><i class="fa-solid fa-check"></i></span><span class="av p" id="s6a-av2">PL</span><b>Paul LEMOINE</b></div><div class="s6a-m" style="top:714px"><span class="cb"></span><span class="cbk" id="s6a-ck3" style="opacity:0"><i class="fa-solid fa-check"></i></span><span class="av i" id="s6a-av3">ID</span><b>Inès DIALLO</b></div>
+            <div class="btn" id="s6a-create" style="position:absolute;left:14px;top:792px;height:46px;padding:0 22px"><i class="fa-solid fa-check"></i><span id="s6a-ct">Créer le projet</span></div>
+            <div style="position:absolute;left:190px;top:806px;color:#64748b;font-size:14px">Annuler</div>
+          </div></div>
+          <div class="av p s6a-fly" id="s6a-f0">PL</div><div class="av i s6a-fly" id="s6a-f1">ID</div>
+        </div>
+        <div id="s6a-next"><div class="pj" id="s6a-pj">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="pj-h">
+            <div class="pj-back" id="s6a-back"><i class="fa-solid fa-arrow-left"></i>&nbsp; Projets</div>
+            <div class="pj-title">Mission dépistage 2027</div>
+            <div class="pj-st">
+              <span class="chip blue" id="s6a-c1"><i class="fa-solid fa-circle-play"></i> En cours</span>
+              <span class="chip orange" id="s6a-c2" style="opacity:0"><i class="fa-solid fa-pause"></i> Suspendu</span>
+              <span class="chip green" id="s6a-c3" style="opacity:0"><i class="fa-solid fa-circle-check"></i> Terminé</span>
+            </div>
+            <div class="pj-dates"><i class="fa-regular fa-calendar"></i>&nbsp; 15 janv. → 30 juin 2027</div>
+            <div class="pj-avs"><span class="av s">S</span><span class="av p">PL</span><span class="av i">ID</span><span class="n">3 participants</span></div>
+            <div class="pj-pl"><span>Avancement</span><span id="s6a-pct">0%</span></div>
+            <div class="bar pj-bar"><div id="s6a-bar" style="width:100%"></div></div>
+          </div>
+          <div class="pj-tabs">
+            <div class="pj-tab" id="s6a-tb1" style="left:0;color:#1d4ed8"><i class="fa-solid fa-list-check"></i> Tâches <small>3</small></div>
+            <div class="pj-tab" id="s6a-tb2" style="left:130px;color:#64748b"><i class="fa-regular fa-comment-dots"></i> Journal</div>
+            <div class="pj-tab" id="s6a-tb3" style="left:260px;color:#64748b"><i class="fa-regular fa-folder-open"></i> Fichiers <small>0</small></div>
+            <div class="pj-ul" id="s6a-ul" style="left:20px"></div>
+          </div>
+<div class="pj-body" id="s6a-tasks">
+            <div class="pj-compose"><i class="fa-solid fa-plus"></i> Ajouter une tâche…</div>
+            <div class="task" id="s6a-k1" style="top:66px"><span class="cb"></span><b>Réserver la salle</b>
+              <div class="meta"><span class="chip blue"><span class="av p">PL</span> Paul L.</span><span class="chip slate"><i class="fa-regular fa-calendar"></i> 1 mars</span></div></div>
+            <div class="task" id="s6a-k2" style="top:134px"><span class="cb"></span><span class="cbk" id="s6a-k2c" style="opacity:0"><i class="fa-solid fa-check"></i></span><b id="s6a-k2t" style="color:#0f172a">Relire le budget</b><span class="strike" id="s6a-k2s" style="width:118px"></span>
+              <div class="meta"><span class="chip slate" id="s6a-all"><i class="fa-solid fa-users"></i> Tout le monde</span><span class="chip green" id="s6a-by" style="opacity:0"><i class="fa-solid fa-check"></i> Faite par Inès · 10:24</span></div></div>
+            <div class="task" id="s6a-k3" style="top:202px"><span class="cb"></span><b>Préparer les affiches</b>
+              <div class="meta"><span class="chip red"><i class="fa-regular fa-calendar"></i> Échéance 15 mars</span></div></div>
+          </div></div></div>
+      </div>
+
+      <div class="cursor" id="s6a-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+    <div class="callout s6a-env" id="s6a-e0" style="left:24px;top:1360px"><div class="tile"><i class="fa-solid fa-envelope"></i></div><div><b>Paul</b><span><i class="fa-solid fa-check"></i> prévenu</span></div></div>
+    <div class="callout s6a-env" id="s6a-e1" style="left:746px;top:1220px"><div class="tile"><i class="fa-solid fa-envelope"></i></div><div><b>Inès</b><span><i class="fa-solid fa-check"></i> prévenue</span></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cam = $("s6a-cam"), cur = $("s6a-cur");
+      gsap.set(cam, { transformOrigin: "0 0" });
+      gsap.set("#s6a-form", { x: 390 });
+      gsap.set("#s6a-next", { x: 390 });
+      gsap.set("#s6a-bar", { scaleX: 0 });
+      gsap.set("#s6a-k2s", { scaleX: 0 });
+      tl.fromTo("#s6a-tb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      TH.titleIn(tl, $("s6a-t"), 0.15);
+      // + Nouveau projet
+      TH.cursorIn(tl, cur, 330, 700, 110, 236, 0.2, 0.55);
+      TH.click(tl, cur, 0.8, "#s6a-newbtn");
+      tl.to("#s6a-plist", { x: -390, duration: 0.5, ease: "power3.inOut" }, 0.95);
+      tl.to("#s6a-form", { x: 0, duration: 0.5, ease: "power3.inOut" }, 0.95);
+      TH.swap(tl, document.querySelector("#s6a-url"), document.querySelector("#s6a-url").textContent, "therapeutique.eu/membres/projet-edit.php", 1.0);
+      // title + dates
+      TH.cursorTo(tl, cur, 200, 270, 1.2, 0.35);
+      TH.click(tl, cur, 1.5);
+      tl.set("#s6a-ti", { attr: { class: "input s6a-i focus" } }, 1.55);
+      tl.set("#s6a-tph", { display: "none" }, 1.58);
+      TH.type(tl, $("s6a-tt"), "Mission dépistage 2027", 1.6, 0.9);
+      tl.set("#s6a-ti", { attr: { class: "input s6a-i" } }, 2.55);
+      TH.swap(tl, document.querySelector("#s6a-d1"), document.querySelector("#s6a-d1").textContent, "15/01/2027", 2.6);
+      tl.set("#s6a-d1", { attr: { class: "" } }, 2.6);
+      tl.fromTo("#s6a-d1", { opacity: 0.2 }, { opacity: 1, duration: 0.2 }, 2.6);
+      TH.swap(tl, document.querySelector("#s6a-d2"), document.querySelector("#s6a-d2").textContent, "30/06/2027", 2.8);
+      tl.set("#s6a-d2", { attr: { class: "" } }, 2.8);
+      tl.fromTo("#s6a-d2", { opacity: 0.2 }, { opacity: 1, duration: 0.2 }, 2.8);
+      // members
+      tl.fromTo("#s6a-fs", { y: 0 }, { y: -262, duration: 0.6, ease: "power3.inOut" }, 3.0);
+      TH.cursorTo(tl, cur, 54, 612, 3.25, 0.45);
+      TH.click(tl, cur, 3.75);
+      tl.fromTo("#s6a-ck2", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 3.8);
+      TH.swap(tl, document.querySelector("#s6a-cnt"), document.querySelector("#s6a-cnt").textContent, "2 participants sélectionnés", 3.82);
+      TH.cursorTo(tl, cur, 54, 670, 3.95, 0.3);
+      TH.click(tl, cur, 4.3);
+      tl.fromTo("#s6a-ck3", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2.5)" }, 4.35);
+      TH.swap(tl, document.querySelector("#s6a-cnt"), document.querySelector("#s6a-cnt").textContent, "3 participants sélectionnés", 4.37);
+      // avatars fly into the project
+      tl.fromTo("#s6a-f0", { x: 76, y: 511, opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.6);
+      tl.fromTo("#s6a-f1", { x: 76, y: 569, opacity: 0 }, { opacity: 1, duration: 0.01 }, 4.68);
+      tl.to("#s6a-f0", { x: 150, y: 66, scale: 1.3, duration: 0.6, ease: "power3.inOut" }, 4.62);
+      tl.to("#s6a-f1", { x: 182, y: 66, scale: 1.3, duration: 0.6, ease: "power3.inOut" }, 4.7);
+      tl.to(["#s6a-f0", "#s6a-f1"], { opacity: 0, scale: 0.6, duration: 0.25, ease: "power2.in" }, 5.3);
+      // create
+      TH.cursorTo(tl, cur, 100, 738, 4.95, 0.4);
+      TH.click(tl, cur, 5.4, "#s6a-create");
+      tl.to("#s6a-create", { backgroundColor: "#16a34a", duration: 0.2 }, 5.48);
+      TH.swap(tl, document.querySelector("#s6a-ct"), document.querySelector("#s6a-ct").textContent, "Projet créé", 5.5);
+      TH.cursorOut(tl, cur, 5.6);
+      // emails go out
+      tl.fromTo("#s6a-e0", { opacity: 0, x: 185, y: 306, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.65, ease: "expo.out" }, 5.6);
+      tl.fromTo("#s6a-e1", { opacity: 0, x: -537, y: 446, scale: 0.3 }, { opacity: 1, x: 0, y: 0, scale: 1, duration: 0.65, ease: "expo.out" }, 5.72);
+      tl.to(["#s6a-e0", "#s6a-e1"], { opacity: 0, y: -30, filter: "blur(6px)", duration: 0.3, ease: "power2.in", stagger: 0.05 }, 7.0);
+      // project page
+      tl.to("#s6a-form", { x: -390, duration: 0.55, ease: "power3.inOut" }, 7.2);
+      tl.to("#s6a-next", { x: 0, duration: 0.55, ease: "power3.inOut" }, 7.2);
+      TH.swap(tl, document.querySelector("#s6a-url"), document.querySelector("#s6a-url").textContent, "therapeutique.eu/membres/projet.php?id=12", 7.3);
+      TH.titleOut(tl, $("s6a-t"), 7.25);
+      window.__timelines["s6a"] = tl;
+    })();
+  </script>
+</template>

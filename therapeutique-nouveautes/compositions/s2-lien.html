@@ -1,0 +1,56 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s2-hl { position: absolute; left: 282px; top: 656px; width: 98px; height: 42px; border-radius: 9px; background: #1d4ed8;
+      color: #fff; font-size: 12px; font-weight: 700; line-height: 1.2; display: flex; align-items: center; justify-content: center; text-align: center;
+      box-shadow: 0 0 0 3px rgba(147,197,253,.9); opacity: 0; }
+    #s2-hl i { font-size: 10px; margin-right: 3px; }
+    #s2-iris { position: absolute; inset: 0; background: linear-gradient(150deg,#0f172a 0%,#1e3a8a 55%,#1e40af 80%,#0f172a 100%);
+      clip-path: circle(0px at 331px 677px); }
+  </style>
+  <div id="root" data-composition-id="s2" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s2-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s2-t">Un accès discret, depuis <span class="acc">n'importe quelle page</span></div>
+    <div class="cam" id="s2-cam"><div class="phone" id="s2-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s2-url">therapeutique.eu</span></div></div>
+      <div class="page" id="s2-page">
+        <div class="scroll" id="s2-home">
+          <img src="assets/img/home_0.jpg" style="display:block;width:390px;height:3752.5px" alt="" />
+          <img src="assets/img/home_1.jpg" style="display:block;width:390px;height:3752.5px" alt="" />
+          <img src="assets/img/home_2.jpg" style="display:block;width:390px;height:3752.5px" alt="" />
+          <img src="assets/img/home_3.jpg" style="display:block;width:390px;height:3751.5px" alt="" />
+        </div>
+        <div id="s2-hl"><i class="fa-solid fa-lock"></i> Espace<br />membre</div>
+        <div id="s2-iris"></div>
+      </div>
+
+      <div class="cursor" id="s2-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cam = $("s2-cam"), cur = $("s2-cur");
+      gsap.set(cam, { transformOrigin: "0 0" });
+      tl.fromTo("#s2-phone", { y: 1500 }, { y: 0, duration: 0.8, ease: "expo.out" }, 0);
+      tl.fromTo("#s2-home", { y: 0 }, { y: -14294, duration: 2.7, ease: "power3.inOut" }, 0.9);
+      TH.cam(tl, cam, 331, 766, 2.3, 540, 1180, 3.45, 0.75, "power3.inOut");
+      tl.fromTo("#s2-tb", { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "power1.out" }, 3.9);
+      TH.titleIn(tl, $("s2-t"), 4.0);
+      tl.fromTo("#s2-hl", { opacity: 0, scale: 0.7 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2)" }, 4.15);
+      TH.cursorIn(tl, cur, 370, 880, 322, 770, 4.6, 0.7);
+      TH.click(tl, cur, 5.5, "#s2-hl");
+      TH.cursorOut(tl, cur, 5.75);
+      tl.fromTo("#s2-iris", { clipPath: "circle(0px at 331px 677px)" }, { clipPath: "circle(900px at 331px 677px)", duration: 0.55, ease: "power2.in" }, 5.65);
+      TH.swap(tl, document.querySelector("#s2-url"), document.querySelector("#s2-url").textContent, "therapeutique.eu/membres/login.php", 5.7);
+      TH.titleOut(tl, $("s2-t"), 5.6);
+      tl.to("#s2-tb", { opacity: 0, duration: 0.3 }, 5.9);
+      TH.camReset(tl, cam, 5.75, 0.8, "power3.inOut");
+      window.__timelines["s2"] = tl;
+    })();
+  </script>
+</template>

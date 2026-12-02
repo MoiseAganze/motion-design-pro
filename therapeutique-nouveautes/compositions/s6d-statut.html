@@ -1,0 +1,122 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    .jn { position: absolute; left: 14px; right: 14px; display: flex; gap: 10px; }
+    .jn .av { width: 30px; height: 30px; font-size: 10.5px; }
+    .jn .bub { flex: 1; background: #fff; border: 1px solid #e2e8f0; border-radius: 4px 14px 14px 14px; padding: 8px 12px; font-size: 13.5px; line-height: 1.35; color: #0f172a; }
+    .jn .bub small { display: block; font-size: 11px; color: #64748b; font-weight: 600; margin-bottom: 2px; }
+    .je { position: absolute; left: 18px; right: 14px; height: 26px; display: flex; align-items: center; gap: 12px; font-size: 12.5px; color: #64748b; }
+    .je .ji { width: 24px; height: 24px; border-radius: 50%; background: #e2e8f0; color: #475569; display: flex; align-items: center; justify-content: center; font-size: 10.5px; }
+    .drop { position: absolute; left: 14px; right: 14px; top: 12px; height: 86px; border: 2px dashed #93c5fd; background: #eff6ff; border-radius: 14px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; }
+    .drop i { font-size: 22px; color: #2563eb; } .drop b { font-size: 14px; } .drop small { font-size: 11.5px; color: #64748b; }
+    .frow { position: absolute; left: 14px; right: 14px; height: 56px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; }
+    .frow .fti { position: absolute; left: 10px; top: 9px; width: 38px; height: 38px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 17px; }
+    .frow b { position: absolute; left: 60px; top: 10px; font-size: 14px; font-weight: 600; }
+    .frow small { position: absolute; left: 60px; top: 30px; font-size: 11.5px; color: #64748b; }
+    .frow .dl { position: absolute; right: 16px; top: 20px; color: #94a3b8; font-size: 14px; }
+    .thumb { position: absolute; width: 176px; height: 96px; border-radius: 12px; object-fit: cover; }
+    .priv { position: absolute; left: 14px; right: 14px; top: 354px; height: 34px; border-radius: 10px; background: #f8fafc; border: 1px solid #e2e8f0; color: #334155; font-size: 12px; font-weight: 600; display: flex; align-items: center; justify-content: center; gap: 8px; }
+    .priv i { color: #16a34a; }
+    #s6d-list { position: absolute; inset: 0; }
+    #s6d-t .seg { display: inline; }
+    #s6d-t .or { color: #c2410c; } #s6d-t .gr { color: #16a34a; }
+  </style>
+  <div id="root" data-composition-id="s6d" data-width="1080" data-height="1920">
+    <div class="ground"></div>
+    <div class="title-back" id="s6d-tb"></div>
+    <div class="title" data-layout-allow-overlap id="s6d-t"><span class="seg acc" id="s6d-w1">En cours</span> <span class="seg or" id="s6d-w2">· Suspendu</span><br /><span class="seg gr" id="s6d-w3">· Terminé</span></div>
+    <div class="cam" id="s6d-cam"><div class="phone" id="s6d-phone"><div class="screen"><div class="vp">
+      <div class="island"></div>
+      <div class="status"><span>9:41</span><span class="ic"><i class="fa-solid fa-signal"></i><i class="fa-solid fa-wifi"></i><i class="fa-solid fa-battery-full"></i></span></div>
+      <div class="urlbar"><div class="urlpill"><i class="fa-solid fa-lock"></i><span id="s6d-url">therapeutique.eu/membres/projet.php?id=12</span></div></div>
+      <div class="page" id="s6d-page">
+<div class="pj" id="s6d-pj">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="pj-h">
+            <div class="pj-back" id="s6d-back"><i class="fa-solid fa-arrow-left"></i>&nbsp; Projets</div>
+            <div class="pj-title">Mission dépistage 2027</div>
+            <div class="pj-st">
+              <span class="chip blue" id="s6d-c1"><i class="fa-solid fa-circle-play"></i> En cours</span>
+              <span class="chip orange" id="s6d-c2" style="opacity:0"><i class="fa-solid fa-pause"></i> Suspendu</span>
+              <span class="chip green" id="s6d-c3" style="opacity:0"><i class="fa-solid fa-circle-check"></i> Terminé</span>
+            </div>
+            <div class="pj-dates"><i class="fa-regular fa-calendar"></i>&nbsp; 15 janv. → 30 juin 2027</div>
+            <div class="pj-avs"><span class="av s">S</span><span class="av p">PL</span><span class="av i">ID</span><span class="n">3 participants</span></div>
+            <div class="pj-pl"><span>Avancement</span><span id="s6d-pct">33%</span></div>
+            <div class="bar pj-bar"><div id="s6d-bar" style="width:100%"></div></div>
+          </div>
+          <div class="pj-tabs">
+            <div class="pj-tab" id="s6d-tb1" style="left:0;color:#64748b"><i class="fa-solid fa-list-check"></i> Tâches <small>3</small></div>
+            <div class="pj-tab" id="s6d-tb2" style="left:130px;color:#64748b"><i class="fa-regular fa-comment-dots"></i> Journal</div>
+            <div class="pj-tab" id="s6d-tb3" style="left:260px;color:#1d4ed8"><i class="fa-regular fa-folder-open"></i> Fichiers <small>4</small></div>
+            <div class="pj-ul" id="s6d-ul" style="left:280px"></div>
+          </div>
+<div class="pj-body" id="s6d-fl">
+            <div class="drop" id="s6d-drop"><i class="fa-solid fa-cloud-arrow-up"></i><b>Glissez vos fichiers ici</b><small>ou parcourir · PDF, images, documents</small></div>
+            <div class="frow" id="s6d-f1" style="top:110px"><span class="fti" style="background:#fee2e2;color:#dc2626"><i class="fa-solid fa-file-pdf"></i></span><b>Budget_2027.pdf</b><small>248 Ko · Sarah · à l'instant</small><i class="fa-solid fa-download dl"></i></div>
+            <img class="thumb" id="s6d-g1" src="assets/img/photo_sante.jpg" style="left:14px;top:176px" alt="" />
+            <img class="thumb" id="s6d-g2" src="assets/img/photo_edu.jpg" style="left:200px;top:176px" alt="" />
+            <div class="frow" id="s6d-f2" style="top:284px"><span class="fti" style="background:#dcfce7;color:#15803d"><i class="fa-brands fa-google-drive"></i></span><b>Dossier Drive · Affiches</b><small>Lien · drive.google.com</small><i class="fa-solid fa-arrow-up-right-from-square dl"></i></div>
+            <div class="priv" id="s6d-pv"><i class="fa-solid fa-lock"></i> Visible uniquement par les participants du projet</div>
+          </div></div><div id="s6d-list"><div id="s6d-plist" style="position:absolute;inset:0;background:#f1f5f9">
+          <div class="mhead"><i class="fa-solid fa-bars"></i><span>Espace Membre</span><i class="fa-solid fa-circle-user"></i></div>
+          <div class="mtop"><h1>Suivi de projets</h1><p>Les projets auxquels vous participez</p>
+            <div class="row" style="margin-top:12px"><span class="btn" id="s6d-newbtn"><i class="fa-solid fa-plus"></i>Nouveau projet</span></div></div>
+          <div class="tabs" style="position:absolute;left:14px;right:14px;top:200px;flex-direction:column;gap:4px">
+            <div class="row" style="gap:6px"><div class="tab">En cours <small>2</small></div><div class="tab">Suspendus <small>0</small></div></div><div class="row" style="gap:6px"><div class="tab on">Terminés <small>1</small></div><div class="tab">Tous <small>3</small></div></div>
+          </div>
+          <div class="row" style="position:absolute;left:14px;right:14px;top:300px;gap:8px">
+            <div class="input" style="flex:1"><span class="ph">Rechercher un projet...</span></div>
+            <div style="width:44px;height:44px;border-radius:12px;background:#1e293b;color:#fff;display:flex;align-items:center;justify-content:center"><i class="fa-solid fa-magnifying-glass"></i></div>
+          </div>
+          <div class="card pad" id="s6d-pc0" style="position:absolute;left:14px;right:14px;top:358px;height:124px">
+            <div class="row" style="justify-content:space-between"><b style="font-size:15.5px">Mission dépistage 2027</b><span class="chip green"><i class="fa-solid fa-circle-check"></i> Terminé</span></div>
+            <div style="font-size:12.5px;color:#64748b;margin-top:5px">Campagne de dépistage et sensibilisation.</div>
+            <div class="row" style="justify-content:space-between;margin-top:10px"><div class="row"><span class="av s" style="margin-left:0px;box-shadow:0 0 0 2px #fff">S</span><span class="av p" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">PL</span><span class="av i" style="margin-left:-8px;box-shadow:0 0 0 2px #fff">ID</span></div><span style="font-size:12.5px;font-weight:700;color:#334155">100%</span></div>
+            <div class="bar" style="margin-top:8px"><div style="width:100%;background:#16a34a"></div></div>
+          </div>
+        </div></div>
+      </div>
+
+      <div class="cursor" id="s6d-cur"><svg viewBox="0 0 24 24"><path d="M4 2.5 L4 19.5 L8.4 15.4 L11.3 21.8 L14.1 20.6 L11.2 14.3 L17.2 14.3 Z" fill="#ffffff" stroke="#0f172a" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div></div></div></div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      var cam = $("s6d-cam"), cur = $("s6d-cur");
+      gsap.set(cam, { transformOrigin: "0 0" });
+      gsap.set("#s6d-bar", { scaleX: 0.33 });
+      gsap.set("#s6d-list", { x: -390 });
+      tl.fromTo("#s6d-tb", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
+      TH.titleIn(tl, $("s6d-w1"), 0.2);
+      TH.cam(tl, cam, 120, 222, 1.9, 540, 1150, 0.1, 0.6);
+      TH.cursorIn(tl, cur, 230, 420, 52, 222, 0.6, 0.55);
+      // pause
+      TH.click(tl, cur, 1.35, "#s6d-c1");
+      tl.to("#s6d-c1", { opacity: 0, scale: 0.7, duration: 0.12 }, 1.42);
+      tl.fromTo("#s6d-c2", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.4)" }, 1.45);
+      TH.titleIn(tl, $("s6d-w2"), 1.5);
+      tl.to("#s6d-bar", { backgroundColor: "#f97316", duration: 0.25 }, 1.45);
+      // done
+      TH.click(tl, cur, 3.05, "#s6d-c2");
+      tl.to("#s6d-c2", { opacity: 0, scale: 0.7, duration: 0.12 }, 3.12);
+      tl.fromTo("#s6d-c3", { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.32, ease: "back.out(2.4)" }, 3.15);
+      TH.titleIn(tl, $("s6d-w3"), 3.2);
+      tl.to("#s6d-bar", { scaleX: 1, backgroundColor: "#16a34a", duration: 0.6, ease: "power3.out" }, 3.2);
+      TH.textFn(tl, $("s6d-pct"), function (s) { return Math.round(33 + 67 * Math.min(1, s / 0.6)) + "%"; }, 3.2, 0.6);
+      // back to the list, Terminés tab
+      TH.camReset(tl, cam, 3.95, 0.6);
+      TH.cursorTo(tl, cur, 40, 166, 4.0, 0.5);
+      TH.click(tl, cur, 4.6, "#s6d-back");
+      TH.cursorOut(tl, cur, 4.75);
+      tl.to("#s6d-pj", { x: 390, duration: 0.55, ease: "power3.inOut" }, 4.75);
+      tl.to("#s6d-list", { x: 0, duration: 0.55, ease: "power3.inOut" }, 4.75);
+      TH.swap(tl, document.querySelector("#s6d-url"), document.querySelector("#s6d-url").textContent, "therapeutique.eu/membres/projets.php", 4.85);
+      tl.fromTo("#s6d-pc0", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.45, ease: "expo.out" }, 5.2);
+      TH.titleOut(tl, $("s6d-t"), 6.05);
+      window.__timelines["s6d"] = tl;
+    })();
+  </script>
+</template>
