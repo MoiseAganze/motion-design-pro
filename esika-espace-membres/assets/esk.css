@@ -1,0 +1,56 @@
+/* ESIKA — espace membres : styles partagés */
+@font-face { font-family: "Space Grotesk"; src: url("fonts/SpaceGrotesk.woff2") format("woff2"); font-weight: 300 700; }
+:root { --indigo: #16169b; --indigo-deep: #0c0c63; --ink: #0f172a; --acc: #93c5fd; --ok: #34d399; }
+.ground { position: absolute; inset: 0; background: radial-gradient(120% 90% at 30% 20%, #1f1fb4 0%, #16169b 45%, #0c0c63 100%); overflow: hidden; }
+.ground .c1 { position: absolute; width: 900px; height: 900px; border-radius: 50%; background: rgba(255,255,255,.05); left: -260px; top: 520px; }
+.ground .c2 { position: absolute; width: 620px; height: 620px; border-radius: 50%; background: rgba(255,255,255,.05); right: -160px; top: -240px; }
+.disp { font-family: "Space Grotesk", Inter, sans-serif; }
+.w { display: inline-block; }
+
+/* chapter pill */
+.pill { position: absolute; left: 240px; top: 28px; height: 52px; padding: 0 22px 0 8px; border-radius: 26px; display: flex; align-items: center; gap: 12px;
+  background: rgba(12,12,99,.72); border: 1px solid rgba(255,255,255,.22); color: #fff; font: 600 22px/1 Inter, sans-serif; white-space: nowrap; z-index: 20; box-shadow: 0 10px 30px rgba(5,5,50,.35); }
+.pill .n { height: 38px; min-width: 38px; padding: 0 10px; border-radius: 19px; background: #fff; color: var(--indigo); font: 700 19px/38px "Space Grotesk", Inter, sans-serif; text-align: center; }
+.pill svg { width: 24px; height: 24px; flex: none; }
+.pill .dim { color: #c7d2fe; font-weight: 500; }
+
+/* desktop browser window */
+.cam { position: absolute; left: 0; top: 0; width: 1920px; height: 1080px; transform-origin: 0 0; }
+.win { position: absolute; left: 240px; top: 100px; width: 1440px; height: 944px; border-radius: 14px; overflow: hidden; background: #f8fafc;
+  box-shadow: 0 40px 90px rgba(3,3,40,.55), 0 0 0 1px rgba(255,255,255,.12); }
+.chrome { position: absolute; left: 0; right: 0; top: 0; height: 44px; background: #e8eaf2; border-bottom: 1px solid #d5d9e4; }
+.chrome .dots { position: absolute; left: 18px; top: 16px; display: flex; gap: 8px; }
+.chrome .dots i { width: 12px; height: 12px; border-radius: 50%; background: #c9cdd8; display: block; }
+.chrome .dots i:nth-child(1) { background: #ff5f57; } .chrome .dots i:nth-child(2) { background: #febc2e; } .chrome .dots i:nth-child(3) { background: #28c840; }
+.addr { position: absolute; left: 50%; top: 7px; width: 640px; margin-left: -320px; height: 30px; border-radius: 8px; background: #fff; border: 1px solid #d5d9e4; }
+.addr .u { position: absolute; left: 0; right: 0; top: 0; height: 30px; display: flex; align-items: center; justify-content: center; gap: 8px; font: 500 15px/1 Inter, sans-serif; color: #334155; white-space: nowrap; }
+.addr .u svg { width: 13px; height: 13px; }
+.addr .u b { font-weight: 600; color: #0f172a; }
+.win video { position: absolute; left: 0; top: 44px; width: 1440px; height: 900px; }
+
+/* phone */
+.phone { position: absolute; left: 1100px; top: 42px; width: 530px; height: 996px; border-radius: 74px; background: #0b0b1e; padding: 14px;
+  box-shadow: 0 40px 90px rgba(3,3,40,.6), inset 0 0 0 2px #2a2a48; }
+.scr { position: relative; width: 502px; height: 968px; border-radius: 60px; overflow: hidden; background: #f8fafc; }
+.sbar { position: absolute; left: 0; right: 0; top: 0; height: 50px; background: #f8fafc; display: flex; align-items: center; justify-content: space-between; padding: 6px 38px 0 44px;
+  font: 600 18px/1 Inter, sans-serif; color: #0f172a; }
+.island { position: absolute; left: 50%; top: 11px; width: 126px; height: 34px; margin-left: -63px; border-radius: 17px; background: #0b0b1e; z-index: 3; }
+.sbar .ics { display: flex; gap: 7px; align-items: center; }
+.sbar svg { height: 15px; }
+.scr video { position: absolute; left: 0; top: 50px; width: 502px; height: 855px; }
+.bbar { position: absolute; left: 0; right: 0; bottom: 0; height: 63px; background: #f1f5f9; border-top: 1px solid #e2e8f0; }
+.bbar .up { position: absolute; left: 50%; top: 9px; width: 300px; margin-left: -150px; height: 32px; border-radius: 10px; background: #fff; border: 1px solid #dbe1ea;
+  display: flex; align-items: center; justify-content: center; gap: 7px; font: 500 15px/1 Inter, sans-serif; color: #334155; }
+.bbar .up svg { width: 12px; height: 12px; }
+.bbar .home { position: absolute; left: 50%; bottom: 6px; width: 150px; height: 5px; margin-left: -75px; border-radius: 3px; background: #0f172a; }
+
+/* left column copy (mobile scenes) */
+.copy { position: absolute; left: 170px; top: 0; width: 820px; height: 1080px; }
+.copy .pill { position: absolute; left: 0; top: 250px; }
+.copy h2 { position: absolute; left: 0; top: 340px; width: 820px; font: 700 76px/1.06 "Space Grotesk", Inter, sans-serif; color: #fff; letter-spacing: -1.5px; }
+.copy h2 .acc { color: var(--acc); }
+.items { position: absolute; left: 0; top: 560px; width: 820px; }
+.it { position: absolute; left: 0; height: 60px; display: flex; align-items: center; gap: 18px; font: 600 32px/1 Inter, sans-serif; color: #fff; white-space: nowrap; }
+.it .ck { width: 40px; height: 40px; border-radius: 50%; background: rgba(52,211,153,.18); border: 2px solid var(--ok); display: flex; align-items: center; justify-content: center; flex: none; }
+.it .ck svg { width: 22px; height: 22px; }
+.it .sub { color: #c7d2fe; font-weight: 500; }

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+    #s1-logo { position: absolute; left: 50%; top: 250px; width: 360px; margin-left: -180px; }
+    #s1-t { position: absolute; left: 0; right: 0; top: 520px; text-align: center; font: 700 118px/1 "Space Grotesk", Inter, sans-serif; color: #fff; letter-spacing: -2.5px; }
+    #s1-t .acc { color: #93c5fd; }
+    #s1-sub { position: absolute; left: 0; right: 0; top: 680px; text-align: center; font: 500 42px/1.2 Inter, sans-serif; color: #fff; }
+    #s1-url { position: absolute; left: 50%; top: 790px; width: 400px; margin-left: -200px; height: 62px; border-radius: 31px; background: rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.25); display: flex; align-items: center; justify-content: center; gap: 10px; font: 600 30px/1 Inter, sans-serif; color: #fff; }
+    #s1-url svg { width: 20px; height: 20px; }
+  </style>
+  <div id="root" data-composition-id="s1" data-width="1920" data-height="1080">
+    <img id="s1-logo" src="assets/img/logo-blanc.png" alt="ESIKA" />
+    <div id="s1-t" data-layout-allow-overlap>Espace <span class="acc">membres</span></div>
+    <div id="s1-sub">Mener nos projets à bien, ensemble.</div>
+    <div id="s1-url"><svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>membres.esk.cd</div>
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      gsap.set("#s1-url", { opacity: 0 });
+      tl.fromTo("#s1-logo", { scale: 0.86, filter: "blur(14px)", opacity: 0.35 }, { scale: 1, filter: "blur(0px)", opacity: 1, duration: 0.9, ease: "expo.out" }, 0);
+      ESK.titleIn(tl, $("s1-t"), 1.05, 0.12);
+      ESK.inkIn(tl, $("s1-sub"), 3.15, 0.16);
+      tl.fromTo("#s1-url", { opacity: 0, filter: "blur(8px)", scale: 0.92 }, { opacity: 1, filter: "blur(0px)", scale: 1, duration: 0.45, ease: "expo.out" }, 4.4);
+      tl.to(["#s1-logo", "#s1-t", "#s1-sub", "#s1-url"], { opacity: 0, filter: "blur(10px)", duration: 0.28, ease: "power3.in", stagger: 0.03 }, 6.55);
+      window.__timelines["s1"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,31 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+  </style>
+  <div id="root" data-composition-id="s9" data-width="1920" data-height="1080">
+    <div class="pill" id="s9-pill"><span class="n">08</span><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg><span class="pt" id="s9-pt">Back-office <span class="dim">· Activité des membres</span></span></div>
+    <div class="cam" id="s9-cam">
+      <div class="win" id="s9-win">
+        <div class="chrome"><div class="dots"><i></i><i></i><i></i></div><div class="addr"><div class="u" id="s9-u0"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>contact.esk.cd/admin/membres.php</span></div></div></div>
+        <video id="s9-vid" class="clip" src="assets/clips/s9.mp4" data-start="0" data-duration="6.3" data-track-index="1" muted playsinline></video>
+      </div>
+    </div>
+
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      tl.fromTo("#s9-win", { opacity: 0, scale: 1.06, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "expo.out" }, 0);
+      tl.fromTo("#s9-pill", { opacity: 0, filter: "blur(6px)" }, { opacity: 1, filter: "blur(0px)", duration: 0.2, ease: "power2.out" }, 0.15);
+      ESK.inkIn(tl, $("s9-pt"), 0.25);
+      ESK.cam(tl, "#s9-cam", 760, 300, 1.25, 0.9, 1.6);
+      tl.to("#s9-pill", { opacity: 0, duration: 0.25, ease: "power2.in" }, 2.4);
+      tl.to("#s9-win", { opacity: 0, filter: "blur(10px)", duration: 0.3, ease: "power3.in" }, 5.96);
+      tl.to("#s9-pill", { opacity: 0, filter: "blur(6px)", duration: 0.2, ease: "power2.in" }, 5.96);
+      
+      window.__timelines["s9"] = tl;
+    })();
+  </script>
+</template>
