@@ -1,0 +1,51 @@
+<!--CSS-->
+.c09-acts { position: absolute; left: 110px; top: 180px; width: 820px; padding: 26px 28px; }
+.c09-r { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px; background: #F4F7F8; margin-top: 14px; font-size: 28px; font-weight: 600; }
+.c09-r .icb { width: 50px; height: 50px; padding: 11px; border-radius: 11px; }
+.c09-st { position: relative; margin-left: auto; width: 250px; height: 44px; }
+.c09-st .tag { position: absolute; right: 0; top: 0; font-size: 23px; }
+.c09-pay { position: absolute; left: 700px; top: 120px; }
+.c09-ask { position: absolute; left: 1010px; top: 180px; width: 800px; height: 440px; padding: 26px 28px; }
+.c09-env { position: absolute; left: 1120px; top: 420px; width: 90px; height: 70px; color: #A86A12; background: #fff; border-radius: 10px; padding: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.c09-ins { position: absolute; left: 1500px; top: 330px; width: 270px; padding: 20px; text-align: center; border: 3px solid #A86A12; }
+.c09-ins .icb { width: 80px; height: 80px; padding: 16px; margin: 0 auto 10px; }
+.c09-trio { position: absolute; left: 110px; top: 690px; width: 1700px; height: 300px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+.c09-o { display: flex; align-items: center; gap: 20px; }
+.c09-o .icb { width: 104px; height: 104px; padding: 22px; border-radius: 24px; }
+.c09-o .t-mid { font-size: 44px; }
+.c09-ne { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 90px; color: #D9443A; }
+<!--HTML-->
+<div class="card c09-acts"><div class="row"><div class="icb" style="--k:#0B7A6B">{{i:cash}}</div><div><div class="t-mid">Caisse · actes de Mme K.</div><div class="t-sm">Part patient réglée acte par acte</div></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div>Radio du genou<div class="c09-st"><span class="tag o"><span class="d"></span>Attente financement</span><span class="tag g"><span class="d"></span>Payé</span></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0">{{i:pill}}</div>Antalgiques<div class="c09-st"><span class="tag o"><span class="d"></span>Attente financement</span><span class="tag g"><span class="d"></span>Payé</span></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0">{{i:kine}}</div>12 séances de kiné<div class="c09-st"><span class="tag o"><span class="d"></span>Attente d'accord</span></div></div></div>
+<div class="card c09-ask"><div class="row"><div class="icb" style="--k:#0B7A6B">{{i:shield}}</div><div><div class="t-mid">Chargé des partenaires</div><div class="t-sm">Demande d'accord préalable</div></div></div>
+  <div class="t-lbl" style="margin-top:44px;font-size:28px;width:320px">12 séances de kinésithérapie</div><div class="t-sm" style="width:330px">Prescription jointe, envoyée à l'assureur</div>
+  <div style="margin-top:22px"><span class="tag o c09-wait"><span class="d"></span>En attente de réponse</span></div></div>
+<div class="c09-env" id="c09-env">{{i:mail}}</div>
+<div class="card c09-ins"><div class="icb" style="--k:#A86A12">{{i:building}}</div><div class="t-lbl">Assureur</div><div class="t-xs">Partenaire</div></div>
+<div class="c09-trio">
+  <div class="c09-o"><div class="icb" style="--k:#2F6FD0">{{i:doc}}</div><div><div class="t-mid">Prescription</div><div class="t-sm">ce dont le patient a besoin</div></div></div>
+  <div class="c09-ne">≠</div>
+  <div class="c09-o"><div class="icb" style="--k:#A86A12">{{i:stamp}}</div><div><div class="t-mid">Autorisation</div><div class="t-sm">ce que le partenaire couvre</div></div></div>
+  <div class="c09-ne">≠</div>
+  <div class="c09-o"><div class="icb" style="--k:#0B7A6B">{{i:receipt}}</div><div><div class="t-mid">Paiement</div><div class="t-sm">ce qui est encaissé</div></div></div>
+</div>
+<!--JS-->
+slideX(".c09-acts", at(-0.2), -60);
+const RR = q(".c09-r");
+show(RR, at(0.4), { st: 0.15, d: 0.4 });
+const ST = q(".c09-st .tag");
+tl.set([ST[1], ST[3]], { opacity: 0 }, 0);
+swap(ST[0], ST[1], at(5.2)); swap(ST[2], ST[3], at(5.45));
+slideX(".c09-ask", at(6.0), 60);
+pop(".c09-ins", at(9.8), { s: 0.6 });
+tl.fromTo("#c09-env", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2 }, at(8.5));
+tl.to("#c09-env", { x: 300, y: -40, duration: 1.0, ease: E.move }, at(8.7));
+tl.to("#c09-env", { opacity: 0, scale: 0.5, duration: 0.25 }, at(9.75));
+pop(".c09-wait", at(10.2), { s: 0.6 });
+const O = q(".c09-o"), NE = q(".c09-ne");
+slideX(O[0], at(10.9), -40); pop(NE[0], at(11.6)); slideX(O[1], at(11.8), -40); pop(NE[1], at(12.7)); slideX(O[2], at(12.9), -40);
+tl.fromTo(NE, { scale: 1 }, { scale: 1.2, duration: 0.25, yoyo: true, repeat: 1 }, at(14.6));
+<!--SFX-->
+[[5.38,"ping",0.28],[8.6,"whoosh-short",0.18],[11.08,"pop",0.2],[11.88,"pop",0.2],[12.95,"pop",0.2]]

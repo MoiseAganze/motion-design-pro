@@ -1,0 +1,296 @@
+[
+  {
+    "text": "Chaque",
+    "start": 0.05,
+    "end": 0.49,
+    "id": "w0"
+  },
+  {
+    "text": "mois,",
+    "start": 0.49,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "le",
+    "start": 1,
+    "end": 1.11,
+    "id": "w2"
+  },
+  {
+    "text": "logiciel",
+    "start": 1.11,
+    "end": 1.54,
+    "id": "w3"
+  },
+  {
+    "text": "regroupe",
+    "start": 1.54,
+    "end": 1.98,
+    "id": "w4"
+  },
+  {
+    "text": "les",
+    "start": 1.98,
+    "end": 2.09,
+    "id": "w5"
+  },
+  {
+    "text": "actes",
+    "start": 2.14,
+    "end": 2.44,
+    "id": "w6"
+  },
+  {
+    "text": "par",
+    "start": 2.44,
+    "end": 2.64,
+    "id": "w7"
+  },
+  {
+    "text": "partenaire.",
+    "start": 2.73,
+    "end": 3.41,
+    "id": "w8"
+  },
+  {
+    "text": "Avant",
+    "start": 3.81,
+    "end": 3.95,
+    "id": "w9"
+  },
+  {
+    "text": "l'envoi,",
+    "start": 4.01,
+    "end": 4.76,
+    "id": "w10"
+  },
+  {
+    "text": "il",
+    "start": 4.76,
+    "end": 4.88,
+    "id": "w11"
+  },
+  {
+    "text": "isole",
+    "start": 4.88,
+    "end": 5.26,
+    "id": "w12"
+  },
+  {
+    "text": "tout",
+    "start": 5.26,
+    "end": 5.55,
+    "id": "w13"
+  },
+  {
+    "text": "acte",
+    "start": 5.55,
+    "end": 5.84,
+    "id": "w14"
+  },
+  {
+    "text": "sans",
+    "start": 5.84,
+    "end": 6.07,
+    "id": "w15"
+  },
+  {
+    "text": "autorisation.",
+    "start": 6.15,
+    "end": 7.15,
+    "id": "w16"
+  },
+  {
+    "text": "La",
+    "start": 7.15,
+    "end": 7.53,
+    "id": "w17"
+  },
+  {
+    "text": "facture",
+    "start": 7.53,
+    "end": 7.93,
+    "id": "w18"
+  },
+  {
+    "text": "part",
+    "start": 7.93,
+    "end": 8.04,
+    "id": "w19"
+  },
+  {
+    "text": "avant",
+    "start": 8.31,
+    "end": 8.59,
+    "id": "w20"
+  },
+  {
+    "text": "le",
+    "start": 8.59,
+    "end": 8.72,
+    "id": "w21"
+  },
+  {
+    "text": "5",
+    "start": 8.72,
+    "end": 8.95,
+    "id": "w22"
+  },
+  {
+    "text": "du",
+    "start": 8.95,
+    "end": 9.09,
+    "id": "w23"
+  },
+  {
+    "text": "mois",
+    "start": 9.09,
+    "end": 9.34,
+    "id": "w24"
+  },
+  {
+    "text": "suivant,",
+    "start": 9.41,
+    "end": 10.08,
+    "id": "w25"
+  },
+  {
+    "text": "avec",
+    "start": 10.08,
+    "end": 10.33,
+    "id": "w26"
+  },
+  {
+    "text": "une",
+    "start": 10.33,
+    "end": 10.52,
+    "id": "w27"
+  },
+  {
+    "text": "annexe",
+    "start": 10.52,
+    "end": 10.87,
+    "id": "w28"
+  },
+  {
+    "text": "par",
+    "start": 10.88,
+    "end": 10.9,
+    "id": "w29"
+  },
+  {
+    "text": "patient.",
+    "start": 11.36,
+    "end": 11.75,
+    "id": "w30"
+  },
+  {
+    "text": "Elle",
+    "start": 12,
+    "end": 12.07,
+    "id": "w31"
+  },
+  {
+    "text": "est",
+    "start": 12.07,
+    "end": 12.3,
+    "id": "w32"
+  },
+  {
+    "text": "ensuite",
+    "start": 12.3,
+    "end": 12.84,
+    "id": "w33"
+  },
+  {
+    "text": "suivie,",
+    "start": 12.84,
+    "end": 13.46,
+    "id": "w34"
+  },
+  {
+    "text": "transmise,",
+    "start": 13.46,
+    "end": 14.22,
+    "id": "w35"
+  },
+  {
+    "text": "acceptée,",
+    "start": 14.26,
+    "end": 15.1,
+    "id": "w36"
+  },
+  {
+    "text": "rejetée",
+    "start": 15.13,
+    "end": 15.89,
+    "id": "w37"
+  },
+  {
+    "text": "ou",
+    "start": 15.89,
+    "end": 16.11,
+    "id": "w38"
+  },
+  {
+    "text": "payée.",
+    "start": 16.11,
+    "end": 17.04,
+    "id": "w39"
+  },
+  {
+    "text": "En",
+    "start": 17.04,
+    "end": 17.29,
+    "id": "w40"
+  },
+  {
+    "text": "cas",
+    "start": 17.29,
+    "end": 17.43,
+    "id": "w41"
+  },
+  {
+    "text": "de",
+    "start": 17.53,
+    "end": 17.63,
+    "id": "w42"
+  },
+  {
+    "text": "rejet,",
+    "start": 17.63,
+    "end": 18.24,
+    "id": "w43"
+  },
+  {
+    "text": "on",
+    "start": 18.24,
+    "end": 18.36,
+    "id": "w44"
+  },
+  {
+    "text": "corrige",
+    "start": 18.41,
+    "end": 18.99,
+    "id": "w45"
+  },
+  {
+    "text": "et",
+    "start": 18.99,
+    "end": 19.1,
+    "id": "w46"
+  },
+  {
+    "text": "on",
+    "start": 19.17,
+    "end": 19.33,
+    "id": "w47"
+  },
+  {
+    "text": "renvoie.",
+    "start": 19.34,
+    "end": 20.2,
+    "id": "w48"
+  }
+]

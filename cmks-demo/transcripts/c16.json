@@ -1,0 +1,212 @@
+[
+  {
+    "text": "Chaque",
+    "start": 0.05,
+    "end": 0.4,
+    "id": "w0"
+  },
+  {
+    "text": "soir,",
+    "start": 0.4,
+    "end": 0.75,
+    "id": "w1"
+  },
+  {
+    "text": "chaque",
+    "start": 1,
+    "end": 1.21,
+    "id": "w2"
+  },
+  {
+    "text": "caissier",
+    "start": 1.21,
+    "end": 1.73,
+    "id": "w3"
+  },
+  {
+    "text": "clôture",
+    "start": 1.81,
+    "end": 2.18,
+    "id": "w4"
+  },
+  {
+    "text": "sa",
+    "start": 2.2,
+    "end": 2.32,
+    "id": "w5"
+  },
+  {
+    "text": "caisse.",
+    "start": 2.4,
+    "end": 3.22,
+    "id": "w6"
+  },
+  {
+    "text": "Les",
+    "start": 3.27,
+    "end": 3.41,
+    "id": "w7"
+  },
+  {
+    "text": "recettes",
+    "start": 3.47,
+    "end": 3.89,
+    "id": "w8"
+  },
+  {
+    "text": "sont",
+    "start": 4.22,
+    "end": 4.32,
+    "id": "w9"
+  },
+  {
+    "text": "séparées,",
+    "start": 4.32,
+    "end": 5.08,
+    "id": "w10"
+  },
+  {
+    "text": "cash,",
+    "start": 5.08,
+    "end": 5.52,
+    "id": "w11"
+  },
+  {
+    "text": "partenaire,",
+    "start": 5.52,
+    "end": 6.54,
+    "id": "w12"
+  },
+  {
+    "text": "entreprise,",
+    "start": 6.55,
+    "end": 7.5,
+    "id": "w13"
+  },
+  {
+    "text": "sport",
+    "start": 7.5,
+    "end": 8.4,
+    "id": "w14"
+  },
+  {
+    "text": "et",
+    "start": 8.4,
+    "end": 8.51,
+    "id": "w15"
+  },
+  {
+    "text": "par",
+    "start": 8.51,
+    "end": 8.67,
+    "id": "w16"
+  },
+  {
+    "text": "des",
+    "start": 8.9,
+    "end": 8.93,
+    "id": "w17"
+  },
+  {
+    "text": "patients.",
+    "start": 8.93,
+    "end": 9.58,
+    "id": "w18"
+  },
+  {
+    "text": "Les",
+    "start": 9.75,
+    "end": 9.89,
+    "id": "w19"
+  },
+  {
+    "text": "créances",
+    "start": 9.95,
+    "end": 10.37,
+    "id": "w20"
+  },
+  {
+    "text": "sont",
+    "start": 10.71,
+    "end": 10.81,
+    "id": "w21"
+  },
+  {
+    "text": "suivies",
+    "start": 10.81,
+    "end": 11.29,
+    "id": "w22"
+  },
+  {
+    "text": "par",
+    "start": 11.34,
+    "end": 11.52,
+    "id": "w23"
+  },
+  {
+    "text": "ancienneté",
+    "start": 11.55,
+    "end": 12.34,
+    "id": "w24"
+  },
+  {
+    "text": "et",
+    "start": 12.34,
+    "end": 12.48,
+    "id": "w25"
+  },
+  {
+    "text": "tous",
+    "start": 12.48,
+    "end": 12.52,
+    "id": "w26"
+  },
+  {
+    "text": "exportent",
+    "start": 13.03,
+    "end": 13.29,
+    "id": "w27"
+  },
+  {
+    "text": "vers",
+    "start": 13.39,
+    "end": 13.63,
+    "id": "w28"
+  },
+  {
+    "text": "la",
+    "start": 13.63,
+    "end": 13.73,
+    "id": "w29"
+  },
+  {
+    "text": "comptabilité",
+    "start": 13.81,
+    "end": 14.64,
+    "id": "w30"
+  },
+  {
+    "text": "au",
+    "start": 14.64,
+    "end": 14.75,
+    "id": "w31"
+  },
+  {
+    "text": "format",
+    "start": 14.75,
+    "end": 15.13,
+    "id": "w32"
+  },
+  {
+    "text": "Cisco",
+    "start": 15.39,
+    "end": 15.89,
+    "id": "w33"
+  },
+  {
+    "text": "ADA.",
+    "start": 15.89,
+    "end": 16.22,
+    "id": "w34"
+  }
+]

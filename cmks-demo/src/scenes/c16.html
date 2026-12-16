@@ -1,0 +1,47 @@
+<!--CSS-->
+.c16-cs { position: absolute; left: 110px; top: 180px; width: 600px; padding: 26px 30px; }
+.c16-l { display: flex; justify-content: space-between; align-items: baseline; padding: 12px 0; border-bottom: 2px solid #EEF3F1; font-size: 26px; font-weight: 600; color: #3F555C; }
+.c16-l b { font-family: "Outfit", sans-serif; font-size: 40px; color: #10262E; }
+.c16-rv { position: absolute; left: 800px; top: 180px; width: 1010px; padding: 26px 30px; }
+.c16-bar { display: flex; height: 92px; border-radius: 16px; overflow: hidden; margin-top: 18px; background: #E3EAEC; }
+.c16-bar > div { height: 100%; transform-origin: left center; }
+.c16-lg { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 18px; }
+.c16-lg div { display: flex; align-items: center; gap: 10px; font-size: 24px; font-weight: 700; }
+.c16-lg b { width: 18px; height: 18px; border-radius: 5px; }
+.c16-ag { position: absolute; left: 110px; top: 580px; width: 1050px; padding: 26px 30px; }
+.c16-ar { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 18px; margin-top: 14px; font-size: 25px; font-weight: 700; }
+.c16-ab { height: 38px; border-radius: 10px; transform-origin: left center; }
+.c16-ex { position: absolute; left: 1260px; top: 620px; width: 550px; padding: 26px 30px; text-align: center; border: 3px solid #A86A12; }
+.c16-ex .icb { width: 110px; height: 110px; padding: 24px; margin: 0 auto 14px; border-radius: 24px; }
+<!--HTML-->
+<svg class="svgl"><path id="c16-arr" d="M 1160 790 L 1250 790" stroke="#A86A12" stroke-width="6"/></svg>
+<div class="card c16-cs"><div class="row" style="margin-bottom:8px"><div class="icb" style="--k:#0B7A6B">{{i:cash}}</div><div><div class="t-mid">Clôture de caisse</div><div class="t-sm">Chaque soir, par caissier · montants d'exemple</div></div></div>
+  <div class="c16-l"><span>Montant théorique</span><b><span id="c16-t">0</span></b></div>
+  <div class="c16-l"><span>Montant compté</span><b><span id="c16-c">0</span></b></div>
+  <div style="margin-top:16px"><span class="tag g c16-ok" style="font-size:26px"><span class="d"></span>Écart : 0 · caisse clôturée</span></div></div>
+<div class="card c16-rv"><div class="t-mid">Recettes séparées par origine</div><div class="t-xs">Répartition illustrative</div>
+  <div class="c16-bar"><div class="te" style="width:30%"></div><div class="bl" style="width:32%"></div><div class="oc" style="width:16%"></div><div style="width:10%;background:#0F3B45"></div><div class="o" style="width:12%"></div></div>
+  <div class="c16-lg"><div><b class="te"></b>Cash</div><div><b class="bl"></b>Partenaires</div><div><b class="oc"></b>Entreprises</div><div><b style="background:#0F3B45"></b>Sport</div><div><b class="o"></b>Part des patients</div></div></div>
+<div class="card c16-ag"><div class="t-mid">Créances par ancienneté</div>
+  <div class="c16-ar"><span>0 – 30 j</span><div class="c16-ab g" style="width:85%"></div></div>
+  <div class="c16-ar"><span>31 – 60 j</span><div class="c16-ab oc" style="width:55%"></div></div>
+  <div class="c16-ar"><span>61 – 90 j</span><div class="c16-ab o" style="width:30%"></div></div>
+  <div class="c16-ar"><span>+ 90 j</span><div class="c16-ab r" style="width:14%"></div></div></div>
+<div class="card c16-ex"><div class="icb" style="--k:#A86A12">{{i:export}}</div><div class="t-mid">Export comptable</div><div class="t-sm" style="margin-top:6px">Format SYSCOHADA</div></div>
+<!--JS-->
+slideX(".c16-cs", at(-0.3), -60);
+count("#c16-t", 0, 1250000, at(0.6), 1.0, (v) => Math.round(v).toLocaleString("fr-FR"));
+count("#c16-c", 0, 1250000, at(1.0), 1.0, (v) => Math.round(v).toLocaleString("fr-FR"));
+pop(".c16-ok", at(2.3), { s: 0.7 });
+slideX(".c16-rv", at(3.2), 60);
+const SG = q(".c16-bar > div"), LG = q(".c16-lg > div");
+[5.0, 5.45, 6.45, 7.4, 8.85].forEach((c, i) => {
+  tl.fromTo(SG[i], { scaleX: 0 }, { scaleX: 1, duration: 0.45, ease: E.in }, at(c));
+  pop([LG[i]], at(c + 0.05), { s: 0.7, d: 0.35 });
+});
+slideX(".c16-ag", at(9.6), -60);
+tl.fromTo(q(".c16-ab"), { scaleX: 0 }, { scaleX: 1, duration: 0.6, ease: E.in, stagger: 0.18 }, at(10.6));
+draw("#c16-arr", at(12.9), 0.35);
+slideX(".c16-ex", at(13.1), 60);
+<!--SFX-->
+[[2.4,"ping",0.25],[5.08,"click-soft",0.2],[5.52,"click-soft",0.2],[6.55,"click-soft",0.2],[7.5,"click-soft",0.2],[8.93,"click-soft",0.2],[13.2,"whoosh-short",0.18]]

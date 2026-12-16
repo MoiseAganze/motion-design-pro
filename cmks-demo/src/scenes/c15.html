@@ -1,0 +1,66 @@
+<!--CSS-->
+.c15-p1, .c15-p2 { position: absolute; inset: 0; }
+.c15-bk { position: absolute; top: 200px; width: 400px; height: 640px; padding: 22px; border-top: 10px solid var(--k); }
+.c15-bk .t-lbl { margin-bottom: 14px; }
+.c15-ch { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; background: #F4F7F8; margin-bottom: 10px; font-size: 22px; font-weight: 600; }
+.c15-ch b { width: 12px; height: 12px; border-radius: 50%; background: #1E9E5E; flex: none; }
+.c15-bad { background: #FCE8E6; color: #B8332A; }
+.c15-bad b { background: #D9443A; }
+.c15-hold { position: absolute; left: 1420px; top: 200px; width: 390px; height: 300px; padding: 22px; border: 3px dashed #D9443A; }
+.c15-inv { position: absolute; left: 200px; top: 210px; width: 560px; height: 700px; }
+.c15-pg { position: absolute; left: 0; top: 0; width: 560px; height: 700px; padding: 30px 34px; }
+.c15-pg .ln { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 2px solid #EEF3F1; font-size: 24px; font-weight: 600; color: #3F555C; }
+.c15-ax { background: #F7FAF9; }
+.c15-dl { position: absolute; left: 900px; top: 200px; width: 560px; padding: 22px 26px; display: flex; align-items: center; gap: 22px; }
+.c15-cal { width: 120px; height: 130px; border-radius: 16px; overflow: hidden; box-shadow: 0 6px 16px rgba(0,0,0,.12); flex: none; text-align: center; background: #fff; }
+.c15-cal .m { background: #A86A12; color: #fff; font-weight: 700; font-size: 20px; padding: 6px 0; }
+.c15-cal .d5 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 64px; line-height: 92px; }
+.c15-ps { position: absolute; padding: 16px 22px; display: flex; align-items: center; gap: 12px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; border-left: 8px solid var(--k); }
+.c15-ps .ic { width: 34px; height: 34px; color: var(--k); }
+<!--HTML-->
+<div class="c15-p1">
+  <div class="card c15-bk" style="left:110px;--k:#2F6FD0"><div class="t-lbl">Partenaire A</div>
+    <div class="c15-ch"><b></b>Consultation · Mme K.</div><div class="c15-ch"><b></b>Radio · Mme K.</div><div class="c15-ch"><b></b>Séance kiné 1 à 12 · Mme K.</div><div class="c15-ch"><b></b>Consultation · patient E</div><div class="c15-ch c15-bad" id="c15-bad"><b></b>Analyse · sans autorisation</div></div>
+  <div class="card c15-bk" style="left:540px;--k:#0B7A6B"><div class="t-lbl">Partenaire B</div>
+    <div class="c15-ch"><b></b>Séance kiné · patient F</div><div class="c15-ch"><b></b>Médicaments · patient G</div><div class="c15-ch"><b></b>Consultation · patient H</div></div>
+  <div class="card c15-bk" style="left:970px;--k:#A86A12"><div class="t-lbl">Entreprise C</div>
+    <div class="c15-ch"><b></b>Consultation · salarié I</div><div class="c15-ch"><b></b>Analyse · salarié J</div></div>
+  <div class="card c15-hold"><div class="row"><div class="icb" style="--k:#D9443A;width:52px;height:52px;padding:11px">{{i:alert}}</div><div class="t-lbl">Mis de côté</div></div><div class="t-sm" style="margin-top:10px">À régulariser avant facturation</div></div>
+</div>
+<div class="c15-p2">
+  <div class="c15-inv">
+    <div class="card c15-pg c15-ax" style="left:60px;top:-30px">Annexe</div>
+    <div class="card c15-pg c15-ax" style="left:30px;top:-15px"></div>
+    <div class="card c15-pg"><div class="row"><div class="icb" style="--k:#A86A12">{{i:receipt}}</div><div><div class="t-mid">Facture mensuelle</div><div class="t-sm">Partenaire A · actes du mois</div></div></div>
+      <div style="margin-top:18px"><div class="ln"><span>Consultations</span><span>✓ autorisées</span></div><div class="ln"><span>Imagerie</span><span>✓ autorisée</span></div><div class="ln"><span>Kinésithérapie</span><span>✓ 12 / 12</span></div><div class="ln"><span>Part patient déduite</span><span>✓</span></div></div>
+      <div class="t-xs" style="margin-top:20px">+ une annexe détaillée par patient</div></div>
+  </div>
+  <div class="card c15-dl"><div class="c15-cal"><div class="m">MOIS SUIVANT</div><div class="d5">5</div></div><div><div class="t-lbl">Envoi avant le 5</div><div class="t-sm">Alerte automatique avant l'échéance</div></div></div>
+  <svg class="svgl"><path class="c15-ar" d="M 1010 545 L 1010 590" stroke="#8A979C" stroke-width="5"/><path class="c15-ar" d="M 1010 685 L 1010 730" stroke="#8A979C" stroke-width="5"/><path class="c15-ar" d="M 1165 640 L 1435 640" stroke="#D9443A" stroke-width="5"/><path id="c15-loop" d="M 1600 595 C 1640 440, 1380 420, 1165 490" stroke="#D9443A" stroke-width="5"/></svg>
+  <div class="card c15-ps" style="left:900px;top:460px;--k:#2F6FD0">{{i:mail}}Transmise</div>
+  <div class="card c15-ps" style="left:900px;top:600px;--k:#1E9E5E">{{i:check}}Acceptée</div>
+  <div class="card c15-ps" style="left:1450px;top:600px;--k:#D9443A">{{i:x}}Rejetée</div>
+  <div class="card c15-ps" style="left:900px;top:740px;--k:#0B7A6B">{{i:cash}}Payée</div>
+  <div class="t-lbl c-r abs c15-fix" style="left:1300px;top:370px;font-size:28px">Corriger, puis renvoyer</div>
+</div>
+<!--JS-->
+const BK = q(".c15-bk");
+slideX(BK[0], at(-0.3), -40); slideX(BK[1], at(1.4), -40); slideX(BK[2], at(2.0), -40);
+show(q(".c15-bk .c15-ch"), at(1.7), { st: 0.08, d: 0.3, y: -20 });
+slideX(".c15-hold", at(4.0), 60);
+tl.to("#c15-bad", { x: 1310, y: -110, duration: 0.8, ease: E.move }, at(4.9));
+hide(".c15-p1", at(6.8), 0.35);
+const PG = q(".c15-pg");
+slideX(PG[2], at(7.15), -60);
+slideX(".c15-dl", at(8.2), 60);
+tl.fromTo(".c15-cal", { rotation: -12 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1,0.4)" }, at(8.6));
+tl.fromTo([PG[0], PG[1]], { opacity: 0, x: -30, y: 30 }, { opacity: 1, x: 0, y: 0, duration: 0.4, stagger: 0.15, ease: E.in }, at(10.4));
+const PS = q(".c15-ps"), AR = q(".c15-ar");
+pop([PS[0]], at(13.3)); draw([AR[0]], at(13.9), 0.3);
+pop([PS[1]], at(14.1)); draw([AR[2]], at(14.9), 0.3);
+pop([PS[2]], at(15.0)); draw([AR[1]], at(15.8), 0.3);
+pop([PS[3]], at(16.0));
+draw("#c15-loop", at(17.4), 0.8);
+show(".c15-fix", at(18.2));
+<!--SFX-->
+[[1.54,"whoosh-short",0.16],[4.9,"error",0.15],[8.72,"pop",0.22],[13.46,"click-soft",0.22],[14.26,"click-soft",0.22],[15.13,"click-soft",0.22],[16.11,"ping",0.25],[18.41,"whoosh-short",0.16]]

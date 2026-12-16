@@ -1,0 +1,193 @@
+<template>
+  <style>
+/* ===== CMKS demo — shared design system (inlined into every scene by build.mjs) ===== */
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(rgba(16,38,46,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,38,46,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  font-family: "Inter", sans-serif; color: #10262E;
+}
+#root * { box-sizing: border-box; }
+.abs { position: absolute; }
+.ic { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* header (chapter reminder) */
+.hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: center; gap: 18px; }
+.hdr-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: var(--cc, #0F3B45); border-radius: 10px; padding: 4px 14px; }
+.hdr-t { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; color: #10262E; }
+.hdr-c { font-size: 22px; font-weight: 600; color: var(--cc, #0F3B45); margin-left: 6px; opacity: .85; }
+
+/* chapter panel (transition) */
+.panel { position: absolute; inset: 0; z-index: 50; background: var(--cc, #0F3B45); color: #fff; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+.panel-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; opacity: .22; margin-bottom: -40px; }
+.panel-t { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.panel-c { font-size: 34px; font-weight: 600; margin-top: 26px; opacity: .85; }
+.panel-out { position: absolute; inset: 0; z-index: 60; background: var(--nc, #0F3B45); }
+
+/* building blocks */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 12px 32px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); }
+.node { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 10px 28px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); white-space: nowrap; }
+.node .ib { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.node .nl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.node .ns { font-size: 22px; color: #5A6E74; font-weight: 500; margin-top: 2px; }
+.ib { color: #fff; }
+.icb { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.t-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; line-height: 1.05; }
+.t-mid { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; }
+.t-lbl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.t-sm { font-size: 28px; font-weight: 500; color: #3F555C; }
+.t-xs { font-size: 24px; font-weight: 600; color: #5A6E74; }
+.tag { display: inline-flex; align-items: center; gap: 10px; border-radius: 9px; padding: 7px 14px; font-weight: 700; font-size: 24px; color: #fff; background: #8A979C; white-space: nowrap; }
+.tag .d { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.9); }
+.g { background: #1E9E5E; } .o { background: #E9821E; } .r { background: #D9443A; } .v { background: #7A4FD3; } .gr { background: #8A979C; } .te { background: #0B7A6B; } .bl { background: #2F6FD0; } .oc { background: #B07316; }
+.c-g { color: #1E9E5E; } .c-o { color: #E9821E; } .c-r { color: #D9443A; } .c-v { color: #7A4FD3; } .c-te { color: #0B7A6B; } .c-bl { color: #2F6FD0; } .c-oc { color: #B07316; }
+.tok { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #10262E; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; box-shadow: 0 8px 22px rgba(16,38,46,.25); border: 5px solid #fff; }
+.doc { position: absolute; width: 74px; height: 92px; background: #fff; border-radius: 10px; border: 3px solid #10262E; box-shadow: 0 6px 16px rgba(16,38,46,.18); padding: 18px 12px; }
+.doc i { display: block; height: 6px; border-radius: 3px; background: #10262E; opacity: .35; margin-bottom: 9px; }
+.svgl { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.svgl path, .svgl line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bell { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #E9821E; color: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.row { display: flex; align-items: center; gap: 16px; }
+.strike { position: absolute; height: 6px; background: #D9443A; border-radius: 3px; transform-origin: left center; }
+
+.c01-p1 { position: absolute; inset: 0; }
+.c01-box { position: absolute; width: 520px; padding: 30px 34px; display: flex; align-items: center; gap: 26px; }
+.c01-box .icb { width: 120px; height: 120px; border-radius: 26px; padding: 24px; }
+.c01-cloud { left: 700px; top: 170px; }
+.c01-srv { left: 700px; top: 660px; }
+.c01-tagwrap { position: absolute; left: 1260px; top: 700px; }
+.c01-tagwrap .tag { position: absolute; left: 0; top: 0; font-size: 28px; }
+.c01-cut { position: absolute; left: 924px; top: 470px; width: 72px; height: 72px; border-radius: 50%; background: #D9443A; color: #fff; padding: 15px; }
+.c01-sync { position: absolute; left: 924px; top: 470px; width: 72px; height: 72px; border-radius: 50%; background: #1E9E5E; color: #fff; padding: 15px; }
+.c01-side { position: absolute; left: 150px; width: 470px; }
+.c01-p2 { position: absolute; inset: 0; }
+.c01-lab { position: absolute; width: 440px; }
+.c01-lab .t-mid { font-size: 40px; }
+.c01-lab .t-sm { margin-top: 8px; }
+.c01-core { position: absolute; left: 760px; top: 520px; width: 400px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; border: 3px solid #10262E; }
+.c01-core .icb { background: #10262E; }
+  </style>
+  <div id="root" class="scene" data-composition-id="c01" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="hdr" style="--cc:#0F3B45"><span class="hdr-n">01</span><span class="hdr-t">Architecture & trois circuits</span><span class="hdr-c">· Vue d'ensemble</span></div>
+<div class="c01-p1">
+  <svg class="svgl"><path id="c01-link" d="M 960 380 L 960 660" stroke="#0B7A6B" stroke-width="8"/><path id="c01-linkx" d="M 960 380 L 960 660" stroke="#D9443A" stroke-width="8" stroke-dasharray="14 16" opacity="0"/></svg>
+  <div class="card c01-box c01-cloud"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.2 11 3.8 3.8 0 0 1 18 18.5z"/></svg></div><div><div class="t-mid">Cloud</div><div class="t-sm">Application en ligne</div></div></div>
+  <div class="card c01-box c01-srv"><div class="icb" style="--k:#0F3B45"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.6"/><rect x="3" y="13.5" width="18" height="7" rx="1.6"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div><div><div class="t-mid">Serveur local</div><div class="t-sm">Sur place, au CMKS</div></div></div>
+  <div class="c01-cut"><svg class="ic" viewBox="0 0 24 24"><path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><path d="M12 19h.01"/><path d="M3 3l18 18"/></svg></div>
+  <div class="c01-sync"><svg class="ic" viewBox="0 0 24 24"><path d="M20 11a8 8 0 0 0-14.3-4.3"/><path d="M4.5 3.5v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.3"/><path d="M19.5 20.5v-4h-4"/></svg></div>
+  <div class="c01-side" style="top:250px"><div class="t-lbl">Accès depuis chaque poste</div><div class="t-sm" style="margin-top:6px">Navigateur web, connexion sécurisée</div></div>
+  <div class="c01-tagwrap"><div class="tag o c01-t1"><span class="d"></span>Internet coupé</div><div class="tag te c01-t2"><span class="d"></span>Le serveur local prend le relais</div><div class="tag g c01-t3"><span class="d"></span>Resynchronisation automatique</div></div>
+</div>
+<div class="c01-p2">
+  <svg class="svgl">
+    <circle class="c01-c" cx="800" cy="470" r="250" fill="rgba(11,122,107,0.13)" stroke="#0B7A6B" stroke-width="5"/>
+    <circle class="c01-c" cx="1120" cy="470" r="250" fill="rgba(47,111,208,0.13)" stroke="#2F6FD0" stroke-width="5"/>
+    <circle class="c01-c" cx="960" cy="730" r="250" fill="rgba(168,106,18,0.13)" stroke="#A86A12" stroke-width="5"/>
+  </svg>
+  <div class="c01-lab" style="left:110px;top:300px"><div class="t-mid c-te">Administratif &amp; financier</div><div class="t-sm">Accueil, catégorie, tarifs, paiement, couverture</div></div>
+  <div class="c01-lab" style="left:1400px;top:300px"><div class="t-mid c-bl">Clinique &amp; médical</div><div class="t-sm">Consultation, examens, résultats, traitement, suivi</div></div>
+  <div class="c01-lab" style="left:1250px;top:800px"><div class="t-mid c-oc">Contractuel &amp; comptable</div><div class="t-sm">Conventions, plafonds, factures, créances, trésorerie</div></div>
+  <div class="card c01-core"><div class="icb"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A2 2 0 0 1 5 4.5h4l2 2.2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="t-lbl" style="font-size:34px">Dossier patient unique</div></div>
+</div>
+    <div class="panel" style="--cc:#0F3B45"><div class="panel-n">01</div><div class="panel-t">Architecture & trois circuits</div><div class="panel-c">Vue d'ensemble</div></div>
+    <div class="panel-out" style="--nc:#0F3B45"></div>
+  </div>
+  <script>
+    (function () {
+    const SCENE = "c01", A = 2, D = 25.3, HAS_PANEL = true, HAS_OUT = true;
+/* ===== CMKS demo — shared animation helpers (inlined into every scene by build.mjs) =====
+   Injected before this file: SCENE (id), A (voice start, s), D (scene duration, s), HAS_PANEL, HAS_OUT */
+const R = [...document.querySelectorAll('[data-composition-id="' + SCENE + '"]')].find((e) => e.classList.contains("scene")) || document.querySelector('[data-composition-id="' + SCENE + '"]');
+const q = (s) => R.querySelectorAll(s);
+const q1 = (s) => R.querySelector(s);
+const E = { in: "power3.out", move: "power2.inOut", pop: "back.out(1.7)", out: "power2.in" };
+const tl = gsap.timeline({ paused: true });
+const at = (s) => A + s; // voice-relative time -> scene time
+const el = (x) => (typeof x === "string" ? q(x) : x);
+
+function show(x, t, o = {}) { // rise in
+  tl.fromTo(el(x), { opacity: 0, y: o.y ?? 26 }, { opacity: 1, y: 0, duration: o.d ?? 0.5, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function fade(x, t, d = 0.4) { tl.fromTo(el(x), { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t); }
+function pop(x, t, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, scale: o.s ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: E.pop, stagger: o.st ?? 0 }, t);
+}
+function slideX(x, t, dx = -80, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: o.d ?? 0.55, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function wipe(x, t, d = 0.6, from = "left") {
+  const start = { left: "inset(0 100% 0 0)", top: "inset(0 0 100% 0)", right: "inset(0 0 0 100%)" }[from];
+  tl.fromTo(el(x), { clipPath: start }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: E.move }, t);
+}
+function hide(x, t, d = 0.3) { tl.to(el(x), { opacity: 0, duration: d, ease: "none" }, t); }
+function to(x, t, vars) { tl.to(el(x), Object.assign({ duration: 0.6, ease: E.move }, vars), t); }
+function draw(x, t, d = 0.8, ease = E.move) {
+  el(x).forEach((p) => {
+    const L = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = L + " " + (L + 2);
+    tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, t);
+  });
+}
+function swap(a, b, t, d = 0.25) { // crossfade a -> b (status changes)
+  tl.to(el(a), { opacity: 0, duration: d, ease: "none" }, t);
+  tl.fromTo(el(b), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: d + 0.1, ease: E.pop }, t);
+}
+function count(x, from, toV, t, d = 1.2, fmt = (v) => Math.round(v)) {
+  const n = el(x)[0]; const o = { v: from };
+  tl.fromTo(o, { v: from }, { v: toV, duration: d, ease: "power1.out", onUpdate: () => { n.textContent = fmt(o.v); } }, t);
+}
+function strike(x, t, d = 0.35) { tl.fromTo(el(x), { scaleX: 0 }, { scaleX: 1, duration: d, ease: E.in }, t); }
+function ring(x, t) { // notification wiggle
+  tl.fromTo(el(x), { rotation: -18 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, t);
+}
+function travel(x, t, pts, d = 1.2) { // move through [x,y] waypoints
+  const seg = d / pts.length;
+  pts.forEach((p, i) => tl.to(el(x), { x: p[0], y: p[1], duration: seg, ease: i === pts.length - 1 ? E.in : "none" }, t + i * seg));
+}
+
+/* chapter panel + header + exit cover */
+if (HAS_PANEL) {
+  tl.set(q(".panel"), { xPercent: 0 }, 0);
+  tl.fromTo(q(".panel-t, .panel-c"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: E.in, stagger: 0.08 }, 0.05);
+  tl.to(q(".panel"), { xPercent: -100, duration: 0.55, ease: "power3.inOut" }, A - 0.45);
+  tl.fromTo(q(".hdr"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E.in }, A - 0.1);
+}
+if (HAS_OUT) {
+  tl.fromTo(q(".panel-out"), { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: "power3.in" }, D - 0.46);
+}
+
+tl.set(".c01-cut, .c01-sync, .c01-tagwrap .tag", { opacity: 0 }, 0);
+slideX(".c01-cloud", at(0.6), -60);
+show(".c01-side", at(2.0));
+slideX(".c01-srv", at(4.3), -60);
+draw("#c01-link", at(4.8), 0.6);
+// internet cut
+tl.to("#c01-link", { opacity: 0.15, duration: 0.2 }, at(6.6));
+tl.to("#c01-linkx", { opacity: 1, duration: 0.2 }, at(6.6));
+pop(".c01-cut", at(6.6));
+pop(".c01-t1", at(6.7), { s: 0.7 });
+swap(".c01-t1", ".c01-t2", at(7.2));
+tl.fromTo(".c01-srv", { boxShadow: "0 12px 32px rgba(16,38,46,0.10)" }, { boxShadow: "0 0 0 8px rgba(11,122,107,0.35)", duration: 0.4 }, at(7.2));
+// resync
+tl.to("#c01-linkx", { opacity: 0, duration: 0.2 }, at(7.8));
+tl.to("#c01-link", { opacity: 1, duration: 0.2 }, at(7.8));
+swap(".c01-cut", ".c01-sync", at(7.8));
+tl.fromTo(".c01-sync", { rotation: 0 }, { rotation: 360, duration: 1.2, ease: E.move }, at(8.0));
+swap(".c01-t2", ".c01-t3", at(9.4));
+// part 2
+hide(".c01-p1", at(11.0), 0.4);
+const C = q(".c01-c"), L = q(".c01-lab");
+const O = ["800 470", "1120 470", "960 730"];
+[12.4, 15.0, 17.4].forEach((c, i) => {
+  tl.fromTo(C[i], { scale: 0, opacity: 0, svgOrigin: O[i] }, { scale: 1, opacity: 1, svgOrigin: O[i], duration: 0.6, ease: E.pop }, at(c));
+  show(L[i], at(c + 0.15));
+});
+pop(".c01-core", at(20.7), { s: 0.4 });
+    window.__timelines["c01"] = tl;
+    })();
+  </script>
+</template>

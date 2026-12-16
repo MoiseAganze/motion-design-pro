@@ -1,0 +1,73 @@
+<!--CSS-->
+.c05-cat { position: absolute; top: 170px; width: 262px; height: 220px; padding: 22px 16px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; text-align: center; }
+.c05-cat .icb { width: 80px; height: 80px; padding: 17px; border-radius: 18px; }
+.c05-cat .t-lbl { font-size: 27px; line-height: 1.12; }
+.c05-sel { position: absolute; top: 158px; width: 286px; height: 244px; border-radius: 28px; border: 6px solid #0B7A6B; }
+.c05-k { left: 0; top: 0; width: 70px; height: 70px; font-size: 30px; border-width: 4px; }
+.c05-p2, .c05-p3 { position: absolute; inset: 0; }
+.c05-box { position: absolute; top: 520px; padding: 24px 26px; }
+.c05-box .icb { width: 64px; height: 64px; }
+.c05-br { border-radius: 22px; overflow: hidden; }
+.c05-bh { height: 46px; background: #10262E; display: flex; align-items: center; gap: 10px; padding: 0 18px; }
+.c05-bh i { width: 13px; height: 13px; border-radius: 50%; background: #5A6E74; display: block; }
+.c05-ck { display: flex; align-items: center; gap: 12px; font-size: 26px; font-weight: 600; margin-top: 14px; }
+.c05-ck .ci { width: 36px; height: 36px; border-radius: 50%; background: #1E9E5E; color: #fff; padding: 7px; flex: none; }
+.c05-num { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 40px; color: #0B7A6B; margin-top: 8px; }
+.c05-rl { display: flex; align-items: center; gap: 12px; font-size: 25px; font-weight: 600; margin-top: 12px; color: #3F555C; }
+.c05-rl b { width: 12px; height: 12px; border-radius: 3px; background: #A86A12; flex: none; }
+.c05-gear { position: absolute; left: 860px; top: 600px; width: 170px; height: 170px; color: #0B7A6B; }
+<!--HTML-->
+<svg class="svgl"><path id="c05-a1" d="M 520 690 L 700 690" stroke="#0B7A6B" stroke-width="6"/><path id="c05-a2" d="M 1220 690 L 1380 690" stroke="#0B7A6B" stroke-width="6"/><path id="c05-a3" d="M 560 690 L 840 690" stroke="#A86A12" stroke-width="6"/><path id="c05-a4" d="M 1050 690 L 1330 690" stroke="#A86A12" stroke-width="6"/></svg>
+<div class="card c05-cat" style="left:110px"><div class="icb" style="--k:#0B7A6B">{{i:cash}}</div><div class="t-lbl">Patient cash</div></div>
+<div class="card c05-cat" style="left:394px"><div class="icb" style="--k:#2F6FD0">{{i:globe}}</div><div class="t-lbl">Partenaire avec portail</div></div>
+<div class="card c05-cat" style="left:678px"><div class="icb" style="--k:#A86A12">{{i:doc}}</div><div class="t-lbl">Convention écrite</div></div>
+<div class="card c05-cat" style="left:962px"><div class="icb" style="--k:#0F3B45">{{i:building}}</div><div class="t-lbl">Entreprise</div></div>
+<div class="card c05-cat" style="left:1246px"><div class="icb" style="--k:#0F3B45">{{i:dumbbell}}</div><div class="t-lbl">Abonné sport</div></div>
+<div class="card c05-cat" style="left:1530px"><div class="icb" style="--k:#7A4FD3">{{i:plus}}</div><div class="t-lbl">Urgence</div></div>
+<div class="c05-sel" style="left:382px"></div>
+<div class="tok c05-k" style="left:610px;top:140px">K</div>
+<div class="c05-p2">
+  <div class="card c05-box" style="left:110px;width:400px"><div class="row"><div class="icb" style="--k:#0B7A6B">{{i:shield}}</div><div class="t-lbl">Chargé des partenaires</div></div><div class="t-sm" style="margin-top:12px">Vérifie la carte ou l'attestation</div></div>
+  <div class="card c05-br" style="position:absolute;left:710px;top:500px;width:500px"><div class="c05-bh"><i></i><i></i><i></i><span style="color:#fff;font-size:20px;font-weight:600;margin-left:8px">Portail de l'assureur</span></div>
+    <div style="padding:10px 24px 24px"><div class="c05-ck"><div class="ci">{{i:check}}</div>Identité confirmée</div><div class="c05-ck"><div class="ci">{{i:check}}</div>Affiliation valide</div><div class="c05-ck"><div class="ci">{{i:check}}</div>Prestations couvertes</div></div></div>
+  <div class="card c05-box" style="left:1390px;width:420px"><div class="row"><div class="icb" style="--k:#10262E">{{i:folder}}</div><div class="t-lbl">Dossier Mme K.</div></div><div class="t-xs" style="margin-top:14px">N° de vérification</div><div class="c05-num">VRF-48213</div></div>
+</div>
+<div class="c05-p3">
+  <div class="card c05-box" style="left:110px;top:480px;width:440px"><div class="row"><div class="icb" style="--k:#A86A12">{{i:doc}}</div><div class="t-lbl">Convention écrite</div></div>
+    <div class="c05-rl"><b></b>Tarifs spécifiques</div><div class="c05-rl"><b></b>Actes couverts et exclus</div><div class="c05-rl"><b></b>Plafonds et nombre de séances</div><div class="c05-rl"><b></b>Part à payer par le patient</div></div>
+  <div class="c05-gear" id="c05-gear">{{i:gear}}</div>
+  <div class="t-lbl abs c05-gl" style="left:790px;top:790px;width:320px;text-align:center;font-size:27px">Règles appliquées automatiquement</div>
+  <div class="card c05-box" style="left:1340px;width:470px;border:3px solid #0B7A6B"><div class="row"><div class="icb" style="--k:#0B7A6B">{{i:folder}}</div><div class="t-lbl">Épisode ouvert</div></div><div class="t-sm" style="margin-top:12px">Motif · couverture · autorisation</div><div style="margin-top:14px"><span class="tag g"><span class="d"></span>Prise en charge active</span></div></div>
+</div>
+<!--JS-->
+const CT = q(".c05-cat");
+[-0.2, 3.0, 4.4, 5.95, 6.95, 8.1].forEach((c, i) => pop(CT[i], at(c), { s: 0.7 }));
+// Mme K. selects "portail"
+tl.set(".c05-sel", { opacity: 0 }, 0);
+tl.to([CT[0], CT[2], CT[3], CT[4], CT[5]], { opacity: 0.35, duration: 0.4 }, at(9.5));
+pop(".c05-sel", at(9.5), { s: 1.15 });
+tl.fromTo(".c05-k", { opacity: 0, y: -120 }, { opacity: 1, y: 0, duration: 0.6, ease: "bounce.out" }, at(9.6));
+// portal verification flow
+const B2 = q(".c05-p2 .card");
+slideX(B2[0], at(10.8), -60);
+draw("#c05-a1", at(11.9), 0.4);
+wipe(B2[1], at(12.1), 0.6, "top");
+const CK = q(".c05-ck");
+[12.6, 13.0, 13.9].forEach((c, i) => pop(CK[i], at(c), { s: 0.7 }));
+draw("#c05-a2", at(14.6), 0.4);
+slideX(B2[2], at(14.9), 60);
+pop(".c05-num", at(15.6), { s: 0.5 });
+hide(".c05-p2, #c05-a1, #c05-a2", at(16.9), 0.35);
+// written convention
+tl.set(".c05-p3", { opacity: 1 }, 0);
+const B3 = q(".c05-p3 .card");
+slideX(B3[0], at(17.2), -60);
+show(q(".c05-rl"), at(17.9), { st: 0.18, d: 0.35 });
+draw("#c05-a3", at(19.3), 0.4);
+pop("#c05-gear", at(19.6));
+tl.fromTo("#c05-gear", { rotation: 0 }, { rotation: 240, duration: 2.6, ease: E.move }, at(19.7));
+show(".c05-gl", at(20.1));
+draw("#c05-a4", at(22.2), 0.4);
+slideX(B3[1], at(22.6), 60);
+<!--SFX-->
+[[1.92,"click-soft",0.2],[3.05,"click-soft",0.2],[4.44,"click-soft",0.2],[6.01,"click-soft",0.2],[7.02,"click-soft",0.2],[8.19,"click-soft",0.2],[9.6,"pop",0.28],[12.6,"ping",0.18],[13.9,"ping",0.18],[15.6,"pop",0.25],[22.84,"chime",0.28]]

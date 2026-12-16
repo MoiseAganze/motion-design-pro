@@ -1,0 +1,98 @@
+<!--CSS-->
+.c03-p1, .c03-p2 { position: absolute; inset: 0; }
+.c03-core { position: absolute; left: 790px; top: 500px; width: 340px; padding: 18px 20px; display: flex; align-items: center; gap: 16px; border: 3px solid #10262E; }
+.c03-core .icb { background: #10262E; }
+.c03-r { position: absolute; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 10px 18px 10px 10px; box-shadow: 0 8px 22px rgba(16,38,46,.10); white-space: nowrap; }
+.c03-r .icb { width: 52px; height: 52px; padding: 11px; border-radius: 12px; }
+.c03-r .t-lbl { font-size: 28px; }
+.c03-adm { position: absolute; left: 110px; top: 180px; width: 960px; padding: 30px 34px; }
+.c03-mx { display: grid; grid-template-columns: 230px repeat(4, 1fr); row-gap: 18px; align-items: center; margin-top: 22px; }
+.c03-mx .h { font-size: 21px; font-weight: 700; color: #5A6E74; text-align: center; line-height: 1.15; }
+.c03-mx .rl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 28px; }
+.c03-sw { position: relative; width: 74px; height: 40px; border-radius: 20px; background: #C9D3D5; margin: 0 auto; }
+.c03-sw b { position: absolute; left: 4px; top: 4px; width: 32px; height: 32px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgba(0,0,0,.2); }
+.c03-sw.on { background: #0B7A6B; }
+.c03-sw.on b { left: 38px; }
+.c03-prm { position: absolute; left: 1150px; top: 180px; width: 660px; }
+.c03-pi { display: flex; align-items: center; gap: 18px; padding: 16px 22px; margin-bottom: 16px; }
+.c03-pi .icb { width: 56px; height: 56px; padding: 12px; }
+.c03-pi .t-lbl { flex: 1; }
+.c03-bar { position: relative; width: 170px; height: 8px; border-radius: 4px; background: #D6DFE1; }
+.c03-knob { position: absolute; left: 0; top: -10px; width: 28px; height: 28px; border-radius: 50%; background: #0B7A6B; border: 4px solid #fff; box-shadow: 0 2px 6px rgba(0,0,0,.25); }
+.c03-all { position: absolute; left: 1150px; top: 860px; }
+<!--HTML-->
+<div class="c03-p1">
+  <svg class="svgl" id="c03-lines"></svg>
+  <div class="card c03-core"><div class="icb">{{i:folder}}</div><div class="t-lbl" style="font-size:32px">Dossier patient unique</div></div>
+  <div class="c03-r" style="--k:#0B7A6B"><div class="icb">{{i:desk}}</div><div class="t-lbl">Réception</div></div>
+  <div class="c03-r" style="--k:#0B7A6B"><div class="icb">{{i:cash}}</div><div class="t-lbl">Caisse</div></div>
+  <div class="c03-r" style="--k:#0B7A6B"><div class="icb">{{i:shield}}</div><div class="t-lbl">Partenaires</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:steth}}</div><div class="t-lbl">Médecins</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:kine}}</div><div class="t-lbl">Kinésithérapeutes</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:syringe}}</div><div class="t-lbl">Infirmiers</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:flask}}</div><div class="t-lbl">Laboratoire</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:xray}}</div><div class="t-lbl">Imagerie</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:pill}}</div><div class="t-lbl">Pharmacie</div></div>
+  <div class="c03-r" style="--k:#2F6FD0"><div class="icb">{{i:bed}}</div><div class="t-lbl">Hébergement</div></div>
+  <div class="c03-r" style="--k:#0F3B45"><div class="icb">{{i:dumbbell}}</div><div class="t-lbl">Sport</div></div>
+  <div class="c03-r" style="--k:#A86A12"><div class="icb">{{i:calc}}</div><div class="t-lbl">Comptabilité</div></div>
+  <div class="c03-r" style="--k:#0F3B45"><div class="icb">{{i:chart}}</div><div class="t-lbl">Direction</div></div>
+</div>
+<div class="c03-p2">
+  <div class="card c03-adm">
+    <div class="row"><div class="icb" style="--k:#10262E">{{i:key}}</div><div><div class="t-mid">Administrateur</div><div class="t-sm">Droits d'accès à la carte, par utilisateur</div></div></div>
+    <div class="c03-mx">
+      <div></div><div class="h">Dossier clinique</div><div class="h">Caisse</div><div class="h">Factures</div><div class="h">Paramètres</div>
+      <div class="rl">Réception</div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div>
+      <div class="rl">Médecin</div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div>
+      <div class="rl">Kiné</div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div>
+      <div class="rl">Comptable</div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div><div class="c03-sw"><b></b></div>
+    </div>
+  </div>
+  <div class="c03-prm">
+    <div class="card c03-pi"><div class="icb" style="--k:#0B7A6B">{{i:receipt}}</div><div class="t-lbl">Tarifs</div><div class="c03-bar"><div class="c03-knob"></div></div></div>
+    <div class="card c03-pi"><div class="icb" style="--k:#A86A12">{{i:doc}}</div><div class="t-lbl">Conventions</div><div class="c03-bar"><div class="c03-knob"></div></div></div>
+    <div class="card c03-pi"><div class="icb" style="--k:#2F6FD0">{{i:building}}</div><div class="t-lbl">Services</div><div class="c03-bar"><div class="c03-knob"></div></div></div>
+    <div class="card c03-pi"><div class="icb" style="--k:#2F6FD0">{{i:cal}}</div><div class="t-lbl">Agendas</div><div class="c03-bar"><div class="c03-knob"></div></div></div>
+    <div class="card c03-pi"><div class="icb" style="--k:#0F3B45">{{i:sliders}}</div><div class="t-lbl">Statuts</div><div class="c03-bar"><div class="c03-knob"></div></div></div>
+  </div>
+  <div class="c03-all t-mid">Tout est <span class="c-te">paramétrable</span></div>
+</div>
+<!--JS-->
+// ring layout (static positions computed once)
+const RN = q(".c03-r"), cx = 960, cy = 548, rx = 690, ry = 345;
+const svg = q1("#c03-lines"); let paths = "";
+RN.forEach((n, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / RN.length;
+  const x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+  const w = 92 + n.textContent.trim().length * 15.5; n.style.left = Math.round(x - w / 2) + "px"; n.style.top = Math.round(y - 36) + "px";
+  paths += `<path class="c03-l" d="M ${cx} ${cy} L ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#10262E" stroke-width="3" opacity=".18"/>`;
+});
+svg.innerHTML = paths;
+const LN = q(".c03-l");
+pop(".c03-core", at(-0.2), { s: 0.5 });
+[3.6, 4.5, 5.25, 6.35, 7.25, 8.5, 9.4, 10.35, 11.2, 12.1, 13.2, 14.0, 15.2].forEach((c, i) => {
+  draw([LN[i]], at(c - 0.15), 0.3);
+  pop(RN[i], at(c), { s: 0.6, d: 0.35 });
+});
+hide(".c03-p1", at(16.3), 0.35);
+// admin rights matrix
+slideX(".c03-adm", at(16.5), -60);
+const SW = q(".c03-sw");
+const on = [0, 1, 4, 7, 8, 11, 14, 15]; // which toggles get switched on
+tl.set(SW, { backgroundColor: "#C9D3D5" }, 0);
+tl.set(q(".c03-sw b"), { x: 0 }, 0);
+on.forEach((k, j) => {
+  const t = at(18.6) + j * 0.3;
+  tl.to(SW[k], { backgroundColor: "#0B7A6B", duration: 0.2 }, t);
+  tl.to(SW[k].querySelector("b"), { x: 34, duration: 0.25, ease: E.in }, t);
+});
+// parameters
+const PI = q(".c03-pi"), KN = q(".c03-knob");
+[21.6, 22.2, 23.4, 24.3, 25.2].forEach((c, i) => {
+  slideX(PI[i], at(c), 60, { d: 0.45 });
+  tl.fromTo(KN[i], { x: 0 }, { x: [110, 60, 130, 80, 100][i], duration: 0.6, ease: E.move }, at(c + 0.35));
+});
+show(".c03-all", at(25.9));
+<!--SFX-->
+[[3.68,"click-soft",0.2],[6.42,"click-soft",0.2],[9.44,"click-soft",0.2],[12.18,"click-soft",0.2],[15.28,"click-soft",0.2],[16.6,"whoosh-short",0.18],[18.6,"click",0.2],[19.5,"click",0.2],[20.4,"click",0.2],[25.96,"pop",0.25]]

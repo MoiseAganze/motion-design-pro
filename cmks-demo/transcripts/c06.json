@@ -1,0 +1,410 @@
+[
+  {
+    "text": "La",
+    "start": 0.06,
+    "end": 0.13,
+    "id": "w0"
+  },
+  {
+    "text": "tarification",
+    "start": 0.13,
+    "end": 0.93,
+    "id": "w1"
+  },
+  {
+    "text": "est",
+    "start": 0.93,
+    "end": 1.13,
+    "id": "w2"
+  },
+  {
+    "text": "automatique.",
+    "start": 1.13,
+    "end": 1.96,
+    "id": "w3"
+  },
+  {
+    "text": "Selon",
+    "start": 2.3,
+    "end": 2.45,
+    "id": "w4"
+  },
+  {
+    "text": "la",
+    "start": 2.45,
+    "end": 2.6,
+    "id": "w5"
+  },
+  {
+    "text": "prestation,",
+    "start": 2.6,
+    "end": 3.52,
+    "id": "w6"
+  },
+  {
+    "text": "la",
+    "start": 3.52,
+    "end": 3.69,
+    "id": "w7"
+  },
+  {
+    "text": "catégorie",
+    "start": 3.69,
+    "end": 4.23,
+    "id": "w8"
+  },
+  {
+    "text": "et",
+    "start": 4.23,
+    "end": 4.5,
+    "id": "w9"
+  },
+  {
+    "text": "la",
+    "start": 4.5,
+    "end": 4.77,
+    "id": "w10"
+  },
+  {
+    "text": "convention,",
+    "start": 4.77,
+    "end": 5.55,
+    "id": "w11"
+  },
+  {
+    "text": "le",
+    "start": 5.55,
+    "end": 5.82,
+    "id": "w12"
+  },
+  {
+    "text": "système",
+    "start": 5.82,
+    "end": 6.19,
+    "id": "w13"
+  },
+  {
+    "text": "calcule",
+    "start": 6.27,
+    "end": 6.84,
+    "id": "w14"
+  },
+  {
+    "text": "la",
+    "start": 6.84,
+    "end": 6.9,
+    "id": "w15"
+  },
+  {
+    "text": "part",
+    "start": 6.98,
+    "end": 7.2,
+    "id": "w16"
+  },
+  {
+    "text": "du",
+    "start": 7.2,
+    "end": 7.32,
+    "id": "w17"
+  },
+  {
+    "text": "partenaire",
+    "start": 7.32,
+    "end": 7.96,
+    "id": "w18"
+  },
+  {
+    "text": "et",
+    "start": 7.96,
+    "end": 8.11,
+    "id": "w19"
+  },
+  {
+    "text": "la",
+    "start": 8.11,
+    "end": 8.26,
+    "id": "w20"
+  },
+  {
+    "text": "part",
+    "start": 8.26,
+    "end": 8.48,
+    "id": "w21"
+  },
+  {
+    "text": "du",
+    "start": 8.48,
+    "end": 8.54,
+    "id": "w22"
+  },
+  {
+    "text": "patient.",
+    "start": 8.61,
+    "end": 9.27,
+    "id": "w23"
+  },
+  {
+    "text": "Personne",
+    "start": 9.54,
+    "end": 9.84,
+    "id": "w24"
+  },
+  {
+    "text": "ne",
+    "start": 9.84,
+    "end": 9.91,
+    "id": "w25"
+  },
+  {
+    "text": "saisit",
+    "start": 9.99,
+    "end": 10.4,
+    "id": "w26"
+  },
+  {
+    "text": "de",
+    "start": 10.4,
+    "end": 10.47,
+    "id": "w27"
+  },
+  {
+    "text": "prix",
+    "start": 10.54,
+    "end": 10.77,
+    "id": "w28"
+  },
+  {
+    "text": "à",
+    "start": 10.84,
+    "end": 10.89,
+    "id": "w29"
+  },
+  {
+    "text": "la",
+    "start": 10.89,
+    "end": 11.03,
+    "id": "w30"
+  },
+  {
+    "text": "main.",
+    "start": 11.03,
+    "end": 11.43,
+    "id": "w31"
+  },
+  {
+    "text": "Ici,",
+    "start": 11.82,
+    "end": 12.06,
+    "id": "w32"
+  },
+  {
+    "text": "80%",
+    "start": 12.06,
+    "end": 12.75,
+    "id": "w33"
+  },
+  {
+    "text": "sont",
+    "start": 12.82,
+    "end": 13.16,
+    "id": "w34"
+  },
+  {
+    "text": "couverts.",
+    "start": 13.16,
+    "end": 14.28,
+    "id": "w35"
+  },
+  {
+    "text": "Madame",
+    "start": 14.54,
+    "end": 14.78,
+    "id": "w36"
+  },
+  {
+    "text": "K.",
+    "start": 14.78,
+    "end": 15.11,
+    "id": "w37"
+  },
+  {
+    "text": "règle",
+    "start": 15.11,
+    "end": 15.47,
+    "id": "w38"
+  },
+  {
+    "text": "ses",
+    "start": 15.54,
+    "end": 15.77,
+    "id": "w39"
+  },
+  {
+    "text": "20%",
+    "start": 15.77,
+    "end": 16.34,
+    "id": "w40"
+  },
+  {
+    "text": "à",
+    "start": 16.34,
+    "end": 16.43,
+    "id": "w41"
+  },
+  {
+    "text": "la",
+    "start": 16.43,
+    "end": 16.44,
+    "id": "w42"
+  },
+  {
+    "text": "caisse.",
+    "start": 16.44,
+    "end": 17.16,
+    "id": "w43"
+  },
+  {
+    "text": "Espace,",
+    "start": 17.4,
+    "end": 18.12,
+    "id": "w44"
+  },
+  {
+    "text": "Mobile",
+    "start": 18.13,
+    "end": 18.5,
+    "id": "w45"
+  },
+  {
+    "text": "Money,",
+    "start": 18.58,
+    "end": 18.92,
+    "id": "w46"
+  },
+  {
+    "text": "Carte",
+    "start": 18.99,
+    "end": 19.31,
+    "id": "w47"
+  },
+  {
+    "text": "ou",
+    "start": 19.31,
+    "end": 19.76,
+    "id": "w48"
+  },
+  {
+    "text": "Virement.",
+    "start": 19.76,
+    "end": 20.48,
+    "id": "w49"
+  },
+  {
+    "text": "Le",
+    "start": 20.48,
+    "end": 20.74,
+    "id": "w50"
+  },
+  {
+    "text": "reçu",
+    "start": 20.74,
+    "end": 21.02,
+    "id": "w51"
+  },
+  {
+    "text": "est",
+    "start": 21.02,
+    "end": 21.23,
+    "id": "w52"
+  },
+  {
+    "text": "numéroté,",
+    "start": 21.29,
+    "end": 22.2,
+    "id": "w53"
+  },
+  {
+    "text": "l'acte",
+    "start": 22.2,
+    "end": 22.64,
+    "id": "w54"
+  },
+  {
+    "text": "passe",
+    "start": 23.08,
+    "end": 23.09,
+    "id": "w55"
+  },
+  {
+    "text": "au",
+    "start": 23.18,
+    "end": 23.25,
+    "id": "w56"
+  },
+  {
+    "text": "vert,",
+    "start": 23.25,
+    "end": 23.6,
+    "id": "w57"
+  },
+  {
+    "text": "et",
+    "start": 23.6,
+    "end": 23.86,
+    "id": "w58"
+  },
+  {
+    "text": "elle",
+    "start": 23.86,
+    "end": 23.91,
+    "id": "w59"
+  },
+  {
+    "text": "apparaît",
+    "start": 23.91,
+    "end": 24.33,
+    "id": "w60"
+  },
+  {
+    "text": "automatiquement",
+    "start": 24.33,
+    "end": 25.09,
+    "id": "w61"
+  },
+  {
+    "text": "dans",
+    "start": 25.16,
+    "end": 25.36,
+    "id": "w62"
+  },
+  {
+    "text": "la",
+    "start": 25.36,
+    "end": 25.42,
+    "id": "w63"
+  },
+  {
+    "text": "file",
+    "start": 25.42,
+    "end": 25.66,
+    "id": "w64"
+  },
+  {
+    "text": "d'attente",
+    "start": 25.66,
+    "end": 26.12,
+    "id": "w65"
+  },
+  {
+    "text": "de",
+    "start": 26.12,
+    "end": 26.28,
+    "id": "w66"
+  },
+  {
+    "text": "l'orthopédiste.",
+    "start": 26.28,
+    "end": 27.24,
+    "id": "w67"
+  }
+]

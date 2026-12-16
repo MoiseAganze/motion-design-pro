@@ -1,0 +1,344 @@
+[
+  {
+    "text": "Il",
+    "start": 0.04,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "prescrit",
+    "start": 0.17,
+    "end": 0.85,
+    "id": "w1"
+  },
+  {
+    "text": "en",
+    "start": 0.85,
+    "end": 1.02,
+    "id": "w2"
+  },
+  {
+    "text": "un",
+    "start": 1.02,
+    "end": 1.19,
+    "id": "w3"
+  },
+  {
+    "text": "seul",
+    "start": 1.19,
+    "end": 1.46,
+    "id": "w4"
+  },
+  {
+    "text": "geste,",
+    "start": 1.48,
+    "end": 2.15,
+    "id": "w5"
+  },
+  {
+    "text": "une",
+    "start": 2.15,
+    "end": 2.39,
+    "id": "w6"
+  },
+  {
+    "text": "radio,",
+    "start": 2.39,
+    "end": 2.84,
+    "id": "w7"
+  },
+  {
+    "text": "des",
+    "start": 2.96,
+    "end": 3.04,
+    "id": "w8"
+  },
+  {
+    "text": "anthalgiques",
+    "start": 3.04,
+    "end": 3.78,
+    "id": "w9"
+  },
+  {
+    "text": "et",
+    "start": 3.9,
+    "end": 3.96,
+    "id": "w10"
+  },
+  {
+    "text": "douze",
+    "start": 3.96,
+    "end": 4.25,
+    "id": "w11"
+  },
+  {
+    "text": "séances",
+    "start": 4.25,
+    "end": 4.66,
+    "id": "w12"
+  },
+  {
+    "text": "de",
+    "start": 4.73,
+    "end": 4.8,
+    "id": "w13"
+  },
+  {
+    "text": "kinésithérapie.",
+    "start": 4.92,
+    "end": 6.36,
+    "id": "w14"
+  },
+  {
+    "text": "Chaque",
+    "start": 6.4,
+    "end": 6.73,
+    "id": "w15"
+  },
+  {
+    "text": "prescription",
+    "start": 6.87,
+    "end": 7.44,
+    "id": "w16"
+  },
+  {
+    "text": "part",
+    "start": 7.49,
+    "end": 7.75,
+    "id": "w17"
+  },
+  {
+    "text": "automatiquement",
+    "start": 7.75,
+    "end": 8.7,
+    "id": "w18"
+  },
+  {
+    "text": "vers",
+    "start": 8.7,
+    "end": 8.95,
+    "id": "w19"
+  },
+  {
+    "text": "le",
+    "start": 8.95,
+    "end": 9.07,
+    "id": "w20"
+  },
+  {
+    "text": "bon",
+    "start": 9.07,
+    "end": 9.12,
+    "id": "w21"
+  },
+  {
+    "text": "service,",
+    "start": 9.39,
+    "end": 9.8,
+    "id": "w22"
+  },
+  {
+    "text": "l'imagerie,",
+    "start": 9.84,
+    "end": 10.69,
+    "id": "w23"
+  },
+  {
+    "text": "la",
+    "start": 10.69,
+    "end": 10.84,
+    "id": "w24"
+  },
+  {
+    "text": "pharmacie,",
+    "start": 10.84,
+    "end": 11.59,
+    "id": "w25"
+  },
+  {
+    "text": "la",
+    "start": 11.59,
+    "end": 11.93,
+    "id": "w26"
+  },
+  {
+    "text": "kinésithérapie.",
+    "start": 11.93,
+    "end": 13.16,
+    "id": "w27"
+  },
+  {
+    "text": "Selon",
+    "start": 13.2,
+    "end": 13.52,
+    "id": "w28"
+  },
+  {
+    "text": "les",
+    "start": 13.52,
+    "end": 13.74,
+    "id": "w29"
+  },
+  {
+    "text": "cas,",
+    "start": 13.74,
+    "end": 14.12,
+    "id": "w30"
+  },
+  {
+    "text": "aussi",
+    "start": 14.12,
+    "end": 14.46,
+    "id": "w31"
+  },
+  {
+    "text": "le",
+    "start": 14.46,
+    "end": 14.59,
+    "id": "w32"
+  },
+  {
+    "text": "laboratoire,",
+    "start": 14.61,
+    "end": 15.54,
+    "id": "w33"
+  },
+  {
+    "text": "les",
+    "start": 15.54,
+    "end": 15.72,
+    "id": "w34"
+  },
+  {
+    "text": "soins",
+    "start": 15.72,
+    "end": 15.92,
+    "id": "w35"
+  },
+  {
+    "text": "infirmiers,",
+    "start": 16.12,
+    "end": 16.76,
+    "id": "w36"
+  },
+  {
+    "text": "l'hébergement",
+    "start": 16.76,
+    "end": 17.93,
+    "id": "w37"
+  },
+  {
+    "text": "ou",
+    "start": 17.93,
+    "end": 18.11,
+    "id": "w38"
+  },
+  {
+    "text": "le",
+    "start": 18.11,
+    "end": 18.28,
+    "id": "w39"
+  },
+  {
+    "text": "sport.",
+    "start": 18.28,
+    "end": 18.87,
+    "id": "w40"
+  },
+  {
+    "text": "Chaque",
+    "start": 19.08,
+    "end": 19.46,
+    "id": "w41"
+  },
+  {
+    "text": "service",
+    "start": 19.55,
+    "end": 20,
+    "id": "w42"
+  },
+  {
+    "text": "est",
+    "start": 20,
+    "end": 20.22,
+    "id": "w43"
+  },
+  {
+    "text": "notifié,",
+    "start": 20.22,
+    "end": 20.83,
+    "id": "w44"
+  },
+  {
+    "text": "mais",
+    "start": 20.83,
+    "end": 21.17,
+    "id": "w45"
+  },
+  {
+    "text": "la",
+    "start": 21.17,
+    "end": 21.23,
+    "id": "w46"
+  },
+  {
+    "text": "demande",
+    "start": 21.23,
+    "end": 21.64,
+    "id": "w47"
+  },
+  {
+    "text": "reste",
+    "start": 21.64,
+    "end": 21.8,
+    "id": "w48"
+  },
+  {
+    "text": "orange",
+    "start": 22.07,
+    "end": 22.31,
+    "id": "w49"
+  },
+  {
+    "text": "tant",
+    "start": 22.37,
+    "end": 22.56,
+    "id": "w50"
+  },
+  {
+    "text": "que",
+    "start": 22.56,
+    "end": 22.68,
+    "id": "w51"
+  },
+  {
+    "text": "le",
+    "start": 22.68,
+    "end": 22.7,
+    "id": "w52"
+  },
+  {
+    "text": "financement",
+    "start": 22.77,
+    "end": 23.21,
+    "id": "w53"
+  },
+  {
+    "text": "n'est",
+    "start": 23.21,
+    "end": 23.3,
+    "id": "w54"
+  },
+  {
+    "text": "pas",
+    "start": 23.46,
+    "end": 23.6,
+    "id": "w55"
+  },
+  {
+    "text": "validé.",
+    "start": 23.6,
+    "end": 24.08,
+    "id": "w56"
+  }
+]

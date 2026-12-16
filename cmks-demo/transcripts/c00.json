@@ -1,0 +1,260 @@
+[
+  {
+    "text": "Une",
+    "start": 0.04,
+    "end": 0.26,
+    "id": "w0"
+  },
+  {
+    "text": "patiente",
+    "start": 0.26,
+    "end": 0.94,
+    "id": "w1"
+  },
+  {
+    "text": "arrive",
+    "start": 0.94,
+    "end": 1.39,
+    "id": "w2"
+  },
+  {
+    "text": "au",
+    "start": 1.46,
+    "end": 1.63,
+    "id": "w3"
+  },
+  {
+    "text": "CMKS.",
+    "start": 1.63,
+    "end": 2.16,
+    "id": "w4"
+  },
+  {
+    "text": "En",
+    "start": 2.16,
+    "end": 2.4,
+    "id": "w5"
+  },
+  {
+    "text": "quelques",
+    "start": 2.4,
+    "end": 2.79,
+    "id": "w6"
+  },
+  {
+    "text": "minutes,",
+    "start": 2.82,
+    "end": 3.4,
+    "id": "w7"
+  },
+  {
+    "text": "son",
+    "start": 3.4,
+    "end": 3.56,
+    "id": "w8"
+  },
+  {
+    "text": "dossier",
+    "start": 3.56,
+    "end": 3.96,
+    "id": "w9"
+  },
+  {
+    "text": "va",
+    "start": 3.96,
+    "end": 4.07,
+    "id": "w10"
+  },
+  {
+    "text": "passer",
+    "start": 4.08,
+    "end": 4.29,
+    "id": "w11"
+  },
+  {
+    "text": "par",
+    "start": 4.29,
+    "end": 4.64,
+    "id": "w12"
+  },
+  {
+    "text": "la",
+    "start": 4.64,
+    "end": 4.79,
+    "id": "w13"
+  },
+  {
+    "text": "réception,",
+    "start": 4.79,
+    "end": 5.53,
+    "id": "w14"
+  },
+  {
+    "text": "la",
+    "start": 5.63,
+    "end": 5.67,
+    "id": "w15"
+  },
+  {
+    "text": "caisse,",
+    "start": 5.85,
+    "end": 6.44,
+    "id": "w16"
+  },
+  {
+    "text": "le",
+    "start": 6.44,
+    "end": 6.68,
+    "id": "w17"
+  },
+  {
+    "text": "médecin,",
+    "start": 6.68,
+    "end": 7.44,
+    "id": "w18"
+  },
+  {
+    "text": "l'imagerie,",
+    "start": 7.44,
+    "end": 8.31,
+    "id": "w19"
+  },
+  {
+    "text": "la",
+    "start": 8.32,
+    "end": 8.52,
+    "id": "w20"
+  },
+  {
+    "text": "pharmacie",
+    "start": 8.52,
+    "end": 9.38,
+    "id": "w21"
+  },
+  {
+    "text": "et",
+    "start": 9.46,
+    "end": 9.6,
+    "id": "w22"
+  },
+  {
+    "text": "la",
+    "start": 9.6,
+    "end": 9.76,
+    "id": "w23"
+  },
+  {
+    "text": "kinésie",
+    "start": 9.76,
+    "end": 10.32,
+    "id": "w24"
+  },
+  {
+    "text": "thérapie.",
+    "start": 10.32,
+    "end": 11.23,
+    "id": "w25"
+  },
+  {
+    "text": "Voici",
+    "start": 11.44,
+    "end": 11.56,
+    "id": "w26"
+  },
+  {
+    "text": "comment",
+    "start": 11.56,
+    "end": 12.01,
+    "id": "w27"
+  },
+  {
+    "text": "le",
+    "start": 12.01,
+    "end": 12.14,
+    "id": "w28"
+  },
+  {
+    "text": "logiciel",
+    "start": 12.14,
+    "end": 12.68,
+    "id": "w29"
+  },
+  {
+    "text": "du",
+    "start": 12.68,
+    "end": 12.97,
+    "id": "w30"
+  },
+  {
+    "text": "CMKS",
+    "start": 12.97,
+    "end": 13.39,
+    "id": "w31"
+  },
+  {
+    "text": "fait",
+    "start": 13.39,
+    "end": 13.87,
+    "id": "w32"
+  },
+  {
+    "text": "circuler",
+    "start": 13.87,
+    "end": 14.36,
+    "id": "w33"
+  },
+  {
+    "text": "chaque",
+    "start": 14.36,
+    "end": 14.61,
+    "id": "w34"
+  },
+  {
+    "text": "information.",
+    "start": 15.07,
+    "end": 15.72,
+    "id": "w35"
+  },
+  {
+    "text": "Sans",
+    "start": 15.96,
+    "end": 16.03,
+    "id": "w36"
+  },
+  {
+    "text": "papier",
+    "start": 16.03,
+    "end": 16.49,
+    "id": "w37"
+  },
+  {
+    "text": "perdu",
+    "start": 16.49,
+    "end": 16.87,
+    "id": "w38"
+  },
+  {
+    "text": "et",
+    "start": 16.87,
+    "end": 16.98,
+    "id": "w39"
+  },
+  {
+    "text": "sans",
+    "start": 17.11,
+    "end": 17.31,
+    "id": "w40"
+  },
+  {
+    "text": "double",
+    "start": 17.35,
+    "end": 17.63,
+    "id": "w41"
+  },
+  {
+    "text": "saisie.",
+    "start": 17.64,
+    "end": 18.44,
+    "id": "w42"
+  }
+]

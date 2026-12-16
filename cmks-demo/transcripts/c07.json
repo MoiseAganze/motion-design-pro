@@ -1,0 +1,248 @@
+[
+  {
+    "text": "L'infirmier",
+    "start": 0.04,
+    "end": 0.71,
+    "id": "w0"
+  },
+  {
+    "text": "prend",
+    "start": 0.72,
+    "end": 1.05,
+    "id": "w1"
+  },
+  {
+    "text": "ses",
+    "start": 1.06,
+    "end": 1.22,
+    "id": "w2"
+  },
+  {
+    "text": "constantes,",
+    "start": 1.29,
+    "end": 2.11,
+    "id": "w3"
+  },
+  {
+    "text": "puis",
+    "start": 2.17,
+    "end": 2.37,
+    "id": "w4"
+  },
+  {
+    "text": "l'orthopédiste",
+    "start": 2.37,
+    "end": 3.19,
+    "id": "w5"
+  },
+  {
+    "text": "ouvre",
+    "start": 3.28,
+    "end": 3.6,
+    "id": "w6"
+  },
+  {
+    "text": "son",
+    "start": 3.6,
+    "end": 3.82,
+    "id": "w7"
+  },
+  {
+    "text": "espace.",
+    "start": 3.82,
+    "end": 4.42,
+    "id": "w8"
+  },
+  {
+    "text": "Les",
+    "start": 4.51,
+    "end": 4.68,
+    "id": "w9"
+  },
+  {
+    "text": "rendez-vous",
+    "start": 4.68,
+    "end": 5.41,
+    "id": "w10"
+  },
+  {
+    "text": "du",
+    "start": 5.42,
+    "end": 5.55,
+    "id": "w11"
+  },
+  {
+    "text": "jour,",
+    "start": 5.55,
+    "end": 5.89,
+    "id": "w12"
+  },
+  {
+    "text": "les",
+    "start": 6,
+    "end": 6.13,
+    "id": "w13"
+  },
+  {
+    "text": "patients",
+    "start": 6.59,
+    "end": 6.77,
+    "id": "w14"
+  },
+  {
+    "text": "payés,",
+    "start": 6.77,
+    "end": 7.28,
+    "id": "w15"
+  },
+  {
+    "text": "en",
+    "start": 7.28,
+    "end": 7.43,
+    "id": "w16"
+  },
+  {
+    "text": "attente,",
+    "start": 7.43,
+    "end": 8.14,
+    "id": "w17"
+  },
+  {
+    "text": "reportés",
+    "start": 8.14,
+    "end": 8.65,
+    "id": "w18"
+  },
+  {
+    "text": "ou",
+    "start": 8.65,
+    "end": 8.76,
+    "id": "w19"
+  },
+  {
+    "text": "annulés.",
+    "start": 8.76,
+    "end": 9.44,
+    "id": "w20"
+  },
+  {
+    "text": "Il",
+    "start": 9.47,
+    "end": 9.6,
+    "id": "w21"
+  },
+  {
+    "text": "consulte",
+    "start": 9.6,
+    "end": 10.22,
+    "id": "w22"
+  },
+  {
+    "text": "les",
+    "start": 10.22,
+    "end": 10.43,
+    "id": "w23"
+  },
+  {
+    "text": "antécédents,",
+    "start": 10.48,
+    "end": 11.46,
+    "id": "w24"
+  },
+  {
+    "text": "saisit",
+    "start": 11.55,
+    "end": 11.81,
+    "id": "w25"
+  },
+  {
+    "text": "la",
+    "start": 11.93,
+    "end": 12.08,
+    "id": "w26"
+  },
+  {
+    "text": "naamnèse",
+    "start": 12.1,
+    "end": 12.74,
+    "id": "w27"
+  },
+  {
+    "text": "et",
+    "start": 12.83,
+    "end": 12.92,
+    "id": "w28"
+  },
+  {
+    "text": "l'examen",
+    "start": 12.92,
+    "end": 13.36,
+    "id": "w29"
+  },
+  {
+    "text": "clinique,",
+    "start": 13.4,
+    "end": 14.11,
+    "id": "w30"
+  },
+  {
+    "text": "puis",
+    "start": 14.29,
+    "end": 14.43,
+    "id": "w31"
+  },
+  {
+    "text": "pose",
+    "start": 14.43,
+    "end": 14.76,
+    "id": "w32"
+  },
+  {
+    "text": "son",
+    "start": 14.76,
+    "end": 14.94,
+    "id": "w33"
+  },
+  {
+    "text": "diagnostic.",
+    "start": 14.94,
+    "end": 15.78,
+    "id": "w34"
+  },
+  {
+    "text": "Une",
+    "start": 15.81,
+    "end": 15.99,
+    "id": "w35"
+  },
+  {
+    "text": "entorse",
+    "start": 16.1,
+    "end": 16.55,
+    "id": "w36"
+  },
+  {
+    "text": "du",
+    "start": 16.55,
+    "end": 16.7,
+    "id": "w37"
+  },
+  {
+    "text": "genou",
+    "start": 16.7,
+    "end": 17.08,
+    "id": "w38"
+  },
+  {
+    "text": "est",
+    "start": 17.08,
+    "end": 17.3,
+    "id": "w39"
+  },
+  {
+    "text": "suspectée.",
+    "start": 17.3,
+    "end": 18.08,
+    "id": "w40"
+  }
+]

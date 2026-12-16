@@ -1,0 +1,16 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; }
+    .pb { position: absolute; left: 96px; right: 96px; bottom: 34px; height: 6px; border-radius: 3px; background: rgba(16,38,46,0.12); overflow: hidden; }
+    .pf { position: absolute; inset: 0; background: #0B7A6B; transform-origin: left center; }
+    .pt { position: absolute; top: 0; width: 3px; height: 6px; background: #EEF3F1; }
+  </style>
+  <div id="root" data-composition-id="progress" data-width="1920" data-height="1080">
+    <div class="pb"><div class="pf" id="progress-fill"></div><div class="pt" style="left:4.085%"></div><div class="pt" style="left:9.279%"></div><div class="pt" style="left:16.575%"></div><div class="pt" style="left:22.754%"></div><div class="pt" style="left:28.456%"></div><div class="pt" style="left:34.256%"></div><div class="pt" style="left:40.418%"></div><div class="pt" style="left:44.727%"></div><div class="pt" style="left:50.264%"></div><div class="pt" style="left:54.127%"></div><div class="pt" style="left:60.306%"></div><div class="pt" style="left:63.874%"></div><div class="pt" style="left:70.595%"></div><div class="pt" style="left:73.015%"></div><div class="pt" style="left:80.229%"></div><div class="pt" style="left:84.928%"></div><div class="pt" style="left:88.822%"></div><div class="pt" style="left:92.487%"></div><div class="pt" style="left:96.676%"></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#progress-fill", { scaleX: 0 }, { scaleX: 1, duration: 487.13, ease: "none" }, 0);
+    window.__timelines["progress"] = tl;
+  </script>
+</template>

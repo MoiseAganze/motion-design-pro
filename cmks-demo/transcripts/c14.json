@@ -1,0 +1,506 @@
+[
+  {
+    "text": "Certains",
+    "start": 0.16,
+    "end": 0.48,
+    "id": "w0"
+  },
+  {
+    "text": "cas",
+    "start": 0.54,
+    "end": 0.71,
+    "id": "w1"
+  },
+  {
+    "text": "suivent",
+    "start": 0.71,
+    "end": 1.16,
+    "id": "w2"
+  },
+  {
+    "text": "un",
+    "start": 1.16,
+    "end": 1.29,
+    "id": "w3"
+  },
+  {
+    "text": "circuit",
+    "start": 1.29,
+    "end": 1.75,
+    "id": "w4"
+  },
+  {
+    "text": "spécial.",
+    "start": 1.75,
+    "end": 2.24,
+    "id": "w5"
+  },
+  {
+    "text": "En",
+    "start": 2.6,
+    "end": 2.63,
+    "id": "w6"
+  },
+  {
+    "text": "urgence,",
+    "start": 2.63,
+    "end": 3.43,
+    "id": "w7"
+  },
+  {
+    "text": "un",
+    "start": 3.55,
+    "end": 3.65,
+    "id": "w8"
+  },
+  {
+    "text": "seul",
+    "start": 3.65,
+    "end": 3.92,
+    "id": "w9"
+  },
+  {
+    "text": "bouton.",
+    "start": 3.92,
+    "end": 4.56,
+    "id": "w10"
+  },
+  {
+    "text": "Les",
+    "start": 4.56,
+    "end": 4.72,
+    "id": "w11"
+  },
+  {
+    "text": "soins",
+    "start": 4.72,
+    "end": 4.99,
+    "id": "w12"
+  },
+  {
+    "text": "commencent",
+    "start": 4.99,
+    "end": 5.52,
+    "id": "w13"
+  },
+  {
+    "text": "tout",
+    "start": 5.52,
+    "end": 5.74,
+    "id": "w14"
+  },
+  {
+    "text": "de",
+    "start": 5.74,
+    "end": 5.85,
+    "id": "w15"
+  },
+  {
+    "text": "suite.",
+    "start": 5.85,
+    "end": 6.32,
+    "id": "w16"
+  },
+  {
+    "text": "La",
+    "start": 6.32,
+    "end": 6.48,
+    "id": "w17"
+  },
+  {
+    "text": "régularisation",
+    "start": 6.48,
+    "end": 7.49,
+    "id": "w18"
+  },
+  {
+    "text": "vient",
+    "start": 7.49,
+    "end": 7.86,
+    "id": "w19"
+  },
+  {
+    "text": "après.",
+    "start": 7.86,
+    "end": 8.44,
+    "id": "w20"
+  },
+  {
+    "text": "Une",
+    "start": 8.64,
+    "end": 8.67,
+    "id": "w21"
+  },
+  {
+    "text": "ordonnance",
+    "start": 8.67,
+    "end": 9.29,
+    "id": "w22"
+  },
+  {
+    "text": "externe",
+    "start": 9.29,
+    "end": 9.69,
+    "id": "w23"
+  },
+  {
+    "text": "est",
+    "start": 9.74,
+    "end": 9.84,
+    "id": "w24"
+  },
+  {
+    "text": "scannée",
+    "start": 9.95,
+    "end": 10.4,
+    "id": "w25"
+  },
+  {
+    "text": "et",
+    "start": 10.4,
+    "end": 10.53,
+    "id": "w26"
+  },
+  {
+    "text": "envoyée",
+    "start": 10.54,
+    "end": 11.03,
+    "id": "w27"
+  },
+  {
+    "text": "directement",
+    "start": 11.12,
+    "end": 11.66,
+    "id": "w28"
+  },
+  {
+    "text": "au",
+    "start": 11.66,
+    "end": 12.04,
+    "id": "w29"
+  },
+  {
+    "text": "service.",
+    "start": 12.04,
+    "end": 12.67,
+    "id": "w30"
+  },
+  {
+    "text": "Pour",
+    "start": 12.84,
+    "end": 12.93,
+    "id": "w31"
+  },
+  {
+    "text": "une",
+    "start": 12.94,
+    "end": 13.13,
+    "id": "w32"
+  },
+  {
+    "text": "hospitalisation,",
+    "start": 13.13,
+    "end": 14.24,
+    "id": "w33"
+  },
+  {
+    "text": "un",
+    "start": 14.24,
+    "end": 14.41,
+    "id": "w34"
+  },
+  {
+    "text": "lit",
+    "start": 14.41,
+    "end": 14.66,
+    "id": "w35"
+  },
+  {
+    "text": "est",
+    "start": 14.66,
+    "end": 14.8,
+    "id": "w36"
+  },
+  {
+    "text": "attribué",
+    "start": 15.31,
+    "end": 15.6,
+    "id": "w37"
+  },
+  {
+    "text": "et",
+    "start": 15.6,
+    "end": 15.76,
+    "id": "w38"
+  },
+  {
+    "text": "chaque",
+    "start": 15.76,
+    "end": 16.08,
+    "id": "w39"
+  },
+  {
+    "text": "nuité",
+    "start": 16.14,
+    "end": 16.37,
+    "id": "w40"
+  },
+  {
+    "text": "est",
+    "start": 16.48,
+    "end": 16.59,
+    "id": "w41"
+  },
+  {
+    "text": "facturée",
+    "start": 16.71,
+    "end": 17.19,
+    "id": "w42"
+  },
+  {
+    "text": "automatiquement.",
+    "start": 17.2,
+    "end": 18.48,
+    "id": "w43"
+  },
+  {
+    "text": "Les",
+    "start": 18.64,
+    "end": 18.66,
+    "id": "w44"
+  },
+  {
+    "text": "abonnés",
+    "start": 18.66,
+    "end": 19.08,
+    "id": "w45"
+  },
+  {
+    "text": "sport",
+    "start": 19.08,
+    "end": 19.38,
+    "id": "w46"
+  },
+  {
+    "text": "ont",
+    "start": 19.38,
+    "end": 19.47,
+    "id": "w47"
+  },
+  {
+    "text": "leur",
+    "start": 19.59,
+    "end": 19.8,
+    "id": "w48"
+  },
+  {
+    "text": "abonnement,",
+    "start": 19.8,
+    "end": 20.55,
+    "id": "w49"
+  },
+  {
+    "text": "leur",
+    "start": 20.55,
+    "end": 20.6,
+    "id": "w50"
+  },
+  {
+    "text": "accès",
+    "start": 21.11,
+    "end": 21.36,
+    "id": "w51"
+  },
+  {
+    "text": "et",
+    "start": 21.37,
+    "end": 21.51,
+    "id": "w52"
+  },
+  {
+    "text": "leur",
+    "start": 21.51,
+    "end": 21.66,
+    "id": "w53"
+  },
+  {
+    "text": "coach,",
+    "start": 22.04,
+    "end": 22.24,
+    "id": "w54"
+  },
+  {
+    "text": "qui",
+    "start": 22.4,
+    "end": 22.44,
+    "id": "w55"
+  },
+  {
+    "text": "ne",
+    "start": 22.44,
+    "end": 22.51,
+    "id": "w56"
+  },
+  {
+    "text": "voient",
+    "start": 22.59,
+    "end": 22.97,
+    "id": "w57"
+  },
+  {
+    "text": "que",
+    "start": 22.97,
+    "end": 23.17,
+    "id": "w58"
+  },
+  {
+    "text": "la",
+    "start": 23.17,
+    "end": 23.23,
+    "id": "w59"
+  },
+  {
+    "text": "aptitude.",
+    "start": 23.35,
+    "end": 24.02,
+    "id": "w60"
+  },
+  {
+    "text": "Les",
+    "start": 24.28,
+    "end": 24.3,
+    "id": "w61"
+  },
+  {
+    "text": "entreprises",
+    "start": 24.3,
+    "end": 24.93,
+    "id": "w62"
+  },
+  {
+    "text": "fournissent",
+    "start": 24.98,
+    "end": 25.63,
+    "id": "w63"
+  },
+  {
+    "text": "un",
+    "start": 25.63,
+    "end": 25.74,
+    "id": "w64"
+  },
+  {
+    "text": "bond",
+    "start": 25.8,
+    "end": 25.9,
+    "id": "w65"
+  },
+  {
+    "text": "de",
+    "start": 25.98,
+    "end": 26.11,
+    "id": "w66"
+  },
+  {
+    "text": "prise",
+    "start": 26.11,
+    "end": 26.24,
+    "id": "w67"
+  },
+  {
+    "text": "en",
+    "start": 26.24,
+    "end": 26.75,
+    "id": "w68"
+  },
+  {
+    "text": "charge.",
+    "start": 26.75,
+    "end": 26.99,
+    "id": "w69"
+  },
+  {
+    "text": "Et",
+    "start": 26.99,
+    "end": 27.16,
+    "id": "w70"
+  },
+  {
+    "text": "toute",
+    "start": 27.16,
+    "end": 27.48,
+    "id": "w71"
+  },
+  {
+    "text": "annulation",
+    "start": 27.54,
+    "end": 28.2,
+    "id": "w72"
+  },
+  {
+    "text": "ou",
+    "start": 28.2,
+    "end": 28.35,
+    "id": "w73"
+  },
+  {
+    "text": "tout",
+    "start": 28.35,
+    "end": 28.62,
+    "id": "w74"
+  },
+  {
+    "text": "remboursement",
+    "start": 28.68,
+    "end": 29.56,
+    "id": "w75"
+  },
+  {
+    "text": "exige",
+    "start": 29.64,
+    "end": 29.91,
+    "id": "w76"
+  },
+  {
+    "text": "un",
+    "start": 29.91,
+    "end": 30.05,
+    "id": "w77"
+  },
+  {
+    "text": "motif",
+    "start": 30.05,
+    "end": 30.18,
+    "id": "w78"
+  },
+  {
+    "text": "et",
+    "start": 30.18,
+    "end": 30.64,
+    "id": "w79"
+  },
+  {
+    "text": "la",
+    "start": 30.64,
+    "end": 30.72,
+    "id": "w80"
+  },
+  {
+    "text": "validation",
+    "start": 30.72,
+    "end": 31.25,
+    "id": "w81"
+  },
+  {
+    "text": "d'un",
+    "start": 31.34,
+    "end": 31.47,
+    "id": "w82"
+  },
+  {
+    "text": "superviseur.",
+    "start": 31.59,
+    "end": 32.47,
+    "id": "w83"
+  }
+]

@@ -1,0 +1,410 @@
+[
+  {
+    "text": "L'assureur",
+    "start": 0.04,
+    "end": 0.66,
+    "id": "w0"
+  },
+  {
+    "text": "accorde",
+    "start": 0.73,
+    "end": 1.19,
+    "id": "w1"
+  },
+  {
+    "text": "les",
+    "start": 1.19,
+    "end": 1.34,
+    "id": "w2"
+  },
+  {
+    "text": "12",
+    "start": 1.39,
+    "end": 1.82,
+    "id": "w3"
+  },
+  {
+    "text": "séances",
+    "start": 1.82,
+    "end": 2.19,
+    "id": "w4"
+  },
+  {
+    "text": "et",
+    "start": 2.44,
+    "end": 2.47,
+    "id": "w5"
+  },
+  {
+    "text": "le",
+    "start": 2.47,
+    "end": 2.61,
+    "id": "w6"
+  },
+  {
+    "text": "compteur",
+    "start": 2.69,
+    "end": 3.13,
+    "id": "w7"
+  },
+  {
+    "text": "s'affiche.",
+    "start": 3.2,
+    "end": 4.16,
+    "id": "w8"
+  },
+  {
+    "text": "Le",
+    "start": 4.19,
+    "end": 4.29,
+    "id": "w9"
+  },
+  {
+    "text": "kinésithérapeute",
+    "start": 4.29,
+    "end": 5.35,
+    "id": "w10"
+  },
+  {
+    "text": "fait",
+    "start": 5.35,
+    "end": 5.62,
+    "id": "w11"
+  },
+  {
+    "text": "son",
+    "start": 5.62,
+    "end": 5.77,
+    "id": "w12"
+  },
+  {
+    "text": "bilan,",
+    "start": 5.82,
+    "end": 6.35,
+    "id": "w13"
+  },
+  {
+    "text": "programme",
+    "start": 6.6,
+    "end": 6.94,
+    "id": "w14"
+  },
+  {
+    "text": "les",
+    "start": 6.94,
+    "end": 7.13,
+    "id": "w15"
+  },
+  {
+    "text": "séances",
+    "start": 7.13,
+    "end": 7.6,
+    "id": "w16"
+  },
+  {
+    "text": "et",
+    "start": 7.6,
+    "end": 7.7,
+    "id": "w17"
+  },
+  {
+    "text": "note",
+    "start": 7.73,
+    "end": 7.74,
+    "id": "w18"
+  },
+  {
+    "text": "chacune",
+    "start": 7.74,
+    "end": 8.5,
+    "id": "w19"
+  },
+  {
+    "text": "d'elles.",
+    "start": 8.6,
+    "end": 9.17,
+    "id": "w20"
+  },
+  {
+    "text": "7",
+    "start": 9.27,
+    "end": 9.58,
+    "id": "w21"
+  },
+  {
+    "text": "sur",
+    "start": 9.58,
+    "end": 9.9,
+    "id": "w22"
+  },
+  {
+    "text": "12,",
+    "start": 9.97,
+    "end": 10.81,
+    "id": "w23"
+  },
+  {
+    "text": "il",
+    "start": 10.82,
+    "end": 11.04,
+    "id": "w24"
+  },
+  {
+    "text": "en",
+    "start": 11.04,
+    "end": 11.21,
+    "id": "w25"
+  },
+  {
+    "text": "reste",
+    "start": 11.32,
+    "end": 11.82,
+    "id": "w26"
+  },
+  {
+    "text": "5.",
+    "start": 11.82,
+    "end": 12.2,
+    "id": "w27"
+  },
+  {
+    "text": "À",
+    "start": 12.24,
+    "end": 12.27,
+    "id": "w28"
+  },
+  {
+    "text": "la",
+    "start": 12.27,
+    "end": 12.4,
+    "id": "w29"
+  },
+  {
+    "text": "10e",
+    "start": 12.49,
+    "end": 12.94,
+    "id": "w30"
+  },
+  {
+    "text": "séance,",
+    "start": 12.94,
+    "end": 13.52,
+    "id": "w31"
+  },
+  {
+    "text": "une",
+    "start": 13.53,
+    "end": 13.74,
+    "id": "w32"
+  },
+  {
+    "text": "alerte",
+    "start": 13.76,
+    "end": 14.17,
+    "id": "w33"
+  },
+  {
+    "text": "prévient.",
+    "start": 14.18,
+    "end": 15.08,
+    "id": "w34"
+  },
+  {
+    "text": "80%",
+    "start": 15.11,
+    "end": 15.82,
+    "id": "w35"
+  },
+  {
+    "text": "du",
+    "start": 15.82,
+    "end": 16.03,
+    "id": "w36"
+  },
+  {
+    "text": "plafond.",
+    "start": 16.03,
+    "end": 17.05,
+    "id": "w37"
+  },
+  {
+    "text": "Le",
+    "start": 17.15,
+    "end": 17.26,
+    "id": "w38"
+  },
+  {
+    "text": "kiné",
+    "start": 17.26,
+    "end": 17.55,
+    "id": "w39"
+  },
+  {
+    "text": "rédige",
+    "start": 17.55,
+    "end": 17.93,
+    "id": "w40"
+  },
+  {
+    "text": "un",
+    "start": 17.99,
+    "end": 18.12,
+    "id": "w41"
+  },
+  {
+    "text": "bilan",
+    "start": 18.12,
+    "end": 18.43,
+    "id": "w42"
+  },
+  {
+    "text": "d'évolution,",
+    "start": 18.47,
+    "end": 19.28,
+    "id": "w43"
+  },
+  {
+    "text": "le",
+    "start": 19.56,
+    "end": 19.64,
+    "id": "w44"
+  },
+  {
+    "text": "médecin",
+    "start": 19.64,
+    "end": 20.21,
+    "id": "w45"
+  },
+  {
+    "text": "le",
+    "start": 20.21,
+    "end": 20.36,
+    "id": "w46"
+  },
+  {
+    "text": "justifie,",
+    "start": 20.36,
+    "end": 21.08,
+    "id": "w47"
+  },
+  {
+    "text": "et",
+    "start": 21.11,
+    "end": 21.2,
+    "id": "w48"
+  },
+  {
+    "text": "une",
+    "start": 21.2,
+    "end": 21.38,
+    "id": "w49"
+  },
+  {
+    "text": "demande",
+    "start": 21.38,
+    "end": 21.74,
+    "id": "w50"
+  },
+  {
+    "text": "de",
+    "start": 21.81,
+    "end": 21.89,
+    "id": "w51"
+  },
+  {
+    "text": "renouvellement",
+    "start": 21.95,
+    "end": 22.69,
+    "id": "w52"
+  },
+  {
+    "text": "par",
+    "start": 22.78,
+    "end": 22.94,
+    "id": "w53"
+  },
+  {
+    "text": "chez",
+    "start": 22.96,
+    "end": 23.21,
+    "id": "w54"
+  },
+  {
+    "text": "l'assureur.",
+    "start": 23.21,
+    "end": 24.05,
+    "id": "w55"
+  },
+  {
+    "text": "Accepter,",
+    "start": 24.11,
+    "end": 24.74,
+    "id": "w56"
+  },
+  {
+    "text": "les",
+    "start": 24.74,
+    "end": 24.89,
+    "id": "w57"
+  },
+  {
+    "text": "nouvelles",
+    "start": 24.95,
+    "end": 25.56,
+    "id": "w58"
+  },
+  {
+    "text": "séances",
+    "start": 25.56,
+    "end": 26.02,
+    "id": "w59"
+  },
+  {
+    "text": "s'ajoutent.",
+    "start": 26.04,
+    "end": 27,
+    "id": "w60"
+  },
+  {
+    "text": "rejeter,",
+    "start": 27.03,
+    "end": 28,
+    "id": "w61"
+  },
+  {
+    "text": "la",
+    "start": 28,
+    "end": 28.11,
+    "id": "w62"
+  },
+  {
+    "text": "patiente",
+    "start": 28.11,
+    "end": 28.55,
+    "id": "w63"
+  },
+  {
+    "text": "peut",
+    "start": 28.57,
+    "end": 28.8,
+    "id": "w64"
+  },
+  {
+    "text": "continuer",
+    "start": 28.8,
+    "end": 29.16,
+    "id": "w65"
+  },
+  {
+    "text": "en",
+    "start": 29.16,
+    "end": 29.44,
+    "id": "w66"
+  },
+  {
+    "text": "cash.",
+    "start": 29.44,
+    "end": 29.88,
+    "id": "w67"
+  }
+]

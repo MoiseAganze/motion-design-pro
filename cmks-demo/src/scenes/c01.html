@@ -1,0 +1,68 @@
+<!--CSS-->
+.c01-p1 { position: absolute; inset: 0; }
+.c01-box { position: absolute; width: 520px; padding: 30px 34px; display: flex; align-items: center; gap: 26px; }
+.c01-box .icb { width: 120px; height: 120px; border-radius: 26px; padding: 24px; }
+.c01-cloud { left: 700px; top: 170px; }
+.c01-srv { left: 700px; top: 660px; }
+.c01-tagwrap { position: absolute; left: 1260px; top: 700px; }
+.c01-tagwrap .tag { position: absolute; left: 0; top: 0; font-size: 28px; }
+.c01-cut { position: absolute; left: 924px; top: 470px; width: 72px; height: 72px; border-radius: 50%; background: #D9443A; color: #fff; padding: 15px; }
+.c01-sync { position: absolute; left: 924px; top: 470px; width: 72px; height: 72px; border-radius: 50%; background: #1E9E5E; color: #fff; padding: 15px; }
+.c01-side { position: absolute; left: 150px; width: 470px; }
+.c01-p2 { position: absolute; inset: 0; }
+.c01-lab { position: absolute; width: 440px; }
+.c01-lab .t-mid { font-size: 40px; }
+.c01-lab .t-sm { margin-top: 8px; }
+.c01-core { position: absolute; left: 760px; top: 520px; width: 400px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; border: 3px solid #10262E; }
+.c01-core .icb { background: #10262E; }
+<!--HTML-->
+<div class="c01-p1">
+  <svg class="svgl"><path id="c01-link" d="M 960 380 L 960 660" stroke="#0B7A6B" stroke-width="8"/><path id="c01-linkx" d="M 960 380 L 960 660" stroke="#D9443A" stroke-width="8" stroke-dasharray="14 16" opacity="0"/></svg>
+  <div class="card c01-box c01-cloud"><div class="icb" style="--k:#2F6FD0">{{i:cloud}}</div><div><div class="t-mid">Cloud</div><div class="t-sm">Application en ligne</div></div></div>
+  <div class="card c01-box c01-srv"><div class="icb" style="--k:#0F3B45">{{i:server}}</div><div><div class="t-mid">Serveur local</div><div class="t-sm">Sur place, au CMKS</div></div></div>
+  <div class="c01-cut">{{i:wifioff}}</div>
+  <div class="c01-sync">{{i:sync}}</div>
+  <div class="c01-side" style="top:250px"><div class="t-lbl">Accès depuis chaque poste</div><div class="t-sm" style="margin-top:6px">Navigateur web, connexion sécurisée</div></div>
+  <div class="c01-tagwrap"><div class="tag o c01-t1"><span class="d"></span>Internet coupé</div><div class="tag te c01-t2"><span class="d"></span>Le serveur local prend le relais</div><div class="tag g c01-t3"><span class="d"></span>Resynchronisation automatique</div></div>
+</div>
+<div class="c01-p2">
+  <svg class="svgl">
+    <circle class="c01-c" cx="800" cy="470" r="250" fill="rgba(11,122,107,0.13)" stroke="#0B7A6B" stroke-width="5"/>
+    <circle class="c01-c" cx="1120" cy="470" r="250" fill="rgba(47,111,208,0.13)" stroke="#2F6FD0" stroke-width="5"/>
+    <circle class="c01-c" cx="960" cy="730" r="250" fill="rgba(168,106,18,0.13)" stroke="#A86A12" stroke-width="5"/>
+  </svg>
+  <div class="c01-lab" style="left:110px;top:300px"><div class="t-mid c-te">Administratif &amp; financier</div><div class="t-sm">Accueil, catégorie, tarifs, paiement, couverture</div></div>
+  <div class="c01-lab" style="left:1400px;top:300px"><div class="t-mid c-bl">Clinique &amp; médical</div><div class="t-sm">Consultation, examens, résultats, traitement, suivi</div></div>
+  <div class="c01-lab" style="left:1250px;top:800px"><div class="t-mid c-oc">Contractuel &amp; comptable</div><div class="t-sm">Conventions, plafonds, factures, créances, trésorerie</div></div>
+  <div class="card c01-core"><div class="icb">{{i:folder}}</div><div class="t-lbl" style="font-size:34px">Dossier patient unique</div></div>
+</div>
+<!--JS-->
+tl.set(".c01-cut, .c01-sync, .c01-tagwrap .tag", { opacity: 0 }, 0);
+slideX(".c01-cloud", at(0.6), -60);
+show(".c01-side", at(2.0));
+slideX(".c01-srv", at(4.3), -60);
+draw("#c01-link", at(4.8), 0.6);
+// internet cut
+tl.to("#c01-link", { opacity: 0.15, duration: 0.2 }, at(6.6));
+tl.to("#c01-linkx", { opacity: 1, duration: 0.2 }, at(6.6));
+pop(".c01-cut", at(6.6));
+pop(".c01-t1", at(6.7), { s: 0.7 });
+swap(".c01-t1", ".c01-t2", at(7.2));
+tl.fromTo(".c01-srv", { boxShadow: "0 12px 32px rgba(16,38,46,0.10)" }, { boxShadow: "0 0 0 8px rgba(11,122,107,0.35)", duration: 0.4 }, at(7.2));
+// resync
+tl.to("#c01-linkx", { opacity: 0, duration: 0.2 }, at(7.8));
+tl.to("#c01-link", { opacity: 1, duration: 0.2 }, at(7.8));
+swap(".c01-cut", ".c01-sync", at(7.8));
+tl.fromTo(".c01-sync", { rotation: 0 }, { rotation: 360, duration: 1.2, ease: E.move }, at(8.0));
+swap(".c01-t2", ".c01-t3", at(9.4));
+// part 2
+hide(".c01-p1", at(11.0), 0.4);
+const C = q(".c01-c"), L = q(".c01-lab");
+const O = ["800 470", "1120 470", "960 730"];
+[12.4, 15.0, 17.4].forEach((c, i) => {
+  tl.fromTo(C[i], { scale: 0, opacity: 0, svgOrigin: O[i] }, { scale: 1, opacity: 1, svgOrigin: O[i], duration: 0.6, ease: E.pop }, at(c));
+  show(L[i], at(c + 0.15));
+});
+pop(".c01-core", at(20.7), { s: 0.4 });
+<!--SFX-->
+[[0.6,"whoosh-short",0.2],[4.3,"whoosh-short",0.2],[6.64,"error",0.25],[7.81,"ping",0.3],[12.47,"pop",0.25],[15.06,"pop",0.25],[17.47,"pop",0.25],[20.84,"chime",0.3]]

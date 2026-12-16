@@ -1,0 +1,59 @@
+<!--CSS-->
+.c08-rx { position: absolute; left: 110px; top: 300px; width: 470px; padding: 26px 28px; }
+.c08-li { display: flex; align-items: center; gap: 14px; padding: 14px 0; border-top: 2px solid #EEF3F1; font-size: 27px; font-weight: 600; }
+.c08-li .icb { width: 48px; height: 48px; padding: 10px; border-radius: 11px; }
+.c08-n { left: 1150px; padding: 12px 20px 12px 12px; gap: 14px; }
+.c08-n .ib { width: 56px; height: 56px; padding: 12px; }
+.c08-n .nl { font-size: 30px; }
+.c08-n .tag { font-size: 21px; margin-left: 8px; }
+.c08-n2 { opacity: 1; border: 2px dashed rgba(16,38,46,.25); box-shadow: none; background: rgba(255,255,255,.7); }
+.c08-tk { position: absolute; left: 0; top: 0; width: 40px; height: 50px; border-radius: 7px; background: #fff; border: 3px solid #2F6FD0; box-shadow: 0 4px 10px rgba(0,0,0,.15); }
+.c08-bell { position: absolute; left: 1120px; width: 42px; height: 42px; padding: 9px; }
+.c08-note { position: absolute; left: 110px; top: 840px; width: 470px; }
+<!--HTML-->
+<svg class="svgl">
+  <path class="c08-c" d="M 580 498 L 820 498 L 1000 228 L 1150 228" stroke="#2F6FD0" stroke-width="5"/>
+  <path class="c08-c" d="M 580 570 L 840 570 L 1000 348 L 1150 348" stroke="#2F6FD0" stroke-width="5"/>
+  <path class="c08-c" d="M 580 642 L 860 642 L 1000 468 L 1150 468" stroke="#2F6FD0" stroke-width="5"/>
+  <path class="c08-c2" d="M 580 700 L 880 700 L 1000 588 L 1150 588" stroke="#10262E" stroke-width="4" stroke-dasharray="10 10" opacity=".35"/>
+  <path class="c08-c2" d="M 580 700 L 900 700 L 1000 708 L 1150 708" stroke="#10262E" stroke-width="4" stroke-dasharray="10 10" opacity=".35"/>
+  <path class="c08-c2" d="M 580 700 L 880 700 L 1000 828 L 1150 828" stroke="#10262E" stroke-width="4" stroke-dasharray="10 10" opacity=".35"/>
+  <path class="c08-c2" d="M 580 700 L 860 700 L 1000 948 L 1150 948" stroke="#10262E" stroke-width="4" stroke-dasharray="10 10" opacity=".35"/>
+</svg>
+<div class="card c08-rx"><div class="row" style="margin-bottom:14px"><div class="icb" style="--k:#2F6FD0">{{i:doc}}</div><div><div class="t-mid">Prescription</div><div class="t-sm">Orthopédiste · Mme K.</div></div></div>
+  <div class="c08-li"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div>Radio du genou</div>
+  <div class="c08-li"><div class="icb" style="--k:#2F6FD0">{{i:pill}}</div>Antalgiques</div>
+  <div class="c08-li"><div class="icb" style="--k:#2F6FD0">{{i:kine}}</div>12 séances de kinésithérapie</div></div>
+<div class="node c08-n" style="top:180px;--k:#2F6FD0"><div class="ib">{{i:xray}}</div><div class="nl">Imagerie</div><span class="tag o c08-o"><span class="d"></span>Attente financement</span></div>
+<div class="node c08-n" style="top:300px;--k:#2F6FD0"><div class="ib">{{i:pill}}</div><div class="nl">Pharmacie</div><span class="tag o c08-o"><span class="d"></span>Attente financement</span></div>
+<div class="node c08-n" style="top:420px;--k:#2F6FD0"><div class="ib">{{i:kine}}</div><div class="nl">Kinésithérapie</div><span class="tag o c08-o"><span class="d"></span>Attente financement</span></div>
+<div class="node c08-n c08-n2" style="top:540px;--k:#5A6E74"><div class="ib">{{i:flask}}</div><div class="nl">Laboratoire</div></div>
+<div class="node c08-n c08-n2" style="top:660px;--k:#5A6E74"><div class="ib">{{i:syringe}}</div><div class="nl">Soins infirmiers</div></div>
+<div class="node c08-n c08-n2" style="top:780px;--k:#5A6E74"><div class="ib">{{i:bed}}</div><div class="nl">Hébergement</div></div>
+<div class="node c08-n c08-n2" style="top:900px;--k:#5A6E74"><div class="ib">{{i:dumbbell}}</div><div class="nl">Sport</div></div>
+<div class="c08-tk"></div><div class="c08-tk"></div><div class="c08-tk"></div>
+<div class="bell c08-bell" style="top:160px">{{i:bell}}</div>
+<div class="bell c08-bell" style="top:280px">{{i:bell}}</div>
+<div class="bell c08-bell" style="top:400px">{{i:bell}}</div>
+<div class="c08-note t-sm">Chaque service reçoit la demande, le prescripteur et les informations utiles.</div>
+<!--JS-->
+slideX(".c08-rx", at(-0.2), -60);
+const LI = q(".c08-li");
+[2.3, 2.95, 3.9].forEach((c, i) => slideX(LI[i], at(c), -30, { d: 0.4 }));
+const NN = q(".c08-n"), CC = q(".c08-c"), C2 = q(".c08-c2"), TK = q(".c08-tk"), BL = q(".c08-bell"), OT = q(".c08-o");
+tl.set(OT, { opacity: 0 }, 0);
+const rt = [[[560, 478], [800, 478], [980, 208], [1110, 208]], [[560, 550], [820, 550], [980, 328], [1110, 328]], [[560, 622], [840, 622], [980, 448], [1110, 448]]];
+[9.8, 10.8, 11.9].forEach((c, i) => {
+  slideX(NN[i], at(c - 0.6), 60, { d: 0.45 });
+  draw([CC[i]], at(c - 0.9), 0.9);
+  tl.set(TK[i], { x: rt[i][0][0], y: rt[i][0][1], opacity: 0 }, 0);
+  tl.to(TK[i], { opacity: 1, duration: 0.1 }, at(c - 0.9));
+  travel([TK[i]], at(c - 0.9), rt[i].slice(1), 0.9);
+  tl.to(TK[i], { opacity: 0, scale: 0.4, duration: 0.2 }, at(c));
+});
+[14.5, 15.6, 16.7, 18.2].forEach((c, i) => { draw([C2[i]], at(c - 0.4), 0.5); slideX(NN[3 + i], at(c), 40, { d: 0.4 }); });
+[20.1, 20.25, 20.4].forEach((c, i) => { pop([BL[i]], at(c), { s: 0.3 }); ring([BL[i]], at(c + 0.2)); });
+[21.9, 22.05, 22.2].forEach((c, i) => pop([OT[i]], at(c), { s: 0.6 }));
+fade(".c08-note", at(6.6));
+<!--SFX-->
+[[2.39,"click-soft",0.2],[3.04,"click-soft",0.2],[3.96,"click-soft",0.2],[9.84,"whoosh-short",0.16],[10.84,"whoosh-short",0.16],[11.93,"whoosh-short",0.16],[20.22,"notification",0.3],[22.07,"pop",0.22]]

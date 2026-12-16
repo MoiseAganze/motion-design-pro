@@ -1,0 +1,89 @@
+<!--CSS-->
+.c04-p1, .c04-p2 { position: absolute; inset: 0; }
+.c04-pt { position: absolute; left: 110px; top: 190px; width: 480px; padding: 26px; }
+.c04-pt .tok { position: relative; left: 0; top: 0; }
+.c04-pt .tag { font-size: 23px; margin-top: 10px; }
+.c04-ag { position: absolute; left: 680px; top: 170px; width: 1130px; padding: 26px 30px; }
+.c04-grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.c04-grid .h { font-weight: 700; font-size: 22px; color: #5A6E74; text-align: center; }
+.c04-grid .hr { font-weight: 600; font-size: 22px; color: #5A6E74; padding-top: 18px; }
+.c04-s { height: 64px; border-radius: 10px; border: 2px dashed rgba(16,38,46,.22); font-size: 19px; font-weight: 600; color: #5A6E74; display: flex; align-items: center; justify-content: center; }
+.c04-s.b { background: #D9E1E3; border: 2px solid #D9E1E3; }
+.c04-s.x { background: repeating-linear-gradient(45deg, #E6ECEE 0 8px, #F4F7F8 8px 16px); border: 2px solid #E6ECEE; color: #9AA8AC; }
+.c04-mk { position: absolute; border-radius: 10px; background: #0B7A6B; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.c04-ph { position: absolute; left: 150px; top: 560px; width: 400px; height: 440px; border-radius: 40px; background: #10262E; padding: 46px 20px; }
+.c04-sms { background: #fff; border-radius: 18px 18px 18px 4px; padding: 16px 18px; font-size: 22px; font-weight: 500; line-height: 1.35; }
+.c04-sms b { color: #0B7A6B; }
+.c04-sb { position: absolute; left: 110px; top: 180px; width: 900px; padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
+.c04-sb .icb { width: 58px; height: 58px; padding: 13px; }
+.c04-typed { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 600; }
+.c04-cur { width: 3px; height: 44px; background: #0B7A6B; }
+.c04-keys { position: absolute; left: 110px; top: 320px; display: flex; gap: 14px; }
+.c04-key { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #fff; border: 2px solid #0B7A6B; font-weight: 700; font-size: 26px; color: #0B7A6B; }
+.c04-key .ic { width: 30px; height: 30px; }
+.c04-res { position: absolute; left: 110px; top: 430px; width: 900px; padding: 22px 26px; display: flex; align-items: center; gap: 20px; }
+.c04-res .tok { position: relative; left: 0; top: 0; width: 80px; height: 80px; font-size: 36px; }
+.c04-dup { position: absolute; left: 110px; top: 610px; width: 900px; padding: 22px 26px; border: 3px solid #E9821E; }
+.c04-dr { display: flex; gap: 16px; margin-top: 16px; }
+.c04-dr > div { flex: 1; border-radius: 12px; background: #F4F7F8; padding: 12px 16px; font-size: 22px; font-weight: 600; color: #3F555C; }
+.c04-new { position: absolute; left: 1100px; top: 180px; width: 710px; padding: 28px 30px; }
+.c04-photo { width: 150px; height: 180px; border-radius: 16px; background: #DCE6E4; color: #0B7A6B; padding: 30px; flex: none; }
+.c04-fl { height: 18px; border-radius: 9px; background: #E3EAEC; margin-bottom: 18px; }
+.c04-scan { position: absolute; width: 250px; padding: 16px; display: flex; align-items: center; gap: 14px; }
+.c04-scan .icb { width: 56px; height: 56px; padding: 12px; }
+.c04-once { position: absolute; left: 1130px; top: 860px; }
+<!--HTML-->
+<div class="c04-p1">
+  <div class="card c04-pt"><div class="row"><div class="tok">K</div><div><div class="t-mid">Mme K.</div><div class="t-sm">Patiente</div></div></div>
+    <div><span class="tag te c04-t"><span class="d"></span>Assurée chez un partenaire</span></div><div><span class="tag o c04-t"><span class="d"></span>Douleur au genou</span></div></div>
+  <div class="card c04-ag">
+    <div class="row"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px">{{i:cal}}</div><div class="t-mid">Agenda · Orthopédiste</div></div>
+    <div class="c04-grid">
+      <div></div><div class="h">Lun</div><div class="h">Mar</div><div class="h">Mer</div><div class="h">Jeu</div><div class="h">Ven</div>
+      <div class="hr">8h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s"></div><div class="c04-s b">Occupé</div>
+      <div class="hr">9h</div><div class="c04-s"></div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s" id="c04-free" style="position:relative"><div class="c04-mk" id="c04-mk" style="inset:-2px">Mme K. · 9h00</div></div><div class="c04-s"></div>
+      <div class="hr">10h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s"></div><div class="c04-s b">Occupé</div><div class="c04-s b">Occupé</div>
+      <div class="hr">11h</div><div class="c04-s"></div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s b">Occupé</div><div class="c04-s"></div>
+      <div class="hr">12h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s"></div><div class="c04-s"></div><div class="c04-s b">Occupé</div>
+    </div>
+  </div>
+  <div class="c04-ph"><div class="t-xs" style="color:#9FB3B8;margin-bottom:14px;text-align:center">SMS · la veille</div><div class="c04-sms">Rappel <b>CMKS</b> : rendez-vous demain à <b>9h00</b> avec l'orthopédiste.</div></div>
+</div>
+<div class="c04-p2">
+  <div class="card c04-sb"><div class="icb" style="--k:#0B7A6B">{{i:search}}</div><div class="c04-typed" id="c04-typed"></div><div class="c04-cur"></div></div>
+  <div class="c04-keys"><div class="c04-key">{{i:user}}Nom</div><div class="c04-key">{{i:phone}}Téléphone</div><div class="c04-key">{{i:idcard}}N° de carte</div></div>
+  <div class="card c04-res"><div class="tok">K</div><div><div class="t-lbl">Mme K. · dossier retrouvé</div><div class="t-sm">Historique, couverture et documents déjà enregistrés</div></div></div>
+  <div class="card c04-dup"><div class="row"><div class="icb" style="--k:#E9821E;width:52px;height:52px;padding:11px">{{i:alert}}</div><div class="t-lbl">Doublon possible signalé</div></div>
+    <div class="c04-dr"><div>Mme K. · né(e) le 12/03 · tél. …41</div><div>Mme K · né(e) le 12/03 · tél. …41</div></div></div>
+  <div class="card c04-new"><div class="row" style="margin-bottom:22px"><div class="icb" style="--k:#0B7A6B;width:56px;height:56px;padding:12px">{{i:folder}}</div><div class="t-mid">Nouveau patient</div></div>
+    <div class="row" style="align-items:flex-start;gap:26px"><div class="c04-photo">{{i:user}}</div><div style="flex:1;padding-top:8px"><div class="c04-fl" style="width:90%"></div><div class="c04-fl" style="width:70%"></div><div class="c04-fl" style="width:80%"></div><div class="c04-fl" style="width:55%"></div></div></div></div>
+  <div class="card c04-scan" style="left:1130px;top:640px"><div class="icb" style="--k:#0F3B45">{{i:idcard}}</div><div class="t-lbl" style="font-size:26px">Pièce d'identité</div></div>
+  <div class="card c04-scan" style="left:1420px;top:640px;width:330px"><div class="icb" style="--k:#A86A12">{{i:doc}}</div><div class="t-lbl" style="font-size:26px">Carte d'assurance</div></div>
+  <div class="tag g c04-once" style="font-size:28px"><span class="d"></span>Créé une seule fois, réutilisé partout</div>
+</div>
+<!--JS-->
+slideX(".c04-pt", at(-0.2), -60);
+pop(q(".c04-t")[0], at(1.3)); pop(q(".c04-t")[1], at(3.5));
+wipe(".c04-ag", at(4.4), 0.7);
+// marker over the free slot
+tl.fromTo("#c04-free", { borderColor: "rgba(16,38,46,.22)" }, { borderColor: "#0B7A6B", duration: 0.3, repeat: 1, yoyo: true }, at(6.7));
+pop("#c04-mk", at(7.4), { s: 0.4 });
+tl.fromTo(".c04-ph", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.6, ease: E.in }, at(8.6));
+pop(".c04-sms", at(9.6), { s: 0.6 });
+hide(".c04-p1", at(12.1), 0.35);
+// part 2: reception search
+slideX(".c04-sb", at(12.3), -60);
+const txt = "Mme K.", ty = q1("#c04-typed"), o = { n: 0 };
+tl.fromTo(o, { n: 0 }, { n: txt.length, duration: 0.8, ease: "none", onUpdate: () => { ty.textContent = txt.slice(0, Math.round(o.n)); } }, at(13.2));
+tl.fromTo(".c04-cur", { opacity: 1 }, { opacity: 0, duration: 0.4, repeat: 7, yoyo: true, ease: "none" }, at(11.8));
+const K = q(".c04-key");
+pop(K[0], at(14.8)); pop(K[1], at(15.4)); pop(K[2], at(16.5));
+show(".c04-res", at(17.2));
+wipe(".c04-dup", at(18.6), 0.5);
+tl.to(q(".c04-dr > div")[1], { x: -440, opacity: 0, duration: 0.6, ease: E.move }, at(20.6));
+slideX(".c04-new", at(19.8), 80);
+pop(".c04-photo", at(23.1), { s: 0.6 });
+tl.fromTo(q(".c04-scan"), { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out", stagger: 0.3 }, at(23.8));
+show(".c04-once", at(21.6));
+<!--SFX-->
+[[7.4,"pop",0.25],[9.69,"notification",0.3],[13.2,"click-soft",0.2],[17.3,"pop",0.2],[18.94,"error",0.18],[23.8,"click-soft",0.25],[24.1,"click-soft",0.25]]

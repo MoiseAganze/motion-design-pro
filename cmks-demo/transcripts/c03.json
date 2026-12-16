@@ -1,0 +1,284 @@
+[
+  {
+    "text": "Chaque",
+    "start": 0.08,
+    "end": 0.38,
+    "id": "w0"
+  },
+  {
+    "text": "utilisateur",
+    "start": 0.45,
+    "end": 1.1,
+    "id": "w1"
+  },
+  {
+    "text": "dispose",
+    "start": 1.13,
+    "end": 1.6,
+    "id": "w2"
+  },
+  {
+    "text": "de",
+    "start": 1.6,
+    "end": 1.73,
+    "id": "w3"
+  },
+  {
+    "text": "son",
+    "start": 1.73,
+    "end": 1.93,
+    "id": "w4"
+  },
+  {
+    "text": "propre",
+    "start": 1.93,
+    "end": 2.33,
+    "id": "w5"
+  },
+  {
+    "text": "espace",
+    "start": 2.33,
+    "end": 2.73,
+    "id": "w6"
+  },
+  {
+    "text": "de",
+    "start": 2.73,
+    "end": 2.86,
+    "id": "w7"
+  },
+  {
+    "text": "travail.",
+    "start": 2.86,
+    "end": 3.6,
+    "id": "w8"
+  },
+  {
+    "text": "Réception,",
+    "start": 3.68,
+    "end": 4.59,
+    "id": "w9"
+  },
+  {
+    "text": "caisse,",
+    "start": 4.59,
+    "end": 5.31,
+    "id": "w10"
+  },
+  {
+    "text": "partenaire,",
+    "start": 5.31,
+    "end": 6.36,
+    "id": "w11"
+  },
+  {
+    "text": "médecin",
+    "start": 6.42,
+    "end": 6.85,
+    "id": "w12"
+  },
+  {
+    "text": "qui",
+    "start": 7.24,
+    "end": 7.3,
+    "id": "w13"
+  },
+  {
+    "text": "n'hésitera",
+    "start": 7.3,
+    "end": 8,
+    "id": "w14"
+  },
+  {
+    "text": "peut,",
+    "start": 8.31,
+    "end": 8.57,
+    "id": "w15"
+  },
+  {
+    "text": "infirmier,",
+    "start": 8.58,
+    "end": 9.36,
+    "id": "w16"
+  },
+  {
+    "text": "laboratoire,",
+    "start": 9.44,
+    "end": 10.42,
+    "id": "w17"
+  },
+  {
+    "text": "imagerie,",
+    "start": 10.42,
+    "end": 11.24,
+    "id": "w18"
+  },
+  {
+    "text": "pharmacie,",
+    "start": 11.24,
+    "end": 12.12,
+    "id": "w19"
+  },
+  {
+    "text": "hébergement,",
+    "start": 12.18,
+    "end": 13.28,
+    "id": "w20"
+  },
+  {
+    "text": "sport,",
+    "start": 13.28,
+    "end": 14.08,
+    "id": "w21"
+  },
+  {
+    "text": "comptabilité",
+    "start": 14.08,
+    "end": 15.08,
+    "id": "w22"
+  },
+  {
+    "text": "et",
+    "start": 15.08,
+    "end": 15.28,
+    "id": "w23"
+  },
+  {
+    "text": "direction.",
+    "start": 15.28,
+    "end": 16.26,
+    "id": "w24"
+  },
+  {
+    "text": "L'administrateur",
+    "start": 16.54,
+    "end": 17.44,
+    "id": "w25"
+  },
+  {
+    "text": "crée",
+    "start": 17.44,
+    "end": 17.66,
+    "id": "w26"
+  },
+  {
+    "text": "les",
+    "start": 17.66,
+    "end": 17.85,
+    "id": "w27"
+  },
+  {
+    "text": "comptes",
+    "start": 17.95,
+    "end": 18.23,
+    "id": "w28"
+  },
+  {
+    "text": "et",
+    "start": 18.32,
+    "end": 18.42,
+    "id": "w29"
+  },
+  {
+    "text": "accorde",
+    "start": 18.42,
+    "end": 18.79,
+    "id": "w30"
+  },
+  {
+    "text": "les",
+    "start": 18.79,
+    "end": 18.85,
+    "id": "w31"
+  },
+  {
+    "text": "autorisations",
+    "start": 19,
+    "end": 19.67,
+    "id": "w32"
+  },
+  {
+    "text": "à",
+    "start": 19.68,
+    "end": 19.74,
+    "id": "w33"
+  },
+  {
+    "text": "la",
+    "start": 19.74,
+    "end": 20.13,
+    "id": "w34"
+  },
+  {
+    "text": "carte",
+    "start": 20.13,
+    "end": 20.4,
+    "id": "w35"
+  },
+  {
+    "text": "selon",
+    "start": 20.4,
+    "end": 20.81,
+    "id": "w36"
+  },
+  {
+    "text": "les",
+    "start": 20.81,
+    "end": 20.88,
+    "id": "w37"
+  },
+  {
+    "text": "besoins.",
+    "start": 21.19,
+    "end": 21.64,
+    "id": "w38"
+  },
+  {
+    "text": "Tarif,",
+    "start": 21.72,
+    "end": 22.31,
+    "id": "w39"
+  },
+  {
+    "text": "convention,",
+    "start": 22.31,
+    "end": 23.39,
+    "id": "w40"
+  },
+  {
+    "text": "service,",
+    "start": 23.48,
+    "end": 24.35,
+    "id": "w41"
+  },
+  {
+    "text": "agenda,",
+    "start": 24.35,
+    "end": 25.12,
+    "id": "w42"
+  },
+  {
+    "text": "statut,",
+    "start": 25.32,
+    "end": 25.96,
+    "id": "w43"
+  },
+  {
+    "text": "tout",
+    "start": 25.96,
+    "end": 26.04,
+    "id": "w44"
+  },
+  {
+    "text": "est",
+    "start": 26.35,
+    "end": 26.48,
+    "id": "w45"
+  },
+  {
+    "text": "paramétrable.",
+    "start": 26.48,
+    "end": 27.64,
+    "id": "w46"
+  }
+]

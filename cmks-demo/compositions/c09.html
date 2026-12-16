@@ -1,0 +1,176 @@
+<template>
+  <style>
+/* ===== CMKS demo — shared design system (inlined into every scene by build.mjs) ===== */
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(rgba(16,38,46,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,38,46,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  font-family: "Inter", sans-serif; color: #10262E;
+}
+#root * { box-sizing: border-box; }
+.abs { position: absolute; }
+.ic { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* header (chapter reminder) */
+.hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: center; gap: 18px; }
+.hdr-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: var(--cc, #0F3B45); border-radius: 10px; padding: 4px 14px; }
+.hdr-t { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; color: #10262E; }
+.hdr-c { font-size: 22px; font-weight: 600; color: var(--cc, #0F3B45); margin-left: 6px; opacity: .85; }
+
+/* chapter panel (transition) */
+.panel { position: absolute; inset: 0; z-index: 50; background: var(--cc, #0F3B45); color: #fff; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+.panel-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; opacity: .22; margin-bottom: -40px; }
+.panel-t { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.panel-c { font-size: 34px; font-weight: 600; margin-top: 26px; opacity: .85; }
+.panel-out { position: absolute; inset: 0; z-index: 60; background: var(--nc, #0F3B45); }
+
+/* building blocks */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 12px 32px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); }
+.node { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 10px 28px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); white-space: nowrap; }
+.node .ib { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.node .nl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.node .ns { font-size: 22px; color: #5A6E74; font-weight: 500; margin-top: 2px; }
+.ib { color: #fff; }
+.icb { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.t-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; line-height: 1.05; }
+.t-mid { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; }
+.t-lbl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.t-sm { font-size: 28px; font-weight: 500; color: #3F555C; }
+.t-xs { font-size: 24px; font-weight: 600; color: #5A6E74; }
+.tag { display: inline-flex; align-items: center; gap: 10px; border-radius: 9px; padding: 7px 14px; font-weight: 700; font-size: 24px; color: #fff; background: #8A979C; white-space: nowrap; }
+.tag .d { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.9); }
+.g { background: #1E9E5E; } .o { background: #E9821E; } .r { background: #D9443A; } .v { background: #7A4FD3; } .gr { background: #8A979C; } .te { background: #0B7A6B; } .bl { background: #2F6FD0; } .oc { background: #B07316; }
+.c-g { color: #1E9E5E; } .c-o { color: #E9821E; } .c-r { color: #D9443A; } .c-v { color: #7A4FD3; } .c-te { color: #0B7A6B; } .c-bl { color: #2F6FD0; } .c-oc { color: #B07316; }
+.tok { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #10262E; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; box-shadow: 0 8px 22px rgba(16,38,46,.25); border: 5px solid #fff; }
+.doc { position: absolute; width: 74px; height: 92px; background: #fff; border-radius: 10px; border: 3px solid #10262E; box-shadow: 0 6px 16px rgba(16,38,46,.18); padding: 18px 12px; }
+.doc i { display: block; height: 6px; border-radius: 3px; background: #10262E; opacity: .35; margin-bottom: 9px; }
+.svgl { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.svgl path, .svgl line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bell { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #E9821E; color: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.row { display: flex; align-items: center; gap: 16px; }
+.strike { position: absolute; height: 6px; background: #D9443A; border-radius: 3px; transform-origin: left center; }
+
+.c09-acts { position: absolute; left: 110px; top: 180px; width: 820px; padding: 26px 28px; }
+.c09-r { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px; background: #F4F7F8; margin-top: 14px; font-size: 28px; font-weight: 600; }
+.c09-r .icb { width: 50px; height: 50px; padding: 11px; border-radius: 11px; }
+.c09-st { position: relative; margin-left: auto; width: 250px; height: 44px; }
+.c09-st .tag { position: absolute; right: 0; top: 0; font-size: 23px; }
+.c09-pay { position: absolute; left: 700px; top: 120px; }
+.c09-ask { position: absolute; left: 1010px; top: 180px; width: 800px; height: 440px; padding: 26px 28px; }
+.c09-env { position: absolute; left: 1120px; top: 420px; width: 90px; height: 70px; color: #A86A12; background: #fff; border-radius: 10px; padding: 6px; box-shadow: 0 6px 16px rgba(0,0,0,.15); }
+.c09-ins { position: absolute; left: 1500px; top: 330px; width: 270px; padding: 20px; text-align: center; border: 3px solid #A86A12; }
+.c09-ins .icb { width: 80px; height: 80px; padding: 16px; margin: 0 auto 10px; }
+.c09-trio { position: absolute; left: 110px; top: 690px; width: 1700px; height: 300px; display: flex; align-items: center; justify-content: space-between; padding: 0 60px; }
+.c09-o { display: flex; align-items: center; gap: 20px; }
+.c09-o .icb { width: 104px; height: 104px; padding: 22px; border-radius: 24px; }
+.c09-o .t-mid { font-size: 44px; }
+.c09-ne { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 90px; color: #D9443A; }
+  </style>
+  <div id="root" class="scene" data-composition-id="c09" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="hdr" style="--cc:#0B7A6B"><span class="hdr-n">09</span><span class="hdr-t">Validation financière</span><span class="hdr-c">· Circuit administratif et financier</span></div>
+<div class="card c09-acts"><div class="row"><div class="icb" style="--k:#0B7A6B"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="3"/><path d="M6 12h.01M18 12h.01"/></svg></div><div><div class="t-mid">Caisse · actes de Mme K.</div><div class="t-sm">Part patient réglée acte par acte</div></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12"/><path d="M8.5 8.5h7M8 12h8M8.5 15.5h7"/></svg></div>Radio du genou<div class="c09-st"><span class="tag o"><span class="d"></span>Attente financement</span><span class="tag g"><span class="d"></span>Payé</span></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg></div>Antalgiques<div class="c09-st"><span class="tag o"><span class="d"></span>Attente financement</span><span class="tag g"><span class="d"></span>Payé</span></div></div>
+  <div class="c09-r"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="M9 21l3-6 3 2.5V21"/><path d="M6 12l3-3 4 1 3 3 3 .5"/><path d="M12 10l-1 5"/></svg></div>12 séances de kiné<div class="c09-st"><span class="tag o"><span class="d"></span>Attente d'accord</span></div></div></div>
+<div class="card c09-ask"><div class="row"><div class="icb" style="--k:#0B7A6B"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><div><div class="t-mid">Chargé des partenaires</div><div class="t-sm">Demande d'accord préalable</div></div></div>
+  <div class="t-lbl" style="margin-top:44px;font-size:28px;width:320px">12 séances de kinésithérapie</div><div class="t-sm" style="width:330px">Prescription jointe, envoyée à l'assureur</div>
+  <div style="margin-top:22px"><span class="tag o c09-wait"><span class="d"></span>En attente de réponse</span></div></div>
+<div class="c09-env" id="c09-env"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3.5 7l8.5 6 8.5-6"/></svg></div>
+<div class="card c09-ins"><div class="icb" style="--k:#A86A12"><svg class="ic" viewBox="0 0 24 24"><path d="M4 21V5l8-3v19"/><path d="M12 9h8v12"/><path d="M3 21h18"/><path d="M7 8h2M7 12h2M7 16h2M15 13h2M15 17h2"/></svg></div><div class="t-lbl">Assureur</div><div class="t-xs">Partenaire</div></div>
+<div class="c09-trio">
+  <div class="c09-o"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h9l5 5V21.5H6z"/><path d="M14.5 2.5V8H20"/><path d="M9 13h8M9 17h6"/></svg></div><div><div class="t-mid">Prescription</div><div class="t-sm">ce dont le patient a besoin</div></div></div>
+  <div class="c09-ne">≠</div>
+  <div class="c09-o"><div class="icb" style="--k:#A86A12"><svg class="ic" viewBox="0 0 24 24"><path d="M9.5 3.5h5l-1 7h-3z"/><path d="M5 14.5h14v3H5z"/><path d="M4 20.5h16"/></svg></div><div><div class="t-mid">Autorisation</div><div class="t-sm">ce que le partenaire couvre</div></div></div>
+  <div class="c09-ne">≠</div>
+  <div class="c09-o"><div class="icb" style="--k:#0B7A6B"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h12v19l-2-1.5-2 1.5-2-1.5-2 1.5-2-1.5-2 1.5z"/><path d="M9 7.5h6M9 11h6M9 14.5h4"/></svg></div><div><div class="t-mid">Paiement</div><div class="t-sm">ce qui est encaissé</div></div></div>
+</div>
+    <div class="panel" style="--cc:#0B7A6B"><div class="panel-n">09</div><div class="panel-t">Validation financière</div><div class="panel-c">Circuit administratif et financier</div></div>
+    <div class="panel-out" style="--nc:#2F6FD0"></div>
+  </div>
+  <script>
+    (function () {
+    const SCENE = "c09", A = 2, D = 18.82, HAS_PANEL = true, HAS_OUT = true;
+/* ===== CMKS demo — shared animation helpers (inlined into every scene by build.mjs) =====
+   Injected before this file: SCENE (id), A (voice start, s), D (scene duration, s), HAS_PANEL, HAS_OUT */
+const R = [...document.querySelectorAll('[data-composition-id="' + SCENE + '"]')].find((e) => e.classList.contains("scene")) || document.querySelector('[data-composition-id="' + SCENE + '"]');
+const q = (s) => R.querySelectorAll(s);
+const q1 = (s) => R.querySelector(s);
+const E = { in: "power3.out", move: "power2.inOut", pop: "back.out(1.7)", out: "power2.in" };
+const tl = gsap.timeline({ paused: true });
+const at = (s) => A + s; // voice-relative time -> scene time
+const el = (x) => (typeof x === "string" ? q(x) : x);
+
+function show(x, t, o = {}) { // rise in
+  tl.fromTo(el(x), { opacity: 0, y: o.y ?? 26 }, { opacity: 1, y: 0, duration: o.d ?? 0.5, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function fade(x, t, d = 0.4) { tl.fromTo(el(x), { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t); }
+function pop(x, t, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, scale: o.s ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: E.pop, stagger: o.st ?? 0 }, t);
+}
+function slideX(x, t, dx = -80, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: o.d ?? 0.55, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function wipe(x, t, d = 0.6, from = "left") {
+  const start = { left: "inset(0 100% 0 0)", top: "inset(0 0 100% 0)", right: "inset(0 0 0 100%)" }[from];
+  tl.fromTo(el(x), { clipPath: start }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: E.move }, t);
+}
+function hide(x, t, d = 0.3) { tl.to(el(x), { opacity: 0, duration: d, ease: "none" }, t); }
+function to(x, t, vars) { tl.to(el(x), Object.assign({ duration: 0.6, ease: E.move }, vars), t); }
+function draw(x, t, d = 0.8, ease = E.move) {
+  el(x).forEach((p) => {
+    const L = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = L + " " + (L + 2);
+    tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, t);
+  });
+}
+function swap(a, b, t, d = 0.25) { // crossfade a -> b (status changes)
+  tl.to(el(a), { opacity: 0, duration: d, ease: "none" }, t);
+  tl.fromTo(el(b), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: d + 0.1, ease: E.pop }, t);
+}
+function count(x, from, toV, t, d = 1.2, fmt = (v) => Math.round(v)) {
+  const n = el(x)[0]; const o = { v: from };
+  tl.fromTo(o, { v: from }, { v: toV, duration: d, ease: "power1.out", onUpdate: () => { n.textContent = fmt(o.v); } }, t);
+}
+function strike(x, t, d = 0.35) { tl.fromTo(el(x), { scaleX: 0 }, { scaleX: 1, duration: d, ease: E.in }, t); }
+function ring(x, t) { // notification wiggle
+  tl.fromTo(el(x), { rotation: -18 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, t);
+}
+function travel(x, t, pts, d = 1.2) { // move through [x,y] waypoints
+  const seg = d / pts.length;
+  pts.forEach((p, i) => tl.to(el(x), { x: p[0], y: p[1], duration: seg, ease: i === pts.length - 1 ? E.in : "none" }, t + i * seg));
+}
+
+/* chapter panel + header + exit cover */
+if (HAS_PANEL) {
+  tl.set(q(".panel"), { xPercent: 0 }, 0);
+  tl.fromTo(q(".panel-t, .panel-c"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: E.in, stagger: 0.08 }, 0.05);
+  tl.to(q(".panel"), { xPercent: -100, duration: 0.55, ease: "power3.inOut" }, A - 0.45);
+  tl.fromTo(q(".hdr"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E.in }, A - 0.1);
+}
+if (HAS_OUT) {
+  tl.fromTo(q(".panel-out"), { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: "power3.in" }, D - 0.46);
+}
+
+slideX(".c09-acts", at(-0.2), -60);
+const RR = q(".c09-r");
+show(RR, at(0.4), { st: 0.15, d: 0.4 });
+const ST = q(".c09-st .tag");
+tl.set([ST[1], ST[3]], { opacity: 0 }, 0);
+swap(ST[0], ST[1], at(5.2)); swap(ST[2], ST[3], at(5.45));
+slideX(".c09-ask", at(6.0), 60);
+pop(".c09-ins", at(9.8), { s: 0.6 });
+tl.fromTo("#c09-env", { opacity: 0, x: 0, y: 0 }, { opacity: 1, duration: 0.2 }, at(8.5));
+tl.to("#c09-env", { x: 300, y: -40, duration: 1.0, ease: E.move }, at(8.7));
+tl.to("#c09-env", { opacity: 0, scale: 0.5, duration: 0.25 }, at(9.75));
+pop(".c09-wait", at(10.2), { s: 0.6 });
+const O = q(".c09-o"), NE = q(".c09-ne");
+slideX(O[0], at(10.9), -40); pop(NE[0], at(11.6)); slideX(O[1], at(11.8), -40); pop(NE[1], at(12.7)); slideX(O[2], at(12.9), -40);
+tl.fromTo(NE, { scale: 1 }, { scale: 1.2, duration: 0.25, yoyo: true, repeat: 1 }, at(14.6));
+    window.__timelines["c09"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<!--CSS-->
+.c11-res { position: absolute; left: 110px; top: 210px; width: 520px; padding: 26px 28px; }
+.c11-res .ln { height: 14px; border-radius: 7px; background: #E3EAEC; margin-top: 14px; }
+.c11-doc { position: absolute; left: 0; top: 0; width: 64px; height: 80px; border-radius: 9px; background: #fff; border: 3px solid #2F6FD0; box-shadow: 0 6px 14px rgba(0,0,0,.18); }
+.c11-md { position: absolute; left: 1010px; top: 180px; width: 800px; padding: 28px 30px; }
+.c11-nt { display: flex; align-items: center; gap: 14px; padding: 14px 18px; border-radius: 14px; background: #FDF1E4; margin-top: 18px; font-size: 26px; font-weight: 700; color: #9A5410; }
+.c11-nt .bell { position: relative; flex: none; }
+.c11-it { display: flex; align-items: center; gap: 14px; margin-top: 18px; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 36px; }
+.c11-it .ci { width: 46px; height: 46px; border-radius: 50%; color: #fff; padding: 9px; flex: none; }
+.c11-dx { position: relative; height: 50px; margin-top: 20px; }
+.c11-dx .tag { position: absolute; left: 0; top: 0; font-size: 26px; }
+.c11-tr { display: flex; align-items: center; gap: 12px; margin-top: 22px; font-size: 25px; font-weight: 600; color: #3F555C; }
+.c11-tr .ic { width: 32px; height: 32px; color: #0B7A6B; }
+.c11-al { position: absolute; left: 110px; top: 640px; width: 820px; padding: 26px 30px; display: flex; align-items: center; gap: 28px; border: 3px solid #D9443A; }
+.c11-clk { width: 150px; height: 150px; border-radius: 50%; border: 8px solid #10262E; position: relative; flex: none; }
+.c11-hand { position: absolute; left: 63px; top: 18px; width: 8px; height: 56px; border-radius: 4px; background: #D9443A; transform-origin: 4px 52px; }
+.c11-h48 { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 72px; color: #D9443A; }
+<!--HTML-->
+<svg class="svgl"><path id="c11-p" d="M 630 330 C 780 330, 860 330, 1000 300" stroke="#2F6FD0" stroke-width="5" stroke-dasharray="10 10"/></svg>
+<div class="card c11-res"><div class="row"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div><div><div class="t-lbl">Radio du genou</div><div class="t-sm">Résultat validé</div></div></div><div class="ln" style="width:90%"></div><div class="ln" style="width:75%"></div><div class="ln" style="width:82%"></div></div>
+<div class="c11-doc" id="c11-doc"></div>
+<div class="card c11-md"><div class="row"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div><div><div class="t-mid">Médecin prescripteur</div><div class="t-sm">Orthopédiste</div></div></div>
+  <div class="c11-nt"><div class="bell">{{i:bell}}</div>Nouveau résultat : radio du genou de Mme K.</div>
+  <div class="c11-it"><div class="ci g">{{i:check}}</div>Pas de fracture</div>
+  <div class="c11-dx"><span class="tag o"><span class="d"></span>Entorse du genou · présomptive</span><span class="tag bl"><span class="d"></span>Entorse du genou · confirmée</span></div>
+  <div class="c11-tr">{{i:history}}<span>Lu et interprété par le prescripteur · horodaté</span></div></div>
+<div class="card c11-al"><div class="c11-clk"><div class="c11-hand" id="c11-hand"></div></div><div><div class="c11-h48"><span id="c11-h">0</span> h</div><div class="t-lbl">Résultat non lu ?</div><div class="t-sm">Le système relance le médecin automatiquement</div></div></div>
+<!--JS-->
+slideX(".c11-res", at(-0.3), -60);
+draw("#c11-p", at(1.4), 0.6);
+slideX(".c11-md", at(1.6), 60);
+tl.set("#c11-doc", { x: 560, y: 280, opacity: 0 }, 0);
+tl.to("#c11-doc", { opacity: 1, duration: 0.15 }, at(1.6));
+tl.to("#c11-doc", { x: 1040, y: 250, duration: 1.0, ease: E.move }, at(1.7));
+tl.to("#c11-doc", { opacity: 0, scale: 0.4, duration: 0.25 }, at(2.75));
+slideX(".c11-nt", at(3.3), 30);
+ring(".c11-nt .bell", at(3.5));
+pop(".c11-it", at(6.0), { s: 0.7 });
+const DX = q(".c11-dx .tag");
+tl.set(DX[1], { opacity: 0 }, 0);
+pop(DX[0], at(4.6), { s: 0.7 });
+swap(DX[0], DX[1], at(7.6));
+fade(".c11-tr", at(9.2));
+slideX(".c11-al", at(10.6), -60);
+tl.fromTo("#c11-hand", { rotation: 0 }, { rotation: 720, duration: 2.0, ease: "power1.inOut" }, at(11.6));
+count("#c11-h", 0, 48, at(11.6), 2.0);
+tl.fromTo(".c11-al", { backgroundColor: "#ffffff" }, { backgroundColor: "#FCE8E6", duration: 0.3 }, at(13.7));
+<!--SFX-->
+[[1.7,"whoosh-short",0.18],[3.51,"notification",0.3],[6.17,"pop",0.2],[7.79,"ping",0.25],[13.9,"error",0.16]]

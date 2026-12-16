@@ -1,0 +1,55 @@
+<!--CSS-->
+.c19-hub { position: absolute; inset: 0; transform-origin: 960px 520px; }
+.c19-core { position: absolute; left: 770px; top: 470px; width: 380px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; border: 3px solid #10262E; }
+.c19-core .icb { background: #10262E; }
+.c19-k { left: 912px; top: 472px; }
+.c19-n { position: absolute; display: flex; align-items: center; gap: 12px; background: #fff; border-radius: 16px; padding: 10px 18px 10px 10px; box-shadow: 0 8px 22px rgba(16,38,46,.10); white-space: nowrap; }
+.c19-n .icb { width: 52px; height: 52px; padding: 11px; border-radius: 12px; }
+.c19-n .t-lbl { font-size: 28px; }
+.c19-end { position: absolute; left: 0; right: 0; top: 700px; text-align: center; }
+.c19-end .t-big { font-size: 110px; }
+.c19-end .t-mid { color: #3F555C; margin-top: 14px; font-weight: 500; }
+.c19-tg { position: absolute; left: 0; right: 0; top: 880px; display: flex; justify-content: center; gap: 18px; }
+.c19-tg .tag { font-size: 26px; }
+<!--HTML-->
+<div class="c19-hub">
+  <svg class="svgl" id="c19-svg"></svg>
+  <div class="c19-n" style="--k:#0B7A6B"><div class="icb">{{i:desk}}</div><div class="t-lbl">Réception</div></div>
+  <div class="c19-n" style="--k:#0B7A6B"><div class="icb">{{i:cash}}</div><div class="t-lbl">Caisse</div></div>
+  <div class="c19-n" style="--k:#2F6FD0"><div class="icb">{{i:steth}}</div><div class="t-lbl">Médecins</div></div>
+  <div class="c19-n" style="--k:#2F6FD0"><div class="icb">{{i:xray}}</div><div class="t-lbl">Imagerie</div></div>
+  <div class="c19-n" style="--k:#2F6FD0"><div class="icb">{{i:flask}}</div><div class="t-lbl">Laboratoire</div></div>
+  <div class="c19-n" style="--k:#2F6FD0"><div class="icb">{{i:pill}}</div><div class="t-lbl">Pharmacie</div></div>
+  <div class="c19-n" style="--k:#2F6FD0"><div class="icb">{{i:kine}}</div><div class="t-lbl">Kinésithérapie</div></div>
+  <div class="c19-n" style="--k:#0F3B45"><div class="icb">{{i:dumbbell}}</div><div class="t-lbl">Sport</div></div>
+  <div class="c19-n" style="--k:#A86A12"><div class="icb">{{i:shield}}</div><div class="t-lbl">Partenaires</div></div>
+  <div class="c19-n" style="--k:#A86A12"><div class="icb">{{i:calc}}</div><div class="t-lbl">Comptabilité</div></div>
+  <div class="card c19-core"><div class="icb">{{i:folder}}</div><div class="t-lbl" style="font-size:32px">Dossier patient unique</div></div>
+  <div class="tok c19-k">K</div>
+</div>
+<div class="c19-tg"><span class="tag te"><span class="d"></span>Services connectés</span><span class="tag bl"><span class="d"></span>Actes tracés</span><span class="tag oc"><span class="d"></span>Recettes suivies</span></div>
+<div class="c19-end"><div class="t-big">Le logiciel du CMKS</div><div class="t-mid">Centre Moderne de Kinésithérapie et de Sport</div></div>
+<!--JS-->
+const NS = q(".c19-n"), cx = 960, cy = 520, rx = 720, ry = 330; let h = "", h2 = "";
+NS.forEach((n, i) => {
+  const a = -Math.PI / 2 + (i * 2 * Math.PI) / NS.length, x = cx + rx * Math.cos(a), y = cy + ry * Math.sin(a);
+  const w = 92 + n.textContent.trim().length * 15.5;
+  n.style.left = Math.round(x - w / 2) + "px"; n.style.top = Math.round(y - 36) + "px";
+  h += `<path class="c19-l" d="M ${cx} ${cy} L ${x.toFixed(0)} ${y.toFixed(0)}" stroke="#10262E" stroke-width="3" opacity=".2"/>`;
+  h2 += `<path class="c19-f" d="M ${x.toFixed(0)} ${y.toFixed(0)} L ${cx} ${cy}" stroke="#0B7A6B" stroke-width="6" stroke-dasharray="14 400" stroke-linecap="round"/>`;
+});
+q1("#c19-svg").innerHTML = h + h2;
+pop(".c19-k", at(-0.3), { s: 0.4 });
+tl.to(".c19-k", { opacity: 0, scale: 0.5, duration: 0.3 }, at(1.0));
+pop(".c19-core", at(1.1), { s: 0.5 });
+const LL = q(".c19-l"), FL = q(".c19-f");
+NS.forEach((n, i) => { draw([LL[i]], at(2.3 + i * 0.08), 0.35); pop([n], at(2.4 + i * 0.08), { s: 0.6, d: 0.35 }); });
+tl.fromTo(FL, { strokeDashoffset: 0, opacity: 0 }, { strokeDashoffset: -800, opacity: 1, duration: 2.4, ease: "none", stagger: 0.05 }, at(4.3));
+const TG = q(".c19-tg .tag");
+pop([TG[0]], at(3.0)); pop([TG[1]], at(4.4)); pop([TG[2]], at(5.9));
+hide(".c19-tg", at(7.0), 0.3); hide(FL, at(7.0), 0.3);
+to(".c19-hub", at(7.1), { scale: 0.62, y: -170, duration: 1.0, ease: "power3.inOut" });
+show(".c19-end .t-big", at(7.6), { d: 0.7 });
+show(".c19-end .t-mid", at(8.4), { d: 0.6 });
+<!--SFX-->
+[[0.06,"pop",0.22],[2.52,"whoosh-short",0.16],[7.3,"riser",0.22],[9.62,"chime",0.3]]

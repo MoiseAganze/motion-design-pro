@@ -1,0 +1,214 @@
+<template>
+  <style>
+/* ===== CMKS demo — shared design system (inlined into every scene by build.mjs) ===== */
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(rgba(16,38,46,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,38,46,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  font-family: "Inter", sans-serif; color: #10262E;
+}
+#root * { box-sizing: border-box; }
+.abs { position: absolute; }
+.ic { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* header (chapter reminder) */
+.hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: center; gap: 18px; }
+.hdr-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: var(--cc, #0F3B45); border-radius: 10px; padding: 4px 14px; }
+.hdr-t { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; color: #10262E; }
+.hdr-c { font-size: 22px; font-weight: 600; color: var(--cc, #0F3B45); margin-left: 6px; opacity: .85; }
+
+/* chapter panel (transition) */
+.panel { position: absolute; inset: 0; z-index: 50; background: var(--cc, #0F3B45); color: #fff; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+.panel-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; opacity: .22; margin-bottom: -40px; }
+.panel-t { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.panel-c { font-size: 34px; font-weight: 600; margin-top: 26px; opacity: .85; }
+.panel-out { position: absolute; inset: 0; z-index: 60; background: var(--nc, #0F3B45); }
+
+/* building blocks */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 12px 32px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); }
+.node { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 10px 28px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); white-space: nowrap; }
+.node .ib { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.node .nl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.node .ns { font-size: 22px; color: #5A6E74; font-weight: 500; margin-top: 2px; }
+.ib { color: #fff; }
+.icb { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.t-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; line-height: 1.05; }
+.t-mid { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; }
+.t-lbl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.t-sm { font-size: 28px; font-weight: 500; color: #3F555C; }
+.t-xs { font-size: 24px; font-weight: 600; color: #5A6E74; }
+.tag { display: inline-flex; align-items: center; gap: 10px; border-radius: 9px; padding: 7px 14px; font-weight: 700; font-size: 24px; color: #fff; background: #8A979C; white-space: nowrap; }
+.tag .d { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.9); }
+.g { background: #1E9E5E; } .o { background: #E9821E; } .r { background: #D9443A; } .v { background: #7A4FD3; } .gr { background: #8A979C; } .te { background: #0B7A6B; } .bl { background: #2F6FD0; } .oc { background: #B07316; }
+.c-g { color: #1E9E5E; } .c-o { color: #E9821E; } .c-r { color: #D9443A; } .c-v { color: #7A4FD3; } .c-te { color: #0B7A6B; } .c-bl { color: #2F6FD0; } .c-oc { color: #B07316; }
+.tok { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #10262E; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; box-shadow: 0 8px 22px rgba(16,38,46,.25); border: 5px solid #fff; }
+.doc { position: absolute; width: 74px; height: 92px; background: #fff; border-radius: 10px; border: 3px solid #10262E; box-shadow: 0 6px 16px rgba(16,38,46,.18); padding: 18px 12px; }
+.doc i { display: block; height: 6px; border-radius: 3px; background: #10262E; opacity: .35; margin-bottom: 9px; }
+.svgl { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.svgl path, .svgl line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bell { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #E9821E; color: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.row { display: flex; align-items: center; gap: 16px; }
+.strike { position: absolute; height: 6px; background: #D9443A; border-radius: 3px; transform-origin: left center; }
+
+.c04-p1, .c04-p2 { position: absolute; inset: 0; }
+.c04-pt { position: absolute; left: 110px; top: 190px; width: 480px; padding: 26px; }
+.c04-pt .tok { position: relative; left: 0; top: 0; }
+.c04-pt .tag { font-size: 23px; margin-top: 10px; }
+.c04-ag { position: absolute; left: 680px; top: 170px; width: 1130px; padding: 26px 30px; }
+.c04-grid { display: grid; grid-template-columns: 90px repeat(5, 1fr); gap: 10px; margin-top: 18px; }
+.c04-grid .h { font-weight: 700; font-size: 22px; color: #5A6E74; text-align: center; }
+.c04-grid .hr { font-weight: 600; font-size: 22px; color: #5A6E74; padding-top: 18px; }
+.c04-s { height: 64px; border-radius: 10px; border: 2px dashed rgba(16,38,46,.22); font-size: 19px; font-weight: 600; color: #5A6E74; display: flex; align-items: center; justify-content: center; }
+.c04-s.b { background: #D9E1E3; border: 2px solid #D9E1E3; }
+.c04-s.x { background: repeating-linear-gradient(45deg, #E6ECEE 0 8px, #F4F7F8 8px 16px); border: 2px solid #E6ECEE; color: #9AA8AC; }
+.c04-mk { position: absolute; border-radius: 10px; background: #0B7A6B; color: #fff; font-weight: 700; font-size: 20px; display: flex; align-items: center; justify-content: center; }
+.c04-ph { position: absolute; left: 150px; top: 560px; width: 400px; height: 440px; border-radius: 40px; background: #10262E; padding: 46px 20px; }
+.c04-sms { background: #fff; border-radius: 18px 18px 18px 4px; padding: 16px 18px; font-size: 22px; font-weight: 500; line-height: 1.35; }
+.c04-sms b { color: #0B7A6B; }
+.c04-sb { position: absolute; left: 110px; top: 180px; width: 900px; padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
+.c04-sb .icb { width: 58px; height: 58px; padding: 13px; }
+.c04-typed { font-family: "Outfit", sans-serif; font-size: 40px; font-weight: 600; }
+.c04-cur { width: 3px; height: 44px; background: #0B7A6B; }
+.c04-keys { position: absolute; left: 110px; top: 320px; display: flex; gap: 14px; }
+.c04-key { display: flex; align-items: center; gap: 10px; padding: 12px 18px; border-radius: 12px; background: #fff; border: 2px solid #0B7A6B; font-weight: 700; font-size: 26px; color: #0B7A6B; }
+.c04-key .ic { width: 30px; height: 30px; }
+.c04-res { position: absolute; left: 110px; top: 430px; width: 900px; padding: 22px 26px; display: flex; align-items: center; gap: 20px; }
+.c04-res .tok { position: relative; left: 0; top: 0; width: 80px; height: 80px; font-size: 36px; }
+.c04-dup { position: absolute; left: 110px; top: 610px; width: 900px; padding: 22px 26px; border: 3px solid #E9821E; }
+.c04-dr { display: flex; gap: 16px; margin-top: 16px; }
+.c04-dr > div { flex: 1; border-radius: 12px; background: #F4F7F8; padding: 12px 16px; font-size: 22px; font-weight: 600; color: #3F555C; }
+.c04-new { position: absolute; left: 1100px; top: 180px; width: 710px; padding: 28px 30px; }
+.c04-photo { width: 150px; height: 180px; border-radius: 16px; background: #DCE6E4; color: #0B7A6B; padding: 30px; flex: none; }
+.c04-fl { height: 18px; border-radius: 9px; background: #E3EAEC; margin-bottom: 18px; }
+.c04-scan { position: absolute; width: 250px; padding: 16px; display: flex; align-items: center; gap: 14px; }
+.c04-scan .icb { width: 56px; height: 56px; padding: 12px; }
+.c04-once { position: absolute; left: 1130px; top: 860px; }
+  </style>
+  <div id="root" class="scene" data-composition-id="c04" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="hdr" style="--cc:#0B7A6B"><span class="hdr-n">04</span><span class="hdr-t">Rendez-vous & accueil</span><span class="hdr-c">· Circuit administratif et financier</span></div>
+<div class="c04-p1">
+  <div class="card c04-pt"><div class="row"><div class="tok">K</div><div><div class="t-mid">Mme K.</div><div class="t-sm">Patiente</div></div></div>
+    <div><span class="tag te c04-t"><span class="d"></span>Assurée chez un partenaire</span></div><div><span class="tag o c04-t"><span class="d"></span>Douleur au genou</span></div></div>
+  <div class="card c04-ag">
+    <div class="row"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><div class="t-mid">Agenda · Orthopédiste</div></div>
+    <div class="c04-grid">
+      <div></div><div class="h">Lun</div><div class="h">Mar</div><div class="h">Mer</div><div class="h">Jeu</div><div class="h">Ven</div>
+      <div class="hr">8h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s"></div><div class="c04-s b">Occupé</div>
+      <div class="hr">9h</div><div class="c04-s"></div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s" id="c04-free" style="position:relative"><div class="c04-mk" id="c04-mk" style="inset:-2px">Mme K. · 9h00</div></div><div class="c04-s"></div>
+      <div class="hr">10h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s"></div><div class="c04-s b">Occupé</div><div class="c04-s b">Occupé</div>
+      <div class="hr">11h</div><div class="c04-s"></div><div class="c04-s x">Absent</div><div class="c04-s b">Occupé</div><div class="c04-s b">Occupé</div><div class="c04-s"></div>
+      <div class="hr">12h</div><div class="c04-s b">Occupé</div><div class="c04-s x">Absent</div><div class="c04-s"></div><div class="c04-s"></div><div class="c04-s b">Occupé</div>
+    </div>
+  </div>
+  <div class="c04-ph"><div class="t-xs" style="color:#9FB3B8;margin-bottom:14px;text-align:center">SMS · la veille</div><div class="c04-sms">Rappel <b>CMKS</b> : rendez-vous demain à <b>9h00</b> avec l'orthopédiste.</div></div>
+</div>
+<div class="c04-p2">
+  <div class="card c04-sb"><div class="icb" style="--k:#0B7A6B"><svg class="ic" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-5-5"/></svg></div><div class="c04-typed" id="c04-typed"></div><div class="c04-cur"></div></div>
+  <div class="c04-keys"><div class="c04-key"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg>Nom</div><div class="c04-key"><svg class="ic" viewBox="0 0 24 24"><rect x="6.5" y="2" width="11" height="20" rx="2.2"/><path d="M11 18.5h2"/></svg>Téléphone</div><div class="c04-key"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2.4"/><path d="M4.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14 10h5M14 14h3.5"/></svg>N° de carte</div></div>
+  <div class="card c04-res"><div class="tok">K</div><div><div class="t-lbl">Mme K. · dossier retrouvé</div><div class="t-sm">Historique, couverture et documents déjà enregistrés</div></div></div>
+  <div class="card c04-dup"><div class="row"><div class="icb" style="--k:#E9821E;width:52px;height:52px;padding:11px"><svg class="ic" viewBox="0 0 24 24"><path d="M12 3.5l9.5 17h-19z"/><path d="M12 10v4.5M12 17.5h.01"/></svg></div><div class="t-lbl">Doublon possible signalé</div></div>
+    <div class="c04-dr"><div>Mme K. · né(e) le 12/03 · tél. …41</div><div>Mme K · né(e) le 12/03 · tél. …41</div></div></div>
+  <div class="card c04-new"><div class="row" style="margin-bottom:22px"><div class="icb" style="--k:#0B7A6B;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A2 2 0 0 1 5 4.5h4l2 2.2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="t-mid">Nouveau patient</div></div>
+    <div class="row" style="align-items:flex-start;gap:26px"><div class="c04-photo"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg></div><div style="flex:1;padding-top:8px"><div class="c04-fl" style="width:90%"></div><div class="c04-fl" style="width:70%"></div><div class="c04-fl" style="width:80%"></div><div class="c04-fl" style="width:55%"></div></div></div></div>
+  <div class="card c04-scan" style="left:1130px;top:640px"><div class="icb" style="--k:#0F3B45"><svg class="ic" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><circle cx="8" cy="11" r="2.4"/><path d="M4.8 16c.6-1.6 1.8-2.4 3.2-2.4s2.6.8 3.2 2.4"/><path d="M14 10h5M14 14h3.5"/></svg></div><div class="t-lbl" style="font-size:26px">Pièce d'identité</div></div>
+  <div class="card c04-scan" style="left:1420px;top:640px;width:330px"><div class="icb" style="--k:#A86A12"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h9l5 5V21.5H6z"/><path d="M14.5 2.5V8H20"/><path d="M9 13h8M9 17h6"/></svg></div><div class="t-lbl" style="font-size:26px">Carte d'assurance</div></div>
+  <div class="tag g c04-once" style="font-size:28px"><span class="d"></span>Créé une seule fois, réutilisé partout</div>
+</div>
+    <div class="panel" style="--cc:#0B7A6B"><div class="panel-n">04</div><div class="panel-t">Rendez-vous & accueil</div><div class="panel-c">Circuit administratif et financier</div></div>
+    <div class="panel-out" style="--nc:#0B7A6B"></div>
+  </div>
+  <script>
+    (function () {
+    const SCENE = "c04", A = 2, D = 27.78, HAS_PANEL = true, HAS_OUT = true;
+/* ===== CMKS demo — shared animation helpers (inlined into every scene by build.mjs) =====
+   Injected before this file: SCENE (id), A (voice start, s), D (scene duration, s), HAS_PANEL, HAS_OUT */
+const R = [...document.querySelectorAll('[data-composition-id="' + SCENE + '"]')].find((e) => e.classList.contains("scene")) || document.querySelector('[data-composition-id="' + SCENE + '"]');
+const q = (s) => R.querySelectorAll(s);
+const q1 = (s) => R.querySelector(s);
+const E = { in: "power3.out", move: "power2.inOut", pop: "back.out(1.7)", out: "power2.in" };
+const tl = gsap.timeline({ paused: true });
+const at = (s) => A + s; // voice-relative time -> scene time
+const el = (x) => (typeof x === "string" ? q(x) : x);
+
+function show(x, t, o = {}) { // rise in
+  tl.fromTo(el(x), { opacity: 0, y: o.y ?? 26 }, { opacity: 1, y: 0, duration: o.d ?? 0.5, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function fade(x, t, d = 0.4) { tl.fromTo(el(x), { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t); }
+function pop(x, t, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, scale: o.s ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: E.pop, stagger: o.st ?? 0 }, t);
+}
+function slideX(x, t, dx = -80, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: o.d ?? 0.55, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function wipe(x, t, d = 0.6, from = "left") {
+  const start = { left: "inset(0 100% 0 0)", top: "inset(0 0 100% 0)", right: "inset(0 0 0 100%)" }[from];
+  tl.fromTo(el(x), { clipPath: start }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: E.move }, t);
+}
+function hide(x, t, d = 0.3) { tl.to(el(x), { opacity: 0, duration: d, ease: "none" }, t); }
+function to(x, t, vars) { tl.to(el(x), Object.assign({ duration: 0.6, ease: E.move }, vars), t); }
+function draw(x, t, d = 0.8, ease = E.move) {
+  el(x).forEach((p) => {
+    const L = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = L + " " + (L + 2);
+    tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, t);
+  });
+}
+function swap(a, b, t, d = 0.25) { // crossfade a -> b (status changes)
+  tl.to(el(a), { opacity: 0, duration: d, ease: "none" }, t);
+  tl.fromTo(el(b), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: d + 0.1, ease: E.pop }, t);
+}
+function count(x, from, toV, t, d = 1.2, fmt = (v) => Math.round(v)) {
+  const n = el(x)[0]; const o = { v: from };
+  tl.fromTo(o, { v: from }, { v: toV, duration: d, ease: "power1.out", onUpdate: () => { n.textContent = fmt(o.v); } }, t);
+}
+function strike(x, t, d = 0.35) { tl.fromTo(el(x), { scaleX: 0 }, { scaleX: 1, duration: d, ease: E.in }, t); }
+function ring(x, t) { // notification wiggle
+  tl.fromTo(el(x), { rotation: -18 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, t);
+}
+function travel(x, t, pts, d = 1.2) { // move through [x,y] waypoints
+  const seg = d / pts.length;
+  pts.forEach((p, i) => tl.to(el(x), { x: p[0], y: p[1], duration: seg, ease: i === pts.length - 1 ? E.in : "none" }, t + i * seg));
+}
+
+/* chapter panel + header + exit cover */
+if (HAS_PANEL) {
+  tl.set(q(".panel"), { xPercent: 0 }, 0);
+  tl.fromTo(q(".panel-t, .panel-c"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: E.in, stagger: 0.08 }, 0.05);
+  tl.to(q(".panel"), { xPercent: -100, duration: 0.55, ease: "power3.inOut" }, A - 0.45);
+  tl.fromTo(q(".hdr"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E.in }, A - 0.1);
+}
+if (HAS_OUT) {
+  tl.fromTo(q(".panel-out"), { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: "power3.in" }, D - 0.46);
+}
+
+slideX(".c04-pt", at(-0.2), -60);
+pop(q(".c04-t")[0], at(1.3)); pop(q(".c04-t")[1], at(3.5));
+wipe(".c04-ag", at(4.4), 0.7);
+// marker over the free slot
+tl.fromTo("#c04-free", { borderColor: "rgba(16,38,46,.22)" }, { borderColor: "#0B7A6B", duration: 0.3, repeat: 1, yoyo: true }, at(6.7));
+pop("#c04-mk", at(7.4), { s: 0.4 });
+tl.fromTo(".c04-ph", { opacity: 0, y: 200 }, { opacity: 1, y: 0, duration: 0.6, ease: E.in }, at(8.6));
+pop(".c04-sms", at(9.6), { s: 0.6 });
+hide(".c04-p1", at(12.1), 0.35);
+// part 2: reception search
+slideX(".c04-sb", at(12.3), -60);
+const txt = "Mme K.", ty = q1("#c04-typed"), o = { n: 0 };
+tl.fromTo(o, { n: 0 }, { n: txt.length, duration: 0.8, ease: "none", onUpdate: () => { ty.textContent = txt.slice(0, Math.round(o.n)); } }, at(13.2));
+tl.fromTo(".c04-cur", { opacity: 1 }, { opacity: 0, duration: 0.4, repeat: 7, yoyo: true, ease: "none" }, at(11.8));
+const K = q(".c04-key");
+pop(K[0], at(14.8)); pop(K[1], at(15.4)); pop(K[2], at(16.5));
+show(".c04-res", at(17.2));
+wipe(".c04-dup", at(18.6), 0.5);
+tl.to(q(".c04-dr > div")[1], { x: -440, opacity: 0, duration: 0.6, ease: E.move }, at(20.6));
+slideX(".c04-new", at(19.8), 80);
+pop(".c04-photo", at(23.1), { s: 0.6 });
+tl.fromTo(q(".c04-scan"), { opacity: 0, y: -60 }, { opacity: 1, y: 0, duration: 0.5, ease: "bounce.out", stagger: 0.3 }, at(23.8));
+show(".c04-once", at(21.6));
+    window.__timelines["c04"] = tl;
+    })();
+  </script>
+</template>

@@ -1,0 +1,55 @@
+<!--CSS-->
+.c07-p1, .c07-p2 { position: absolute; inset: 0; }
+.c07-vit { position: absolute; left: 110px; top: 180px; width: 560px; padding: 26px 28px; }
+.c07-v { display: flex; align-items: baseline; justify-content: space-between; padding: 14px 4px; border-bottom: 2px solid #EEF3F1; }
+.c07-v .k { font-size: 25px; font-weight: 600; color: #5A6E74; }
+.c07-v .n { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 38px; }
+.c07-ws { position: absolute; left: 740px; top: 180px; width: 1070px; padding: 26px 30px; }
+.c07-r { display: flex; align-items: center; gap: 20px; padding: 16px 18px; border-radius: 14px; background: #F4F7F8; margin-top: 14px; font-size: 27px; font-weight: 600; position: relative; }
+.c07-r .tm { font-family: "Outfit", sans-serif; font-weight: 700; width: 90px; }
+.c07-r .tag { margin-left: auto; font-size: 23px; }
+.c07-r .tok { position: relative; left: 0; top: 0; width: 54px; height: 54px; font-size: 24px; border-width: 3px; box-shadow: none; }
+.c07-tl { position: absolute; left: 110px; top: 170px; width: 1000px; }
+.c07-sec { position: relative; padding: 18px 26px 18px 90px; margin-bottom: 18px; }
+.c07-sec .icb { position: absolute; left: 18px; top: 18px; width: 54px; height: 54px; padding: 12px; }
+.c07-sec .t-sm { margin-top: 4px; }
+.c07-dx { position: absolute; left: 1190px; top: 300px; width: 620px; padding: 34px; border: 4px solid #2F6FD0; text-align: center; }
+.c07-dx .icb { width: 150px; height: 150px; padding: 30px; border-radius: 30px; margin: 0 auto 20px; }
+<!--HTML-->
+<div class="c07-p1">
+  <div class="card c07-vit"><div class="row" style="margin-bottom:8px"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px">{{i:pulse}}</div><div class="t-mid">Constantes</div></div>
+    <div class="c07-v"><span class="k">Tension</span><span class="n">12/8</span></div>
+    <div class="c07-v"><span class="k">Température</span><span class="n">37,1 °C</span></div>
+    <div class="c07-v"><span class="k">Pouls</span><span class="n">78 /min</span></div>
+    <div class="c07-v"><span class="k">Saturation</span><span class="n">98 %</span></div>
+    <div class="c07-v" style="border:0"><span class="k">Douleur</span><span class="n c-o">7 / 10</span></div>
+    <div class="t-xs" style="margin-top:10px">Saisies par l'infirmier · valeurs d'exemple</div></div>
+  <div class="card c07-ws"><div class="row"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div><div><div class="t-mid">Espace de l'orthopédiste</div><div class="t-sm">Rendez-vous du jour</div></div></div>
+    <div class="c07-r"><span class="tm">9h00</span><div class="tok">K</div>Mme K.<span class="tag g"><span class="d"></span>Payé</span></div>
+    <div class="c07-r"><span class="tm">9h30</span><div class="tok" style="background:#5A6E74">B</div>Patient B<span class="tag o"><span class="d"></span>En attente de paiement</span></div>
+    <div class="c07-r"><span class="tm">10h00</span><div class="tok" style="background:#5A6E74">C</div>Patient C<span class="tag gr"><span class="d"></span>Reporté</span></div>
+    <div class="c07-r" style="opacity:.75"><span class="tm">10h30</span><div class="tok" style="background:#5A6E74">D</div>Patient D<span class="tag r"><span class="d"></span>Annulé</span></div></div>
+</div>
+<div class="c07-p2">
+  <svg class="svgl"><path id="c07-sp" d="M 155 230 L 155 840" stroke="#2F6FD0" stroke-width="4" opacity=".35"/></svg>
+  <div class="c07-tl">
+    <div class="card c07-sec"><div class="icb" style="--k:#5A6E74">{{i:history}}</div><div class="t-lbl">Antécédents</div><div class="t-sm">Historique complet du dossier, consultations passées</div></div>
+    <div class="card c07-sec"><div class="icb" style="--k:#2F6FD0">{{i:doc}}</div><div class="t-lbl">Anamnèse</div><div class="t-sm">Chute il y a trois jours, douleur à la marche</div></div>
+    <div class="card c07-sec"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div><div class="t-lbl">Examen clinique</div><div class="t-sm">Genou gonflé, mobilité réduite, signes cliniques notés</div></div>
+    <div class="card c07-sec"><div class="icb" style="--k:#10262E">{{i:check}}</div><div class="t-lbl">Diagnostic</div><div class="t-sm">Présomptif ou confirmé</div></div>
+  </div>
+  <div class="card c07-dx"><div class="icb" style="--k:#2F6FD0">{{i:knee}}</div><div class="t-mid">Entorse du genou</div><div style="margin-top:16px"><span class="tag o" style="font-size:28px"><span class="d"></span>Diagnostic présomptif</span></div></div>
+</div>
+<!--JS-->
+slideX(".c07-vit", at(-0.2), -60);
+show(q(".c07-v"), at(0.9), { st: 0.12, d: 0.35 });
+slideX(".c07-ws", at(2.6), 60);
+const RW = q(".c07-r");
+[4.6, 6.5, 7.2, 7.75].forEach((c, i) => slideX(RW[i], at(c), 40, { d: 0.4 }));
+hide(".c07-p1", at(9.45), 0.3);
+draw("#c07-sp", at(9.6), 1.2);
+const SC = q(".c07-sec");
+[9.75, 12.0, 12.9, 14.9].forEach((c, i) => slideX(SC[i], at(c), -40, { d: 0.45 }));
+pop(".c07-dx", at(15.8), { s: 0.7 });
+<!--SFX-->
+[[0.8,"click-soft",0.2],[2.6,"whoosh-short",0.18],[6.77,"click-soft",0.2],[7.43,"click-soft",0.2],[8.14,"click-soft",0.2],[8.76,"click-soft",0.2],[15.9,"pop",0.28]]

@@ -1,0 +1,167 @@
+<template>
+  <style>
+/* ===== CMKS demo — shared design system (inlined into every scene by build.mjs) ===== */
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(rgba(16,38,46,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,38,46,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  font-family: "Inter", sans-serif; color: #10262E;
+}
+#root * { box-sizing: border-box; }
+.abs { position: absolute; }
+.ic { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* header (chapter reminder) */
+.hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: center; gap: 18px; }
+.hdr-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: var(--cc, #0F3B45); border-radius: 10px; padding: 4px 14px; }
+.hdr-t { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; color: #10262E; }
+.hdr-c { font-size: 22px; font-weight: 600; color: var(--cc, #0F3B45); margin-left: 6px; opacity: .85; }
+
+/* chapter panel (transition) */
+.panel { position: absolute; inset: 0; z-index: 50; background: var(--cc, #0F3B45); color: #fff; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+.panel-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; opacity: .22; margin-bottom: -40px; }
+.panel-t { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.panel-c { font-size: 34px; font-weight: 600; margin-top: 26px; opacity: .85; }
+.panel-out { position: absolute; inset: 0; z-index: 60; background: var(--nc, #0F3B45); }
+
+/* building blocks */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 12px 32px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); }
+.node { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 10px 28px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); white-space: nowrap; }
+.node .ib { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.node .nl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.node .ns { font-size: 22px; color: #5A6E74; font-weight: 500; margin-top: 2px; }
+.ib { color: #fff; }
+.icb { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.t-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; line-height: 1.05; }
+.t-mid { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; }
+.t-lbl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.t-sm { font-size: 28px; font-weight: 500; color: #3F555C; }
+.t-xs { font-size: 24px; font-weight: 600; color: #5A6E74; }
+.tag { display: inline-flex; align-items: center; gap: 10px; border-radius: 9px; padding: 7px 14px; font-weight: 700; font-size: 24px; color: #fff; background: #8A979C; white-space: nowrap; }
+.tag .d { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.9); }
+.g { background: #1E9E5E; } .o { background: #E9821E; } .r { background: #D9443A; } .v { background: #7A4FD3; } .gr { background: #8A979C; } .te { background: #0B7A6B; } .bl { background: #2F6FD0; } .oc { background: #B07316; }
+.c-g { color: #1E9E5E; } .c-o { color: #E9821E; } .c-r { color: #D9443A; } .c-v { color: #7A4FD3; } .c-te { color: #0B7A6B; } .c-bl { color: #2F6FD0; } .c-oc { color: #B07316; }
+.tok { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #10262E; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; box-shadow: 0 8px 22px rgba(16,38,46,.25); border: 5px solid #fff; }
+.doc { position: absolute; width: 74px; height: 92px; background: #fff; border-radius: 10px; border: 3px solid #10262E; box-shadow: 0 6px 16px rgba(16,38,46,.18); padding: 18px 12px; }
+.doc i { display: block; height: 6px; border-radius: 3px; background: #10262E; opacity: .35; margin-bottom: 9px; }
+.svgl { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.svgl path, .svgl line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bell { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #E9821E; color: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.row { display: flex; align-items: center; gap: 16px; }
+.strike { position: absolute; height: 6px; background: #D9443A; border-radius: 3px; transform-origin: left center; }
+
+.c18-lock { position: absolute; left: 1080px; top: 180px; width: 730px; padding: 24px 28px; display: flex; align-items: center; gap: 22px; }
+.c18-lock .icb { width: 90px; height: 90px; padding: 19px; border-radius: 20px; }
+.c18-pw { display: flex; gap: 10px; margin-top: 10px; }
+.c18-pw i { width: 20px; height: 20px; border-radius: 50%; background: #10262E; display: block; }
+.c18-rg { position: absolute; left: 1080px; top: 390px; width: 730px; display: flex; flex-wrap: wrap; gap: 10px; }
+.c18-rg .tag { font-size: 22px; }
+.c18-log { position: absolute; left: 110px; top: 180px; width: 900px; padding: 24px 28px; }
+.c18-ll { display: flex; gap: 18px; padding: 12px 6px; border-bottom: 2px solid #EEF3F1; font-size: 24px; font-weight: 600; color: #3F555C; }
+.c18-ll .tm { font-family: "JetBrains Mono", monospace; font-weight: 700; color: #10262E; width: 80px; flex: none; }
+.c18-del { position: absolute; left: 110px; top: 690px; width: 900px; padding: 24px 28px; display: flex; align-items: center; gap: 24px; }
+.c18-bt { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 14px; font-weight: 700; font-size: 26px; position: relative; }
+.c18-bt .ic { width: 30px; height: 30px; }
+.c18-bk { position: absolute; left: 1080px; top: 560px; width: 730px; padding: 24px 28px; }
+.c18-em { position: absolute; left: 1080px; top: 830px; font-size: 26px; padding: 14px 22px; }
+  </style>
+  <div id="root" class="scene" data-composition-id="c18" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="hdr" style="--cc:#0F3B45"><span class="hdr-n">18</span><span class="hdr-t">Sécurité & traçabilité</span><span class="hdr-c">· Vue d'ensemble</span></div>
+<div class="card c18-log"><div class="row" style="margin-bottom:6px"><div class="icb" style="--k:#10262E;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1"/><path d="M3.5 4v4.5H8"/><path d="M12 7.5V12l3 2"/></svg></div><div class="t-mid">Journal des opérations</div></div>
+  <div class="c18-ll"><span class="tm">10:02</span>Orthopédiste · a consulté le dossier de Mme K.</div>
+  <div class="c18-ll"><span class="tm">10:05</span>Caisse · reçu n° 000124 émis</div>
+  <div class="c18-ll"><span class="tm">10:31</span>Imagerie · compte rendu ajouté</div>
+  <div class="c18-ll" style="border:0"><span class="tm">10:40</span>Pharmacie · sortie de stock enregistrée</div></div>
+<div class="card c18-lock"><div class="icb" style="--k:#10262E"><svg class="ic" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7.5a4 4 0 0 1 8 0V11"/></svg></div><div><div class="t-mid">Connexion individuelle</div><div class="c18-pw"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="c18-rg"><span class="tag te"><span class="d"></span>Réception : identité, rendez-vous</span><span class="tag bl"><span class="d"></span>Médecin : dossier clinique</span><span class="tag oc"><span class="d"></span>Comptable : factures</span></div>
+<div class="card c18-del"><div class="c18-bt" style="background:#F4F7F8;color:#9AA8AC"><svg class="ic" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6.5 7l1 13.5h9l1-13.5"/></svg>Supprimer<div class="strike" id="c18-s" style="left:12px;top:26px;width:170px"></div></div><div class="c18-bt" style="background:#10262E;color:#fff" id="c18-an"><svg class="ic" viewBox="0 0 24 24"><path d="M9 14L4 9l5-5"/><path d="M4 9h10a6 6 0 0 1 0 12h-3"/></svg>Annuler avec un motif</div></div>
+<div class="card c18-bk"><div class="row"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 1 1 .9-8.9A6 6 0 0 1 19.2 11 3.8 3.8 0 0 1 18 18.5z"/></svg></div><svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:#8A979C"><path d="M4 12h16M15 7l5 5-5 5"/></svg><div class="icb" style="--k:#0F3B45;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3.5" width="18" height="7" rx="1.6"/><rect x="3" y="13.5" width="18" height="7" rx="1.6"/><path d="M7 7h.01M7 17h.01M11 7h6M11 17h6"/></svg></div><div class="t-lbl" style="margin-left:8px">Sauvegarde quotidienne</div></div><div style="margin-top:14px"><span class="tag g c18-ok" style="font-size:24px"><span class="d"></span>Dernière sauvegarde : cette nuit</span></div></div>
+<div class="tag v c18-em"><span class="d"></span>Accès d'urgence possible · enregistré dans le journal</div>
+    <div class="panel" style="--cc:#0F3B45"><div class="panel-n">18</div><div class="panel-t">Sécurité & traçabilité</div><div class="panel-c">Vue d'ensemble</div></div>
+    <div class="panel-out" style="--nc:#0F3B45"></div>
+  </div>
+  <script>
+    (function () {
+    const SCENE = "c18", A = 2, D = 20.41, HAS_PANEL = true, HAS_OUT = true;
+/* ===== CMKS demo — shared animation helpers (inlined into every scene by build.mjs) =====
+   Injected before this file: SCENE (id), A (voice start, s), D (scene duration, s), HAS_PANEL, HAS_OUT */
+const R = [...document.querySelectorAll('[data-composition-id="' + SCENE + '"]')].find((e) => e.classList.contains("scene")) || document.querySelector('[data-composition-id="' + SCENE + '"]');
+const q = (s) => R.querySelectorAll(s);
+const q1 = (s) => R.querySelector(s);
+const E = { in: "power3.out", move: "power2.inOut", pop: "back.out(1.7)", out: "power2.in" };
+const tl = gsap.timeline({ paused: true });
+const at = (s) => A + s; // voice-relative time -> scene time
+const el = (x) => (typeof x === "string" ? q(x) : x);
+
+function show(x, t, o = {}) { // rise in
+  tl.fromTo(el(x), { opacity: 0, y: o.y ?? 26 }, { opacity: 1, y: 0, duration: o.d ?? 0.5, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function fade(x, t, d = 0.4) { tl.fromTo(el(x), { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t); }
+function pop(x, t, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, scale: o.s ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: E.pop, stagger: o.st ?? 0 }, t);
+}
+function slideX(x, t, dx = -80, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: o.d ?? 0.55, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function wipe(x, t, d = 0.6, from = "left") {
+  const start = { left: "inset(0 100% 0 0)", top: "inset(0 0 100% 0)", right: "inset(0 0 0 100%)" }[from];
+  tl.fromTo(el(x), { clipPath: start }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: E.move }, t);
+}
+function hide(x, t, d = 0.3) { tl.to(el(x), { opacity: 0, duration: d, ease: "none" }, t); }
+function to(x, t, vars) { tl.to(el(x), Object.assign({ duration: 0.6, ease: E.move }, vars), t); }
+function draw(x, t, d = 0.8, ease = E.move) {
+  el(x).forEach((p) => {
+    const L = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = L + " " + (L + 2);
+    tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, t);
+  });
+}
+function swap(a, b, t, d = 0.25) { // crossfade a -> b (status changes)
+  tl.to(el(a), { opacity: 0, duration: d, ease: "none" }, t);
+  tl.fromTo(el(b), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: d + 0.1, ease: E.pop }, t);
+}
+function count(x, from, toV, t, d = 1.2, fmt = (v) => Math.round(v)) {
+  const n = el(x)[0]; const o = { v: from };
+  tl.fromTo(o, { v: from }, { v: toV, duration: d, ease: "power1.out", onUpdate: () => { n.textContent = fmt(o.v); } }, t);
+}
+function strike(x, t, d = 0.35) { tl.fromTo(el(x), { scaleX: 0 }, { scaleX: 1, duration: d, ease: E.in }, t); }
+function ring(x, t) { // notification wiggle
+  tl.fromTo(el(x), { rotation: -18 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, t);
+}
+function travel(x, t, pts, d = 1.2) { // move through [x,y] waypoints
+  const seg = d / pts.length;
+  pts.forEach((p, i) => tl.to(el(x), { x: p[0], y: p[1], duration: seg, ease: i === pts.length - 1 ? E.in : "none" }, t + i * seg));
+}
+
+/* chapter panel + header + exit cover */
+if (HAS_PANEL) {
+  tl.set(q(".panel"), { xPercent: 0 }, 0);
+  tl.fromTo(q(".panel-t, .panel-c"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: E.in, stagger: 0.08 }, 0.05);
+  tl.to(q(".panel"), { xPercent: -100, duration: 0.55, ease: "power3.inOut" }, A - 0.45);
+  tl.fromTo(q(".hdr"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E.in }, A - 0.1);
+}
+if (HAS_OUT) {
+  tl.fromTo(q(".panel-out"), { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: "power3.in" }, D - 0.46);
+}
+
+slideX(".c18-log", at(-0.3), -60);
+tl.set(q(".c18-ll"), { opacity: 0 }, 0);
+slideX(".c18-lock", at(1.9), 60);
+tl.fromTo(q(".c18-pw i"), { scale: 0 }, { scale: 1, duration: 0.15, stagger: 0.07, ease: E.pop }, at(2.5));
+show(q(".c18-rg .tag"), at(4.1), { st: 0.15, d: 0.35 });
+show(q(".c18-ll"), at(5.6), { st: 0.45, d: 0.35, y: 14 });
+slideX(".c18-del", at(8.7), -60);
+strike("#c18-s", at(9.5));
+tl.fromTo("#c18-an", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, at(10.4));
+slideX(".c18-bk", at(12.4), 60);
+pop(".c18-ok", at(13.9), { s: 0.7 });
+pop(".c18-em", at(14.8), { s: 0.7 });
+tl.fromTo(".c18-em", { boxShadow: "0 0 0 0 rgba(122,79,211,0)" }, { boxShadow: "0 0 0 10px rgba(122,79,211,0.25)", duration: 0.3, yoyo: true, repeat: 1 }, at(16.9));
+    window.__timelines["c18"] = tl;
+    })();
+  </script>
+</template>

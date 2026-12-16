@@ -1,0 +1,42 @@
+<!--CSS-->
+.c18-lock { position: absolute; left: 1080px; top: 180px; width: 730px; padding: 24px 28px; display: flex; align-items: center; gap: 22px; }
+.c18-lock .icb { width: 90px; height: 90px; padding: 19px; border-radius: 20px; }
+.c18-pw { display: flex; gap: 10px; margin-top: 10px; }
+.c18-pw i { width: 20px; height: 20px; border-radius: 50%; background: #10262E; display: block; }
+.c18-rg { position: absolute; left: 1080px; top: 390px; width: 730px; display: flex; flex-wrap: wrap; gap: 10px; }
+.c18-rg .tag { font-size: 22px; }
+.c18-log { position: absolute; left: 110px; top: 180px; width: 900px; padding: 24px 28px; }
+.c18-ll { display: flex; gap: 18px; padding: 12px 6px; border-bottom: 2px solid #EEF3F1; font-size: 24px; font-weight: 600; color: #3F555C; }
+.c18-ll .tm { font-family: "JetBrains Mono", monospace; font-weight: 700; color: #10262E; width: 80px; flex: none; }
+.c18-del { position: absolute; left: 110px; top: 690px; width: 900px; padding: 24px 28px; display: flex; align-items: center; gap: 24px; }
+.c18-bt { display: flex; align-items: center; gap: 12px; padding: 16px 22px; border-radius: 14px; font-weight: 700; font-size: 26px; position: relative; }
+.c18-bt .ic { width: 30px; height: 30px; }
+.c18-bk { position: absolute; left: 1080px; top: 560px; width: 730px; padding: 24px 28px; }
+.c18-em { position: absolute; left: 1080px; top: 830px; font-size: 26px; padding: 14px 22px; }
+<!--HTML-->
+<div class="card c18-log"><div class="row" style="margin-bottom:6px"><div class="icb" style="--k:#10262E;width:56px;height:56px;padding:12px">{{i:history}}</div><div class="t-mid">Journal des opérations</div></div>
+  <div class="c18-ll"><span class="tm">10:02</span>Orthopédiste · a consulté le dossier de Mme K.</div>
+  <div class="c18-ll"><span class="tm">10:05</span>Caisse · reçu n° 000124 émis</div>
+  <div class="c18-ll"><span class="tm">10:31</span>Imagerie · compte rendu ajouté</div>
+  <div class="c18-ll" style="border:0"><span class="tm">10:40</span>Pharmacie · sortie de stock enregistrée</div></div>
+<div class="card c18-lock"><div class="icb" style="--k:#10262E">{{i:lock}}</div><div><div class="t-mid">Connexion individuelle</div><div class="c18-pw"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+<div class="c18-rg"><span class="tag te"><span class="d"></span>Réception : identité, rendez-vous</span><span class="tag bl"><span class="d"></span>Médecin : dossier clinique</span><span class="tag oc"><span class="d"></span>Comptable : factures</span></div>
+<div class="card c18-del"><div class="c18-bt" style="background:#F4F7F8;color:#9AA8AC">{{i:trash}}Supprimer<div class="strike" id="c18-s" style="left:12px;top:26px;width:170px"></div></div><div class="c18-bt" style="background:#10262E;color:#fff" id="c18-an">{{i:undo}}Annuler avec un motif</div></div>
+<div class="card c18-bk"><div class="row"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px">{{i:cloud}}</div><svg class="ic" viewBox="0 0 24 24" style="width:40px;height:40px;color:#8A979C"><path d="M4 12h16M15 7l5 5-5 5"/></svg><div class="icb" style="--k:#0F3B45;width:56px;height:56px;padding:12px">{{i:server}}</div><div class="t-lbl" style="margin-left:8px">Sauvegarde quotidienne</div></div><div style="margin-top:14px"><span class="tag g c18-ok" style="font-size:24px"><span class="d"></span>Dernière sauvegarde : cette nuit</span></div></div>
+<div class="tag v c18-em"><span class="d"></span>Accès d'urgence possible · enregistré dans le journal</div>
+<!--JS-->
+slideX(".c18-log", at(-0.3), -60);
+tl.set(q(".c18-ll"), { opacity: 0 }, 0);
+slideX(".c18-lock", at(1.9), 60);
+tl.fromTo(q(".c18-pw i"), { scale: 0 }, { scale: 1, duration: 0.15, stagger: 0.07, ease: E.pop }, at(2.5));
+show(q(".c18-rg .tag"), at(4.1), { st: 0.15, d: 0.35 });
+show(q(".c18-ll"), at(5.6), { st: 0.45, d: 0.35, y: 14 });
+slideX(".c18-del", at(8.7), -60);
+strike("#c18-s", at(9.5));
+tl.fromTo("#c18-an", { scale: 1 }, { scale: 1.08, duration: 0.2, yoyo: true, repeat: 1 }, at(10.4));
+slideX(".c18-bk", at(12.4), 60);
+pop(".c18-ok", at(13.9), { s: 0.7 });
+pop(".c18-em", at(14.8), { s: 0.7 });
+tl.fromTo(".c18-em", { boxShadow: "0 0 0 0 rgba(122,79,211,0)" }, { boxShadow: "0 0 0 10px rgba(122,79,211,0.25)", duration: 0.3, yoyo: true, repeat: 1 }, at(16.9));
+<!--SFX-->
+[[2.5,"click-soft",0.2],[6.23,"click-soft",0.18],[9.62,"error",0.14],[10.47,"click",0.22],[13.93,"ping",0.22],[17.01,"pop",0.22]]

@@ -1,0 +1,185 @@
+{
+ "TOTAL": 487.13,
+ "timing": [
+  {
+   "id": "c00",
+   "title": "Ouverture",
+   "circ": "gen",
+   "start": 0,
+   "A": 0.6,
+   "D": 19.9,
+   "voice": 18.6
+  },
+  {
+   "id": "c01",
+   "title": "Architecture & trois circuits",
+   "circ": "gen",
+   "start": 19.9,
+   "A": 2,
+   "D": 25.3,
+   "voice": 22.6
+  },
+  {
+   "id": "c02",
+   "title": "Le moteur : patient, épisode, actes",
+   "circ": "gen",
+   "start": 45.2,
+   "A": 2,
+   "D": 35.54,
+   "voice": 32.84
+  },
+  {
+   "id": "c03",
+   "title": "Rôles & paramétrage",
+   "circ": "gen",
+   "start": 80.74,
+   "A": 2,
+   "D": 30.1,
+   "voice": 27.4
+  },
+  {
+   "id": "c04",
+   "title": "Rendez-vous & accueil",
+   "circ": "adm",
+   "start": 110.84,
+   "A": 2,
+   "D": 27.78,
+   "voice": 25.08
+  },
+  {
+   "id": "c05",
+   "title": "Catégorie & couverture",
+   "circ": "adm",
+   "start": 138.62,
+   "A": 2,
+   "D": 28.25,
+   "voice": 25.55
+  },
+  {
+   "id": "c06",
+   "title": "Tarification & caisse",
+   "circ": "adm",
+   "start": 166.87,
+   "A": 2,
+   "D": 30.02,
+   "voice": 27.32
+  },
+  {
+   "id": "c07",
+   "title": "Tri & consultation",
+   "circ": "cli",
+   "start": 196.89,
+   "A": 2,
+   "D": 20.99,
+   "voice": 18.29
+  },
+  {
+   "id": "c08",
+   "title": "Prescriptions & routage",
+   "circ": "cli",
+   "start": 217.88,
+   "A": 2,
+   "D": 26.97,
+   "voice": 24.27
+  },
+  {
+   "id": "c09",
+   "title": "Validation financière",
+   "circ": "adm",
+   "start": 244.85,
+   "A": 2,
+   "D": 18.82,
+   "voice": 16.12
+  },
+  {
+   "id": "c10",
+   "title": "Exécution par les services",
+   "circ": "cli",
+   "start": 263.67,
+   "A": 2,
+   "D": 30.1,
+   "voice": 27.4
+  },
+  {
+   "id": "c11",
+   "title": "Retour des résultats",
+   "circ": "cli",
+   "start": 293.77,
+   "A": 2,
+   "D": 17.38,
+   "voice": 14.68
+  },
+  {
+   "id": "c12",
+   "title": "Kiné, plafond & renouvellement",
+   "circ": "cpt",
+   "start": 311.15,
+   "A": 2,
+   "D": 32.74,
+   "voice": 30.04
+  },
+  {
+   "id": "c13",
+   "title": "Clôture de l'épisode",
+   "circ": "cli",
+   "start": 343.89,
+   "A": 2,
+   "D": 11.79,
+   "voice": 9.09
+  },
+  {
+   "id": "c14",
+   "title": "Circuits spéciaux",
+   "circ": "gen",
+   "start": 355.68,
+   "A": 2,
+   "D": 35.14,
+   "voice": 32.44
+  },
+  {
+   "id": "c15",
+   "title": "Facturation des partenaires",
+   "circ": "cpt",
+   "start": 390.82,
+   "A": 2,
+   "D": 22.89,
+   "voice": 20.19
+  },
+  {
+   "id": "c16",
+   "title": "Comptabilité & trésorerie",
+   "circ": "cpt",
+   "start": 413.71,
+   "A": 2,
+   "D": 18.97,
+   "voice": 16.27
+  },
+  {
+   "id": "c17",
+   "title": "Tableaux de bord",
+   "circ": "gen",
+   "start": 432.68,
+   "A": 2,
+   "D": 17.85,
+   "voice": 15.15
+  },
+  {
+   "id": "c18",
+   "title": "Sécurité & traçabilité",
+   "circ": "gen",
+   "start": 450.53,
+   "A": 2,
+   "D": 20.41,
+   "voice": 17.71
+  },
+  {
+   "id": "c19",
+   "title": "En résumé",
+   "circ": "gen",
+   "start": 470.94,
+   "A": 2,
+   "D": 16.19,
+   "voice": 10.19
+  }
+ ]
+}

@@ -1,0 +1,226 @@
+<template>
+  <style>
+/* ===== CMKS demo — shared design system (inlined into every scene by build.mjs) ===== */
+#root {
+  position: absolute; inset: 0; overflow: hidden;
+  background-color: #EEF3F1;
+  background-image:
+    linear-gradient(rgba(16,38,46,0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16,38,46,0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+  font-family: "Inter", sans-serif; color: #10262E;
+}
+#root * { box-sizing: border-box; }
+.abs { position: absolute; }
+.ic { width: 100%; height: 100%; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; display: block; }
+
+/* header (chapter reminder) */
+.hdr { position: absolute; left: 96px; top: 56px; display: flex; align-items: center; gap: 18px; }
+.hdr-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 30px; color: #fff; background: var(--cc, #0F3B45); border-radius: 10px; padding: 4px 14px; }
+.hdr-t { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; color: #10262E; }
+.hdr-c { font-size: 22px; font-weight: 600; color: var(--cc, #0F3B45); margin-left: 6px; opacity: .85; }
+
+/* chapter panel (transition) */
+.panel { position: absolute; inset: 0; z-index: 50; background: var(--cc, #0F3B45); color: #fff; padding: 0 160px; display: flex; flex-direction: column; justify-content: center; }
+.panel-n { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 200px; line-height: 1; opacity: .22; margin-bottom: -40px; }
+.panel-t { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 104px; line-height: 1.05; letter-spacing: -0.02em; }
+.panel-c { font-size: 34px; font-weight: 600; margin-top: 26px; opacity: .85; }
+.panel-out { position: absolute; inset: 0; z-index: 60; background: var(--nc, #0F3B45); }
+
+/* building blocks */
+.card { background: #fff; border-radius: 22px; box-shadow: 0 12px 32px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); }
+.node { position: absolute; display: flex; align-items: center; gap: 18px; background: #fff; border-radius: 20px; padding: 16px 26px 16px 16px; box-shadow: 0 10px 28px rgba(16,38,46,0.10); border: 1px solid rgba(16,38,46,0.07); white-space: nowrap; }
+.node .ib { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.node .nl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.node .ns { font-size: 22px; color: #5A6E74; font-weight: 500; margin-top: 2px; }
+.ib { color: #fff; }
+.icb { width: 64px; height: 64px; border-radius: 14px; background: var(--k, #0B7A6B); color: #fff; padding: 14px; flex: none; }
+.t-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 72px; letter-spacing: -0.02em; line-height: 1.05; }
+.t-mid { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 46px; line-height: 1.1; }
+.t-lbl { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 32px; }
+.t-sm { font-size: 28px; font-weight: 500; color: #3F555C; }
+.t-xs { font-size: 24px; font-weight: 600; color: #5A6E74; }
+.tag { display: inline-flex; align-items: center; gap: 10px; border-radius: 9px; padding: 7px 14px; font-weight: 700; font-size: 24px; color: #fff; background: #8A979C; white-space: nowrap; }
+.tag .d { width: 12px; height: 12px; border-radius: 50%; background: rgba(255,255,255,.9); }
+.g { background: #1E9E5E; } .o { background: #E9821E; } .r { background: #D9443A; } .v { background: #7A4FD3; } .gr { background: #8A979C; } .te { background: #0B7A6B; } .bl { background: #2F6FD0; } .oc { background: #B07316; }
+.c-g { color: #1E9E5E; } .c-o { color: #E9821E; } .c-r { color: #D9443A; } .c-v { color: #7A4FD3; } .c-te { color: #0B7A6B; } .c-bl { color: #2F6FD0; } .c-oc { color: #B07316; }
+.tok { position: absolute; width: 96px; height: 96px; border-radius: 50%; background: #10262E; color: #fff; display: flex; align-items: center; justify-content: center; font-family: "Outfit", sans-serif; font-weight: 800; font-size: 44px; box-shadow: 0 8px 22px rgba(16,38,46,.25); border: 5px solid #fff; }
+.doc { position: absolute; width: 74px; height: 92px; background: #fff; border-radius: 10px; border: 3px solid #10262E; box-shadow: 0 6px 16px rgba(16,38,46,.18); padding: 18px 12px; }
+.doc i { display: block; height: 6px; border-radius: 3px; background: #10262E; opacity: .35; margin-bottom: 9px; }
+.svgl { position: absolute; inset: 0; width: 1920px; height: 1080px; overflow: visible; pointer-events: none; }
+.svgl path, .svgl line { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.bell { position: absolute; width: 46px; height: 46px; border-radius: 50%; background: #E9821E; color: #fff; padding: 10px; box-shadow: 0 4px 12px rgba(0,0,0,.18); }
+.row { display: flex; align-items: center; gap: 16px; }
+.strike { position: absolute; height: 6px; background: #D9443A; border-radius: 3px; transform-origin: left center; }
+
+.c02-p1, .c02-p2, .c02-p3 { position: absolute; inset: 0; }
+.c02-pat { position: absolute; left: 700px; top: 150px; width: 520px; padding: 20px 26px; display: flex; align-items: center; gap: 20px; }
+.c02-ep { position: absolute; left: 380px; top: 330px; width: 1160px; padding: 22px 26px; }
+.c02-ep .row { gap: 20px; }
+.c02-f { flex: 1; border: 2px dashed rgba(16,38,46,.2); border-radius: 14px; padding: 12px 16px; }
+.c02-f .t-xs { text-transform: none; }
+.c02-f .fv { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; margin-top: 2px; }
+.c02-act { position: absolute; top: 640px; width: 250px; padding: 22px 10px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.c02-act .icb { width: 84px; height: 84px; padding: 18px; }
+.c02-act .t-lbl { font-size: 30px; }
+.c02-trk { position: absolute; left: 640px; width: 1180px; }
+.c02-trk .t-lbl { margin-bottom: 16px; }
+.c02-trk .row { gap: 12px; }
+.c02-trk .tag { font-size: 25px; }
+.c02-arr { width: 30px; height: 30px; color: #8A979C; flex: none; }
+.c02-big { position: absolute; left: 110px; top: 560px; width: 400px; padding: 30px 10px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.c02-big .icb { width: 150px; height: 150px; padding: 32px; border-radius: 30px; }
+.c02-rule { position: absolute; left: 150px; top: 170px; }
+.c02-rule .t-big { font-size: 80px; }
+.c02-gate { position: absolute; left: 900px; top: 520px; width: 26px; height: 300px; background: #10262E; border-radius: 8px; }
+.c02-bar { position: absolute; left: 900px; top: 610px; width: 330px; height: 22px; border-radius: 11px; background: repeating-linear-gradient(90deg, #D9443A 0 40px, #fff 40px 80px); border: 2px solid #10262E; }
+.c02-light { position: absolute; left: 860px; top: 440px; width: 106px; height: 64px; border-radius: 32px; background: #10262E; display: flex; gap: 10px; align-items: center; justify-content: center; }
+.c02-light span { width: 40px; height: 40px; border-radius: 50%; }
+.c02-dp { position: absolute; left: 240px; top: 600px; width: 220px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c02-dp .icb { width: 80px; height: 80px; padding: 16px; }
+.c02-srv { position: absolute; left: 1380px; top: 560px; width: 380px; padding: 22px; display: flex; align-items: center; gap: 18px; }
+.c02-eye { position: absolute; left: 1420px; top: 760px; }
+  </style>
+  <div id="root" class="scene" data-composition-id="c02" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+    <div class="hdr" style="--cc:#0F3B45"><span class="hdr-n">02</span><span class="hdr-t">Le moteur : patient, épisode, actes</span><span class="hdr-c">· Vue d'ensemble</span></div>
+<div class="c02-p1">
+  <svg class="svgl"><path class="c02-ln" d="M 960 250 L 960 330" stroke="#10262E" stroke-width="4" opacity=".3"/>
+    <path class="c02-ln2" d="M 960 520 L 960 580 L 335 580 L 335 640 M 960 580 L 645 580 L 645 640 M 960 580 L 960 640 M 960 580 L 1275 580 L 1275 640 M 960 580 L 1585 580 L 1585 640" stroke="#10262E" stroke-width="4" opacity=".3"/></svg>
+  <div class="card c02-pat"><div class="icb" style="--k:#10262E"><svg class="ic" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.2 3.6-6.5 8-6.5s8 2.3 8 6.5"/></svg></div><div><div class="t-mid">Patient</div><div class="t-sm">Un dossier unique</div></div></div>
+  <div class="card c02-ep">
+    <div class="row" style="margin-bottom:16px"><div class="icb" style="--k:#0B7A6B;width:56px;height:56px;padding:12px"><svg class="ic" viewBox="0 0 24 24"><path d="M3 6.5A2 2 0 0 1 5 4.5h4l2 2.2h8a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg></div><div class="t-mid">Épisode de prise en charge</div></div>
+    <div class="row"><div class="c02-f"><div class="t-xs">Motif</div><div class="fv">Douleur au genou</div></div><div class="c02-f"><div class="t-xs">Couverture</div><div class="fv">Partenaire · 80 %</div></div><div class="c02-f"><div class="t-xs">Autorisation</div><div class="fv">N° d'accord</div></div></div>
+  </div>
+  <div class="card c02-act" style="left:210px"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M6 3v5a4 4 0 0 0 8 0V3"/><path d="M10 12v3a4 4 0 0 0 8 0v-2.2"/><circle cx="18" cy="10.8" r="2"/></svg></div><div class="t-lbl">Consultation</div></div>
+  <div class="card c02-act" style="left:520px"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12"/><path d="M8.5 8.5h7M8 12h8M8.5 15.5h7"/></svg></div><div class="t-lbl">Radio</div></div>
+  <div class="card c02-act" style="left:835px"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M9 3h6"/><path d="M10 3v6L4.3 18.5A2 2 0 0 0 6 21.5h12a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7 15h10"/></svg></div><div class="t-lbl">Analyse</div></div>
+  <div class="card c02-act" style="left:1150px"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><circle cx="13.5" cy="4" r="2"/><path d="M9 21l3-6 3 2.5V21"/><path d="M6 12l3-3 4 1 3 3 3 .5"/><path d="M12 10l-1 5"/></svg></div><div class="t-lbl">Séance</div></div>
+  <div class="card c02-act" style="left:1460px"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></svg></div><div class="t-lbl">Médicament</div></div>
+</div>
+<div class="c02-p2">
+  <div class="card c02-big"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12"/><path d="M8.5 8.5h7M8 12h8M8.5 15.5h7"/></svg></div><div class="t-mid">Un acte</div><div class="t-sm">ex. : radio du genou</div></div>
+  <div class="c02-trk" style="top:330px"><div class="t-lbl">Statut financier</div>
+    <div class="row c02-r1"><span class="tag r"><span class="d"></span>À payer</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag o"><span class="d"></span>Attente d'autorisation</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag g"><span class="d"></span>Payé / couvert</span><span class="tag v" style="margin-left:18px"><span class="d"></span>Urgence à régulariser</span></div></div>
+  <div class="c02-trk" style="top:600px"><div class="t-lbl">Statut d'exécution</div>
+    <div class="row c02-r2"><span class="tag gr"><span class="d"></span>Prescrit</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag bl"><span class="d"></span>Planifié</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag g"><span class="d"></span>Réalisé</span><span class="tag o" style="margin-left:18px"><span class="d"></span>Partiel</span><span class="tag gr"><span class="d"></span>Non réalisé + motif</span></div></div>
+</div>
+<div class="c02-p3">
+  <div class="c02-rule"><div class="t-big">Règle d'or</div><div class="t-mid" style="color:#3F555C;margin-top:10px">Voir tout de suite, réaliser avec le feu vert</div></div>
+  <svg class="svgl"><path id="c02-road" d="M 460 700 L 1380 700" stroke="#10262E" stroke-width="5" stroke-dasharray="4 14" opacity=".35"/><path id="c02-urg" d="M 360 600 C 420 380, 1300 380, 1460 560" stroke="#7A4FD3" stroke-width="7" stroke-dasharray="16 12"/></svg>
+  <div class="tag v abs c02-urgt" style="left:830px;top:360px;font-size:28px"><span class="d"></span>Urgence : soins immédiats</div>
+  <div class="card c02-dp" id="c02-dp"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><path d="M6 2.5h9l5 5V21.5H6z"/><path d="M14.5 2.5V8H20"/><path d="M9 13h8M9 17h6"/></svg></div><div class="t-lbl" style="font-size:28px">Prescription</div></div>
+  <div class="c02-gate"></div>
+  <div class="c02-bar" id="c02-bar"></div>
+  <div class="c02-light"><span id="c02-lo" style="background:#E9821E"></span><span id="c02-lg" style="background:#1E9E5E;opacity:.18"></span></div>
+  <div class="card c02-srv"><div class="icb" style="--k:#2F6FD0"><svg class="ic" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M12 6v12"/><path d="M8.5 8.5h7M8 12h8M8.5 15.5h7"/></svg></div><div><div class="t-lbl">Prestataire</div><div class="t-sm">Imagerie</div></div></div>
+  <div class="row c02-eye"><div class="icb" style="--k:#E9821E;width:52px;height:52px;padding:11px"><svg class="ic" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></div><div class="t-lbl" style="font-size:28px">Voit la demande</div></div>
+  <div class="tag g abs c02-done" style="left:1430px;top:470px;font-size:28px"><span class="d"></span>Acte réalisé</div>
+</div>
+    <div class="panel" style="--cc:#0F3B45"><div class="panel-n">02</div><div class="panel-t">Le moteur : patient, épisode, actes</div><div class="panel-c">Vue d'ensemble</div></div>
+    <div class="panel-out" style="--nc:#0F3B45"></div>
+  </div>
+  <script>
+    (function () {
+    const SCENE = "c02", A = 2, D = 35.54, HAS_PANEL = true, HAS_OUT = true;
+/* ===== CMKS demo — shared animation helpers (inlined into every scene by build.mjs) =====
+   Injected before this file: SCENE (id), A (voice start, s), D (scene duration, s), HAS_PANEL, HAS_OUT */
+const R = [...document.querySelectorAll('[data-composition-id="' + SCENE + '"]')].find((e) => e.classList.contains("scene")) || document.querySelector('[data-composition-id="' + SCENE + '"]');
+const q = (s) => R.querySelectorAll(s);
+const q1 = (s) => R.querySelector(s);
+const E = { in: "power3.out", move: "power2.inOut", pop: "back.out(1.7)", out: "power2.in" };
+const tl = gsap.timeline({ paused: true });
+const at = (s) => A + s; // voice-relative time -> scene time
+const el = (x) => (typeof x === "string" ? q(x) : x);
+
+function show(x, t, o = {}) { // rise in
+  tl.fromTo(el(x), { opacity: 0, y: o.y ?? 26 }, { opacity: 1, y: 0, duration: o.d ?? 0.5, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function fade(x, t, d = 0.4) { tl.fromTo(el(x), { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t); }
+function pop(x, t, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, scale: o.s ?? 0.5 }, { opacity: 1, scale: 1, duration: o.d ?? 0.45, ease: E.pop, stagger: o.st ?? 0 }, t);
+}
+function slideX(x, t, dx = -80, o = {}) {
+  tl.fromTo(el(x), { opacity: 0, x: dx }, { opacity: 1, x: 0, duration: o.d ?? 0.55, ease: E.in, stagger: o.st ?? 0 }, t);
+}
+function wipe(x, t, d = 0.6, from = "left") {
+  const start = { left: "inset(0 100% 0 0)", top: "inset(0 0 100% 0)", right: "inset(0 0 0 100%)" }[from];
+  tl.fromTo(el(x), { clipPath: start }, { clipPath: "inset(0 0% 0 0)", duration: d, ease: E.move }, t);
+}
+function hide(x, t, d = 0.3) { tl.to(el(x), { opacity: 0, duration: d, ease: "none" }, t); }
+function to(x, t, vars) { tl.to(el(x), Object.assign({ duration: 0.6, ease: E.move }, vars), t); }
+function draw(x, t, d = 0.8, ease = E.move) {
+  el(x).forEach((p) => {
+    const L = p.getTotalLength ? p.getTotalLength() : 1000;
+    p.style.strokeDasharray = L + " " + (L + 2);
+    tl.fromTo(p, { strokeDashoffset: L }, { strokeDashoffset: 0, duration: d, ease }, t);
+    tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.06, ease: "none" }, t);
+  });
+}
+function swap(a, b, t, d = 0.25) { // crossfade a -> b (status changes)
+  tl.to(el(a), { opacity: 0, duration: d, ease: "none" }, t);
+  tl.fromTo(el(b), { opacity: 0, scale: 0.85 }, { opacity: 1, scale: 1, duration: d + 0.1, ease: E.pop }, t);
+}
+function count(x, from, toV, t, d = 1.2, fmt = (v) => Math.round(v)) {
+  const n = el(x)[0]; const o = { v: from };
+  tl.fromTo(o, { v: from }, { v: toV, duration: d, ease: "power1.out", onUpdate: () => { n.textContent = fmt(o.v); } }, t);
+}
+function strike(x, t, d = 0.35) { tl.fromTo(el(x), { scaleX: 0 }, { scaleX: 1, duration: d, ease: E.in }, t); }
+function ring(x, t) { // notification wiggle
+  tl.fromTo(el(x), { rotation: -18 }, { rotation: 0, duration: 0.6, ease: "elastic.out(1.2,0.35)" }, t);
+}
+function travel(x, t, pts, d = 1.2) { // move through [x,y] waypoints
+  const seg = d / pts.length;
+  pts.forEach((p, i) => tl.to(el(x), { x: p[0], y: p[1], duration: seg, ease: i === pts.length - 1 ? E.in : "none" }, t + i * seg));
+}
+
+/* chapter panel + header + exit cover */
+if (HAS_PANEL) {
+  tl.set(q(".panel"), { xPercent: 0 }, 0);
+  tl.fromTo(q(".panel-t, .panel-c"), { opacity: 0, x: 40 }, { opacity: 1, x: 0, duration: 0.45, ease: E.in, stagger: 0.08 }, 0.05);
+  tl.to(q(".panel"), { xPercent: -100, duration: 0.55, ease: "power3.inOut" }, A - 0.45);
+  tl.fromTo(q(".hdr"), { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.5, ease: E.in }, A - 0.1);
+}
+if (HAS_OUT) {
+  tl.fromTo(q(".panel-out"), { xPercent: 100 }, { xPercent: 0, duration: 0.45, ease: "power3.in" }, D - 0.46);
+}
+
+// part 1: hierarchy
+slideX(".c02-pat", at(-0.2), -50);
+draw(".c02-ln", at(5.6), 0.3);
+wipe(".c02-ep", at(5.8), 0.6);
+const F = q(".c02-f");
+pop(F[0], at(7.5)); pop(F[1], at(8.3)); pop(F[2], at(9.6));
+draw(".c02-ln2", at(12.2), 0.8);
+const AC = q(".c02-act");
+[13.3, 14.3, 15.0, 15.8, 16.55].forEach((c, i) => pop(AC[i], c + A, { s: 0.6 }));
+hide(".c02-p1", at(17.7), 0.35);
+// part 2: two statuses
+slideX(".c02-big", at(18.0), -60);
+const T1 = q(".c02-r1 > *"), T2 = q(".c02-r2 > *");
+show(".c02-trk:nth-of-type(2) .t-lbl", at(20.5), {});
+tl.fromTo(T1, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: E.in }, at(20.6));
+show(".c02-trk:nth-of-type(3) .t-lbl", at(21.75), {});
+tl.fromTo(T2, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: E.in }, at(21.9));
+hide(".c02-p2", at(23.7), 0.3);
+// part 3: golden rule gate
+show(".c02-rule .t-big", at(23.95));
+show(".c02-rule .t-mid", at(24.6));
+fade("#c02-road", at(24.8));
+tl.set(".c02-gate, .c02-bar, .c02-light, .c02-srv", { opacity: 0 }, 0);
+fade(".c02-gate, .c02-bar, .c02-light", at(24.9), 0.3);
+slideX(".c02-srv", at(25.0), 60);
+pop("#c02-dp", at(26.4));
+tl.to("#c02-dp", { x: 320, duration: 0.8, ease: E.move }, at(26.8));
+pop(".c02-eye", at(25.9));
+tl.set("#c02-bar", { transformOrigin: "13px 11px" }, 0);
+tl.to("#c02-lo", { opacity: 0.18, duration: 0.2 }, at(30.0));
+tl.to("#c02-lg", { opacity: 1, duration: 0.2 }, at(30.0));
+tl.to("#c02-bar", { rotation: -80, duration: 0.5, ease: E.move }, at(30.2));
+tl.to("#c02-dp", { x: 860, duration: 0.7, ease: E.move }, at(30.4));
+pop(".c02-done", at(30.9));
+draw("#c02-urg", at(31.3), 0.7);
+pop(".c02-urgt", at(31.7));
+    window.__timelines["c02"] = tl;
+    })();
+  </script>
+</template>

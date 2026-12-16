@@ -1,0 +1,314 @@
+[
+  {
+    "text": "Le",
+    "start": 0.08,
+    "end": 0.14,
+    "id": "w0"
+  },
+  {
+    "text": "logiciel",
+    "start": 0.14,
+    "end": 0.72,
+    "id": "w1"
+  },
+  {
+    "text": "fonctionne",
+    "start": 0.81,
+    "end": 1.47,
+    "id": "w2"
+  },
+  {
+    "text": "en",
+    "start": 1.47,
+    "end": 1.6,
+    "id": "w3"
+  },
+  {
+    "text": "ligne,",
+    "start": 1.6,
+    "end": 2.13,
+    "id": "w4"
+  },
+  {
+    "text": "sur",
+    "start": 2.13,
+    "end": 2.29,
+    "id": "w5"
+  },
+  {
+    "text": "le",
+    "start": 2.34,
+    "end": 2.46,
+    "id": "w6"
+  },
+  {
+    "text": "cloud.",
+    "start": 2.46,
+    "end": 3.34,
+    "id": "w7"
+  },
+  {
+    "text": "Sur",
+    "start": 3.42,
+    "end": 3.64,
+    "id": "w8"
+  },
+  {
+    "text": "place,",
+    "start": 3.64,
+    "end": 4.27,
+    "id": "w9"
+  },
+  {
+    "text": "un",
+    "start": 4.35,
+    "end": 4.43,
+    "id": "w10"
+  },
+  {
+    "text": "serveur",
+    "start": 4.43,
+    "end": 4.75,
+    "id": "w11"
+  },
+  {
+    "text": "local",
+    "start": 4.75,
+    "end": 4.99,
+    "id": "w12"
+  },
+  {
+    "text": "prend",
+    "start": 4.99,
+    "end": 5.05,
+    "id": "w13"
+  },
+  {
+    "text": "le",
+    "start": 5.41,
+    "end": 5.5,
+    "id": "w14"
+  },
+  {
+    "text": "relais",
+    "start": 5.5,
+    "end": 5.95,
+    "id": "w15"
+  },
+  {
+    "text": "si",
+    "start": 5.95,
+    "end": 6.06,
+    "id": "w16"
+  },
+  {
+    "text": "Internet",
+    "start": 6.64,
+    "end": 6.75,
+    "id": "w17"
+  },
+  {
+    "text": "coupe,",
+    "start": 6.75,
+    "end": 7.16,
+    "id": "w18"
+  },
+  {
+    "text": "puis",
+    "start": 7.24,
+    "end": 7.42,
+    "id": "w19"
+  },
+  {
+    "text": "tout",
+    "start": 7.42,
+    "end": 7.6,
+    "id": "w20"
+  },
+  {
+    "text": "se",
+    "start": 7.73,
+    "end": 7.81,
+    "id": "w21"
+  },
+  {
+    "text": "resynchronise",
+    "start": 7.81,
+    "end": 8.68,
+    "id": "w22"
+  },
+  {
+    "text": "automatiquement.",
+    "start": 8.68,
+    "end": 9.85,
+    "id": "w23"
+  },
+  {
+    "text": "Trois",
+    "start": 10,
+    "end": 10.24,
+    "id": "w24"
+  },
+  {
+    "text": "circuits",
+    "start": 10.27,
+    "end": 10.85,
+    "id": "w25"
+  },
+  {
+    "text": "y",
+    "start": 10.85,
+    "end": 10.95,
+    "id": "w26"
+  },
+  {
+    "text": "communiquent.",
+    "start": 10.95,
+    "end": 11.84,
+    "id": "w27"
+  },
+  {
+    "text": "Le",
+    "start": 11.92,
+    "end": 11.98,
+    "id": "w28"
+  },
+  {
+    "text": "circuit",
+    "start": 11.98,
+    "end": 12.47,
+    "id": "w29"
+  },
+  {
+    "text": "administratif",
+    "start": 12.47,
+    "end": 13.35,
+    "id": "w30"
+  },
+  {
+    "text": "est",
+    "start": 13.35,
+    "end": 13.53,
+    "id": "w31"
+  },
+  {
+    "text": "financier,",
+    "start": 13.9,
+    "end": 14.36,
+    "id": "w32"
+  },
+  {
+    "text": "le",
+    "start": 14.44,
+    "end": 14.51,
+    "id": "w33"
+  },
+  {
+    "text": "circuit",
+    "start": 14.51,
+    "end": 15.06,
+    "id": "w34"
+  },
+  {
+    "text": "clinique",
+    "start": 15.06,
+    "end": 15.68,
+    "id": "w35"
+  },
+  {
+    "text": "est",
+    "start": 15.68,
+    "end": 15.91,
+    "id": "w36"
+  },
+  {
+    "text": "médical,",
+    "start": 15.91,
+    "end": 16.65,
+    "id": "w37"
+  },
+  {
+    "text": "et",
+    "start": 16.74,
+    "end": 16.8,
+    "id": "w38"
+  },
+  {
+    "text": "le",
+    "start": 16.8,
+    "end": 16.94,
+    "id": "w39"
+  },
+  {
+    "text": "circuit",
+    "start": 16.94,
+    "end": 17.37,
+    "id": "w40"
+  },
+  {
+    "text": "contractuel",
+    "start": 17.47,
+    "end": 18.25,
+    "id": "w41"
+  },
+  {
+    "text": "est",
+    "start": 18.25,
+    "end": 18.37,
+    "id": "w42"
+  },
+  {
+    "text": "comptable.",
+    "start": 18.72,
+    "end": 19.35,
+    "id": "w43"
+  },
+  {
+    "text": "Au",
+    "start": 19.48,
+    "end": 19.56,
+    "id": "w44"
+  },
+  {
+    "text": "centre",
+    "start": 19.56,
+    "end": 20.04,
+    "id": "w45"
+  },
+  {
+    "text": "de",
+    "start": 20.04,
+    "end": 20.12,
+    "id": "w46"
+  },
+  {
+    "text": "tout,",
+    "start": 20.21,
+    "end": 20.7,
+    "id": "w47"
+  },
+  {
+    "text": "un",
+    "start": 20.7,
+    "end": 20.84,
+    "id": "w48"
+  },
+  {
+    "text": "dossier",
+    "start": 20.84,
+    "end": 21.35,
+    "id": "w49"
+  },
+  {
+    "text": "patient",
+    "start": 21.47,
+    "end": 21.87,
+    "id": "w50"
+  },
+  {
+    "text": "unique.",
+    "start": 21.87,
+    "end": 22.56,
+    "id": "w51"
+  }
+]

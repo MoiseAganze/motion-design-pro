@@ -1,0 +1,84 @@
+<!--CSS-->
+.c10-track { position: absolute; left: 0; top: 0; width: 7680px; height: 1080px; }
+.c10-pane { position: absolute; top: 0; width: 1920px; height: 1080px; }
+.c10-h { position: absolute; left: 110px; top: 170px; display: flex; align-items: center; gap: 20px; }
+.c10-h .icb { width: 80px; height: 80px; padding: 17px; border-radius: 18px; }
+.c10-h .t-big { font-size: 64px; }
+.c10-film { position: absolute; left: 160px; top: 330px; width: 520px; height: 620px; border-radius: 18px; background: #12232A; box-shadow: 0 14px 34px rgba(0,0,0,.25); }
+.c10-cr { position: absolute; left: 780px; top: 360px; width: 620px; padding: 30px; }
+.c10-cr .ln { height: 16px; border-radius: 8px; background: #E3EAEC; margin-top: 16px; }
+.c10-ph { position: absolute; left: 110px; top: 330px; width: 640px; padding: 28px 30px; }
+.c10-stock { position: absolute; left: 860px; top: 330px; width: 950px; padding: 28px 30px; }
+.c10-gauge { height: 46px; border-radius: 23px; background: #E3EAEC; margin-top: 20px; overflow: hidden; }
+.c10-gf { height: 100%; width: 100%; background: #0B7A6B; transform-origin: left center; border-radius: 23px; }
+.c10-big { font-family: "Outfit", sans-serif; font-weight: 700; font-size: 84px; }
+.c10-al { display: inline-flex; margin: 22px 14px 0 0; font-size: 26px; }
+.c10-tube { position: absolute; left: 200px; top: 330px; width: 150px; height: 560px; }
+.c10-res { position: absolute; left: 520px; top: 330px; width: 1290px; padding: 28px 32px; }
+.c10-rr { display: grid; grid-template-columns: 1fr 260px 260px; padding: 18px 10px; border-bottom: 2px solid #EEF3F1; font-size: 28px; font-weight: 600; align-items: center; }
+.c10-rr.hd { font-size: 22px; color: #5A6E74; font-weight: 700; }
+.c10-ab { background: #FCE8E6; border-radius: 12px; }
+.c10-sts { position: absolute; left: 110px; top: 320px; width: 1700px; }
+.c10-sr { display: flex; align-items: center; gap: 26px; margin-bottom: 26px; }
+.c10-sr .tag { font-size: 40px; padding: 14px 26px; border-radius: 14px; }
+.c10-sr .tag .d { width: 18px; height: 18px; }
+.c10-sr .t-sm { font-size: 30px; }
+<!--HTML-->
+<div class="c10-track">
+  <div class="c10-pane" style="left:0">
+    <div class="c10-h"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div><div class="t-big">Imagerie</div></div>
+    <div class="c10-film"><svg viewBox="0 0 520 620" width="520" height="620"><g fill="none" stroke="#DDE8EA" stroke-width="14" stroke-linecap="round" opacity=".85"><path d="M 200 40 C 210 160, 200 230, 190 280"/><path d="M 310 40 C 300 160, 312 230, 322 280"/><path d="M 170 300 C 200 270, 320 270, 350 300"/><path d="M 175 340 C 210 370, 310 370, 345 340"/><path d="M 205 370 C 215 470, 210 540, 200 600"/><path d="M 315 370 C 305 470, 312 540, 322 600"/></g><ellipse cx="262" cy="318" rx="36" ry="22" fill="#DDE8EA" opacity=".5"/></svg></div>
+    <div class="card c10-cr"><div class="row"><div class="icb" style="--k:#2F6FD0">{{i:doc}}</div><div class="t-mid">Compte rendu</div></div><div class="ln" style="width:92%"></div><div class="ln" style="width:80%"></div><div class="ln" style="width:86%"></div><div class="ln" style="width:60%"></div>
+      <div style="margin-top:24px"><span class="tag g" style="font-size:26px"><span class="d"></span>Réalisé · joint au dossier</span></div></div>
+  </div>
+  <div class="c10-pane" style="left:1920px">
+    <div class="c10-h"><div class="icb" style="--k:#2F6FD0">{{i:pill}}</div><div class="t-big">Pharmacie</div></div>
+    <div class="card c10-ph"><div class="t-lbl">Ordonnance de Mme K.</div><div class="t-sm" style="margin-top:8px">Antalgiques · 1 boîte</div><div style="margin-top:22px"><span class="tag g" style="font-size:26px"><span class="d"></span>Délivré</span></div><div class="t-xs" style="margin-top:18px">Délivrance partielle possible : le reste est noté « à délivrer »</div></div>
+    <div class="card c10-stock"><div class="t-lbl">Stock · antalgiques</div><div class="row" style="align-items:baseline"><div class="c10-big"><span id="c10-n">120</span></div><div class="t-sm">boîtes</div><div class="t-sm" style="margin-left:auto">sortie enregistrée automatiquement</div></div>
+      <div class="c10-gauge"><div class="c10-gf" id="c10-gf"></div></div>
+      <div><span class="tag r c10-al"><span class="d"></span>Alerte : rupture proche</span><span class="tag o c10-al"><span class="d"></span>Alerte : péremption dans 30 jours</span></div></div>
+  </div>
+  <div class="c10-pane" style="left:3840px">
+    <div class="c10-h"><div class="icb" style="--k:#2F6FD0">{{i:flask}}</div><div class="t-big">Laboratoire</div></div>
+    <svg class="c10-tube" viewBox="0 0 150 560"><rect x="35" y="10" width="80" height="40" rx="8" fill="#2F6FD0"/><path d="M 40 50 L 40 500 A 35 35 0 0 0 110 500 L 110 50" fill="#fff" stroke="#10262E" stroke-width="5"/><path d="M 44 300 L 44 500 A 31 31 0 0 0 106 500 L 106 300 Z" fill="#C0392B" opacity=".85"/><g id="c10-lab"><rect x="20" y="110" width="110" height="150" rx="8" fill="#fff" stroke="#10262E" stroke-width="3"/><g stroke="#10262E" stroke-width="4"><path d="M38 130v80M48 130v80M54 130v80M66 130v80M72 130v80M84 130v80M92 130v80M98 130v80M110 130v80"/></g><text x="75" y="243" font-size="18" text-anchor="middle" font-family="Inter" font-weight="700" fill="#10262E">MK-0412</text></g></svg>
+    <div class="card c10-res"><div class="t-lbl" style="margin-bottom:10px">Résultats saisis · valeurs d'exemple</div>
+      <div class="c10-rr hd"><span>Paramètre</span><span>Résultat</span><span>Référence</span></div>
+      <div class="c10-rr"><span>Hémoglobine</span><span>12,8 g/dL</span><span>12 – 16</span></div>
+      <div class="c10-rr"><span>Globules blancs</span><span>7,2 G/L</span><span>4 – 10</span></div>
+      <div class="c10-rr c10-ab"><span class="c-r">CRP · anormale</span><span class="c-r">24 mg/L ↑</span><span>&lt; 6</span></div></div>
+  </div>
+  <div class="c10-pane" style="left:5760px">
+    <div class="c10-h"><div class="icb" style="--k:#10262E">{{i:check}}</div><div class="t-big">Statut d'exécution de chaque acte</div></div>
+    <div class="c10-sts">
+      <div class="c10-sr"><span class="tag g"><span class="d"></span>Réalisé</span></div>
+      <div class="c10-sr"><span class="tag oc"><span class="d"></span>Partiellement réalisé</span></div>
+      <div class="c10-sr"><span class="tag o"><span class="d"></span>En attente</span></div>
+      <div class="c10-sr"><span class="tag gr"><span class="d"></span>Non réalisé</span><span class="t-sm c10-mo">+ motif obligatoire : patient absent, refus, contre-indication…</span></div>
+    </div>
+  </div>
+</div>
+<!--JS-->
+show(".c10-pane:nth-child(1) .c10-h", at(-0.3));
+wipe(".c10-film", at(2.4), 0.8, "top");
+slideX(".c10-cr", at(3.9), 60);
+const PAN = [5.7, 12.9, 19.4];
+PAN.forEach((c, i) => tl.to(".c10-track", { x: -1920 * (i + 1), duration: 0.8, ease: "power3.inOut" }, at(c)));
+// pharmacy
+show(".c10-ph", at(6.2)); show(".c10-stock", at(7.0));
+count("#c10-n", 120, 14, at(8.2), 1.6);
+tl.fromTo("#c10-gf", { scaleX: 1 }, { scaleX: 0.12, duration: 1.6, ease: "power1.out" }, at(8.2));
+tl.to("#c10-gf", { backgroundColor: "#D9443A", duration: 0.3 }, at(9.4));
+const AL = q(".c10-al"); pop(AL[0], at(10.3)); pop(AL[1], at(10.7));
+// lab
+tl.fromTo(".c10-tube", { y: 80, opacity: 0 }, { y: 0, opacity: 1, duration: 0.6, ease: E.in }, at(13.3));
+tl.fromTo("#c10-lab", { opacity: 0, x: -60 }, { opacity: 1, x: 0, duration: 0.5, ease: E.pop }, at(15.0));
+show(".c10-res", at(15.8));
+const RR = q(".c10-rr");
+show([RR[1], RR[2]], at(16.4), { st: 0.2, d: 0.35 });
+pop([RR[3]], at(18.2), { s: 0.9 });
+// statuses
+const SR = q(".c10-sr");
+[21.4, 22.3, 23.8, 25.0].forEach((c, i) => slideX(SR[i], at(c), -40, { d: 0.4 }));
+tl.set(".c10-mo", { opacity: 0 }, 0); fade(".c10-mo", at(25.9), 0.3);
+<!--SFX-->
+[[2.48,"whoosh-short",0.16],[5.5,"whoosh",0.18],[11.11,"error",0.16],[12.7,"whoosh",0.18],[15.15,"click",0.22],[18.26,"error",0.16],[19.5,"whoosh",0.18],[21.53,"pop",0.2],[22.4,"pop",0.2],[23.88,"pop",0.2],[25.07,"pop",0.2]]

@@ -1,0 +1,82 @@
+<!--CSS-->
+.c06-p1, .c06-p2 { position: absolute; inset: 0; }
+.c06-in { position: absolute; left: 110px; width: 470px; padding: 18px 22px; display: flex; align-items: center; gap: 16px; }
+.c06-in .icb { width: 56px; height: 56px; padding: 12px; }
+.c06-in .t-xs { margin-bottom: 2px; }
+.c06-eng { position: absolute; left: 720px; top: 330px; width: 300px; height: 300px; border-radius: 50%; background: #10262E; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; }
+.c06-eng .ic { width: 90px; height: 90px; }
+.c06-eng div { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 28px; text-align: center; line-height: 1.15; }
+.c06-split { position: absolute; left: 1120px; top: 360px; width: 690px; }
+.c06-bar { display: flex; height: 120px; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 26px rgba(16,38,46,.12); }
+.c06-bar > div { display: flex; align-items: center; justify-content: center; color: #fff; font-family: "Outfit", sans-serif; font-weight: 700; font-size: 46px; }
+.c06-bl { display: flex; margin-top: 14px; }
+.c06-bl div { white-space: nowrap; font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; }
+.c06-man { position: absolute; left: 1120px; top: 700px; width: 690px; padding: 22px 26px; display: flex; align-items: center; gap: 18px; }
+.c06-man .fld { flex: 1; height: 56px; border-radius: 12px; border: 2px solid #C9D3D5; display: flex; align-items: center; padding: 0 16px; font-size: 26px; color: #9AA8AC; font-weight: 600; }
+.c06-cs { position: absolute; left: 110px; top: 180px; width: 560px; padding: 26px 28px; }
+.c06-pm { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 20px; }
+.c06-m { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; border: 2px solid #D6DFE1; font-weight: 700; font-size: 25px; }
+.c06-m .ic { width: 34px; height: 34px; color: #0B7A6B; }
+.c06-rc { position: absolute; left: 160px; top: 560px; width: 460px; padding: 26px 30px; background: #fff; border-radius: 6px 6px 0 0; box-shadow: 0 12px 30px rgba(16,38,46,.14); }
+.c06-rc .ln { display: flex; justify-content: space-between; font-size: 24px; font-weight: 600; margin-top: 10px; color: #3F555C; }
+.c06-rc .zig { position: absolute; left: 0; right: 0; bottom: -16px; height: 16px; background: linear-gradient(-45deg, transparent 12px, #fff 0) 0 0/24px 16px repeat-x, linear-gradient(45deg, transparent 12px, #fff 0) 0 0/24px 16px repeat-x; }
+.c06-st { position: absolute; left: 780px; top: 440px; width: 340px; height: 60px; }
+.c06-st .tag { position: absolute; left: 0; top: 0; font-size: 28px; }
+.c06-q { position: absolute; left: 1230px; top: 180px; width: 580px; padding: 26px 28px; }
+.c06-qr { display: flex; align-items: center; gap: 16px; padding: 14px 16px; border-radius: 14px; background: #F4F7F8; margin-top: 12px; font-size: 25px; font-weight: 600; }
+.c06-qr .tok { position: relative; left: 0; top: 0; width: 56px; height: 56px; font-size: 24px; border-width: 3px; box-shadow: none; }
+.c06-qr .tm { margin-left: auto; color: #5A6E74; font-weight: 600; }
+.c06-dot { width: 16px; height: 16px; border-radius: 50%; }
+<!--HTML-->
+<div class="c06-p1">
+  <svg class="svgl"><path class="c06-ar" d="M 580 260 C 660 260, 650 420, 720 450" stroke="#10262E" stroke-width="4" opacity=".35"/><path class="c06-ar" d="M 580 480 L 720 480" stroke="#10262E" stroke-width="4" opacity=".35"/><path class="c06-ar" d="M 580 700 C 660 700, 650 540, 720 510" stroke="#10262E" stroke-width="4" opacity=".35"/><path id="c06-out" d="M 1020 480 L 1110 420" stroke="#0B7A6B" stroke-width="6"/></svg>
+  <div class="card c06-in" style="top:210px"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div><div><div class="t-xs">Prestation</div><div class="t-lbl" style="font-size:29px">Consultation orthopédie</div></div></div>
+  <div class="card c06-in" style="top:430px"><div class="icb" style="--k:#2F6FD0">{{i:globe}}</div><div><div class="t-xs">Catégorie</div><div class="t-lbl" style="font-size:29px">Partenaire avec portail</div></div></div>
+  <div class="card c06-in" style="top:650px"><div class="icb" style="--k:#A86A12">{{i:doc}}</div><div><div class="t-xs">Convention</div><div class="t-lbl" style="font-size:29px">Taux, plafonds, exclusions</div></div></div>
+  <div class="c06-eng" id="c06-eng">{{i:calc}}<div>Tarif calculé<br>automatiquement</div></div>
+  <div class="c06-split"><div class="t-lbl" style="margin-bottom:16px">Répartition</div>
+    <div class="c06-bar"><div class="te" id="c06-pa" style="width:80%"><span id="c06-pct">80</span>&nbsp;%</div><div class="o" id="c06-pp" style="width:20%">20 %</div></div>
+    <div class="c06-bl"><div class="c-te" style="width:80%">Part du partenaire</div><div class="c-o">Part patient</div></div></div>
+  <div class="card c06-man"><div class="icb" style="--k:#8A979C;width:56px;height:56px;padding:12px">{{i:lock}}</div><div class="fld">Saisie manuelle du prix</div><div class="tag r" style="font-size:22px">Bloquée</div></div>
+  <div class="strike" id="c06-strk" style="left:1290px;top:740px;width:300px"></div>
+</div>
+<div class="c06-p2">
+  <div class="card c06-cs"><div class="row"><div class="icb" style="--k:#0B7A6B">{{i:cash}}</div><div><div class="t-mid">Caisse</div><div class="t-sm">À régler : part patient 20 %</div></div></div>
+    <div class="c06-pm"><div class="c06-m">{{i:cash}}Espèces</div><div class="c06-m" id="c06-mm">{{i:phone}}Mobile money</div><div class="c06-m">{{i:card}}Carte</div><div class="c06-m">{{i:transfer}}Virement</div></div></div>
+  <div class="c06-rc" id="c06-rc"><div class="t-lbl">Reçu N° 000124</div><div class="ln"><span>Consultation orthopédie</span><span>20 %</span></div><div class="ln"><span>Mme K.</span><span>Mobile money</span></div><div class="zig"></div></div>
+  <div class="c06-st"><span class="tag r" id="c06-s1"><span class="d"></span>Consultation : à payer</span><span class="tag g" id="c06-s2"><span class="d"></span>Consultation : payée</span></div>
+  <svg class="svgl"><path id="c06-go" d="M 1120 470 L 1225 330" stroke="#1E9E5E" stroke-width="6"/></svg>
+  <div class="card c06-q"><div class="row"><div class="icb" style="--k:#2F6FD0;width:56px;height:56px;padding:12px">{{i:users}}</div><div class="t-lbl">File d'attente · Orthopédiste</div></div>
+    <div class="c06-qr" id="c06-me"><div class="tok">K</div>Mme K.<div class="c06-dot g"></div><span class="tm">9h00</span></div>
+    <div class="c06-qr"><div class="tok" style="background:#5A6E74">B</div>Patient B<div class="c06-dot g"></div><span class="tm">9h30</span></div>
+    <div class="c06-qr"><div class="tok" style="background:#5A6E74">C</div>Patient C<div class="c06-dot o"></div><span class="tm">10h00</span></div></div>
+</div>
+<!--JS-->
+const IN = q(".c06-in");
+slideX(IN[0], at(-0.2), -60); slideX(IN[1], at(3.6), -60); slideX(IN[2], at(4.7), -60);
+draw(q(".c06-ar"), at(5.3), 0.5);
+pop("#c06-eng", at(5.6), { s: 0.6 });
+tl.fromTo("#c06-eng .ic", { rotation: 0 }, { rotation: 360, duration: 1.0, ease: E.move }, at(5.9));
+draw("#c06-out", at(6.6), 0.35);
+show(".c06-split .t-lbl", at(6.8));
+tl.fromTo("#c06-pa", { width: "0%" }, { width: "80%", duration: 0.7, ease: E.move }, at(7.2));
+count("#c06-pct", 0, 80, at(7.2), 0.7);
+tl.fromTo("#c06-pp", { width: "0%", opacity: 0 }, { width: "20%", opacity: 1, duration: 0.5, ease: E.move }, at(8.1));
+fade(".c06-bl", at(8.4));
+slideX(".c06-man", at(9.4), 60);
+strike("#c06-strk", at(10.8));
+tl.fromTo("#c06-pa", { filter: "brightness(1)" }, { filter: "brightness(1.25)", duration: 0.3, yoyo: true, repeat: 1 }, at(12.0));
+hide(".c06-p1", at(13.9), 0.35);
+// caisse
+slideX(".c06-cs", at(14.2), -60);
+const M = q(".c06-m");
+[17.3, 18.0, 18.9, 19.7].forEach((c, i) => pop(M[i], at(c), { s: 0.7 }));
+tl.to("#c06-mm", { borderColor: "#0B7A6B", backgroundColor: "#E3F2EF", duration: 0.3 }, at(20.0));
+wipe("#c06-rc", at(20.4), 0.8, "top");
+pop("#c06-s1", at(21.4), { s: 0.7 });
+swap("#c06-s1", "#c06-s2", at(23.1));
+draw("#c06-go", at(23.5), 0.4);
+slideX(".c06-q", at(23.6), 60, { d: 0.45 });
+tl.fromTo("#c06-me", { backgroundColor: "#F4F7F8" }, { backgroundColor: "#DDF1E6", duration: 0.4, yoyo: true, repeat: 1 }, at(24.3));
+<!--SFX-->
+[[5.82,"whoosh-short",0.18],[7.3,"pop",0.22],[10.8,"error",0.16],[17.4,"click-soft",0.2],[18.13,"click-soft",0.2],[18.99,"click-soft",0.2],[19.76,"click-soft",0.2],[20.5,"click",0.25],[23.25,"ping",0.3],[24.33,"pop",0.22]]

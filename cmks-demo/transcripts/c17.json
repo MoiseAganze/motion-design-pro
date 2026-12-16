@@ -1,0 +1,260 @@
+[
+  {
+    "text": "Chaque",
+    "start": 0.06,
+    "end": 0.38,
+    "id": "w0"
+  },
+  {
+    "text": "profile",
+    "start": 0.39,
+    "end": 0.83,
+    "id": "w1"
+  },
+  {
+    "text": "à",
+    "start": 0.83,
+    "end": 0.9,
+    "id": "w2"
+  },
+  {
+    "text": "son",
+    "start": 0.9,
+    "end": 1.1,
+    "id": "w3"
+  },
+  {
+    "text": "tableau",
+    "start": 1.1,
+    "end": 1.56,
+    "id": "w4"
+  },
+  {
+    "text": "de",
+    "start": 1.56,
+    "end": 1.68,
+    "id": "w5"
+  },
+  {
+    "text": "bord.",
+    "start": 1.68,
+    "end": 2,
+    "id": "w6"
+  },
+  {
+    "text": "La",
+    "start": 2.1,
+    "end": 2.12,
+    "id": "w7"
+  },
+  {
+    "text": "direction",
+    "start": 2.12,
+    "end": 2.68,
+    "id": "w8"
+  },
+  {
+    "text": "suit",
+    "start": 2.68,
+    "end": 2.93,
+    "id": "w9"
+  },
+  {
+    "text": "la",
+    "start": 2.93,
+    "end": 3.05,
+    "id": "w10"
+  },
+  {
+    "text": "fréquentation,",
+    "start": 3.05,
+    "end": 4,
+    "id": "w11"
+  },
+  {
+    "text": "les",
+    "start": 4.11,
+    "end": 4.22,
+    "id": "w12"
+  },
+  {
+    "text": "recettes",
+    "start": 4.22,
+    "end": 4.79,
+    "id": "w13"
+  },
+  {
+    "text": "et",
+    "start": 4.83,
+    "end": 5,
+    "id": "w14"
+  },
+  {
+    "text": "les",
+    "start": 5,
+    "end": 5.24,
+    "id": "w15"
+  },
+  {
+    "text": "créances.",
+    "start": 5.24,
+    "end": 6.16,
+    "id": "w16"
+  },
+  {
+    "text": "Le",
+    "start": 6.25,
+    "end": 6.29,
+    "id": "w17"
+  },
+  {
+    "text": "médecin",
+    "start": 6.29,
+    "end": 6.65,
+    "id": "w18"
+  },
+  {
+    "text": "voit",
+    "start": 6.76,
+    "end": 7,
+    "id": "w19"
+  },
+  {
+    "text": "ses",
+    "start": 7.06,
+    "end": 7.22,
+    "id": "w20"
+  },
+  {
+    "text": "résultats",
+    "start": 7.22,
+    "end": 7.76,
+    "id": "w21"
+  },
+  {
+    "text": "à",
+    "start": 7.78,
+    "end": 7.87,
+    "id": "w22"
+  },
+  {
+    "text": "lire.",
+    "start": 7.87,
+    "end": 8.29,
+    "id": "w23"
+  },
+  {
+    "text": "Le",
+    "start": 8.29,
+    "end": 8.34,
+    "id": "w24"
+  },
+  {
+    "text": "qui",
+    "start": 8.34,
+    "end": 8.42,
+    "id": "w25"
+  },
+  {
+    "text": "naît,",
+    "start": 8.54,
+    "end": 8.97,
+    "id": "w26"
+  },
+  {
+    "text": "c'est",
+    "start": 8.97,
+    "end": 9.32,
+    "id": "w27"
+  },
+  {
+    "text": "compteur",
+    "start": 9.32,
+    "end": 9.88,
+    "id": "w28"
+  },
+  {
+    "text": "de",
+    "start": 9.88,
+    "end": 9.96,
+    "id": "w29"
+  },
+  {
+    "text": "séance.",
+    "start": 10.17,
+    "end": 10.52,
+    "id": "w30"
+  },
+  {
+    "text": "Et",
+    "start": 10.62,
+    "end": 10.64,
+    "id": "w31"
+  },
+  {
+    "text": "chaque",
+    "start": 10.64,
+    "end": 11.01,
+    "id": "w32"
+  },
+  {
+    "text": "rapport",
+    "start": 11.01,
+    "end": 11.44,
+    "id": "w33"
+  },
+  {
+    "text": "se",
+    "start": 11.44,
+    "end": 11.5,
+    "id": "w34"
+  },
+  {
+    "text": "consulte",
+    "start": 11.56,
+    "end": 12.08,
+    "id": "w35"
+  },
+  {
+    "text": "par",
+    "start": 12.08,
+    "end": 12.22,
+    "id": "w36"
+  },
+  {
+    "text": "période,",
+    "start": 12.63,
+    "end": 13,
+    "id": "w37"
+  },
+  {
+    "text": "par",
+    "start": 13.04,
+    "end": 13.31,
+    "id": "w38"
+  },
+  {
+    "text": "service",
+    "start": 13.33,
+    "end": 14,
+    "id": "w39"
+  },
+  {
+    "text": "et",
+    "start": 14,
+    "end": 14.08,
+    "id": "w40"
+  },
+  {
+    "text": "par",
+    "start": 14.15,
+    "end": 14.3,
+    "id": "w41"
+  },
+  {
+    "text": "partenaire.",
+    "start": 14.3,
+    "end": 15.12,
+    "id": "w42"
+  }
+]

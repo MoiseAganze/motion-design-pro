@@ -1,0 +1,73 @@
+<!--CSS-->
+.c12-ring { position: absolute; left: 150px; top: 230px; width: 720px; height: 720px; }
+.c12-ctr { position: absolute; left: 150px; top: 230px; width: 720px; height: 720px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.c12-num { font-family: "Outfit", sans-serif; font-weight: 800; font-size: 150px; line-height: 1; position: relative; height: 150px; width: 460px; }
+.c12-num > div { position: absolute; left: 0; right: 0; text-align: center; }
+.c12-sub { position: relative; height: 40px; width: 460px; margin-top: 16px; }
+.c12-sub > div { position: absolute; left: 0; right: 0; text-align: center; font-size: 30px; font-weight: 600; color: #3F555C; }
+.c12-acc { position: absolute; left: 1010px; top: 170px; padding: 18px 24px; display: flex; align-items: center; gap: 16px; border: 3px solid #A86A12; }
+.c12-acc .icb { width: 60px; height: 60px; padding: 13px; }
+.c12-kc, .c12-rn { position: absolute; left: 1010px; top: 330px; width: 800px; padding: 26px 30px; }
+.c12-st { display: flex; align-items: center; gap: 14px; margin-top: 16px; font-size: 28px; font-weight: 600; }
+.c12-st .ci { width: 40px; height: 40px; border-radius: 50%; background: #1E9E5E; color: #fff; padding: 8px; flex: none; }
+.c12-st .icb { width: 50px; height: 50px; padding: 11px; border-radius: 11px; }
+.c12-arr { width: 26px; height: 26px; color: #8A979C; margin-left: 12px; }
+.c12-alert { position: absolute; left: 1010px; top: 760px; font-size: 34px; padding: 14px 24px; border-radius: 14px; }
+.c12-out { position: absolute; top: 770px; width: 390px; padding: 20px 22px; }
+.c12-out .t-lbl { font-size: 30px; }
+<!--HTML-->
+<svg class="c12-ring" viewBox="0 0 720 720" id="c12-svg"></svg>
+<div class="c12-ctr"><div class="c12-num"><div id="c12-n0"><span id="c12-n">0</span> / 12</div><div id="c12-n1" class="c-g">10 / 18</div></div>
+  <div class="c12-sub"><div id="c12-s0">séances réalisées / autorisées</div><div id="c12-s1">il en reste 5</div><div id="c12-s2" class="c-o">80 % du plafond atteint</div><div id="c12-s3" class="c-g">+ 6 séances accordées</div></div></div>
+<div class="card c12-acc"><div class="icb" style="--k:#A86A12">{{i:stamp}}</div><div><div class="t-lbl">Accord de l'assureur</div><div class="t-sm">12 séances de kinésithérapie</div></div></div>
+<div class="card c12-kc"><div class="row"><div class="icb" style="--k:#2F6FD0">{{i:kine}}</div><div class="t-mid">Kinésithérapeute</div></div>
+  <div class="c12-st"><div class="ci">{{i:check}}</div>Bilan initial</div>
+  <div class="c12-st"><div class="ci">{{i:check}}</div>Séances programmées dans l'agenda</div>
+  <div class="c12-st"><div class="ci">{{i:check}}</div>Fiche de suivi à chaque séance</div></div>
+<div class="tag o c12-alert"><span class="d"></span>Alerte : 80 % du plafond</div>
+<div class="card c12-rn"><div class="row"><div class="icb" style="--k:#A86A12">{{i:sync}}</div><div class="t-mid">Demande de renouvellement</div></div>
+  <div class="c12-st"><div class="icb" style="--k:#2F6FD0">{{i:kine}}</div>Bilan d'évolution du kiné</div>
+  <div class="c12-st"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div>Justification du médecin</div>
+  <div class="c12-st"><div class="icb" style="--k:#A86A12">{{i:mail}}</div>Envoi à l'assureur, suivi jusqu'à la réponse</div></div>
+<div class="card c12-out" style="left:1010px;border:3px solid #1E9E5E"><div class="t-lbl c-g">Acceptée</div><div class="t-sm">Les séances s'ajoutent au compteur</div></div>
+<div class="card c12-out" style="left:1420px;border:3px solid #D9443A"><div class="t-lbl c-r">Rejetée</div><div class="t-sm">La patiente peut continuer en cash</div></div>
+<!--JS-->
+// build 12 ring segments (static geometry)
+const svg = q1("#c12-svg"); let h = "";
+for (let k = 0; k < 12; k++) {
+  const a0 = (-90 + k * 30 + 2.5) * Math.PI / 180, a1 = (-90 + (k + 1) * 30 - 2.5) * Math.PI / 180, r = 300;
+  const p = (a) => `${(360 + r * Math.cos(a)).toFixed(1)} ${(360 + r * Math.sin(a)).toFixed(1)}`;
+  h += `<path class="c12-sg" d="M ${p(a0)} A ${r} ${r} 0 0 1 ${p(a1)}" stroke="#D6DFE1" stroke-width="54" fill="none"/>`;
+}
+svg.innerHTML = h;
+const SG = q(".c12-sg");
+pop(".c12-acc", at(0.5), { s: 0.6 });
+tl.fromTo(SG, { opacity: 0 }, { opacity: 1, duration: 0.2, stagger: 0.06 }, at(2.4));
+tl.set(["#c12-n1", "#c12-s1", "#c12-s2", "#c12-s3"], { opacity: 0 }, 0);
+fade(".c12-ctr", at(2.6));
+slideX(".c12-kc", at(4.1), 60);
+const KS = q(".c12-kc .c12-st");
+[5.7, 6.5, 7.6].forEach((c, i) => pop(KS[i], at(c), { s: 0.8 }));
+// sessions 1..7
+for (let k = 0; k < 7; k++) tl.to(SG[k], { attr: { stroke: "#2F6FD0" }, duration: 0.15 }, at(8.2 + k * 0.17));
+count("#c12-n", 0, 7, at(8.2), 1.2);
+swap("#c12-s0", "#c12-s1", at(11.0));
+// 8..10 and alert
+for (let k = 7; k < 10; k++) tl.to(SG[k], { attr: { stroke: "#E9821E" }, duration: 0.15 }, at(12.3 + (k - 7) * 0.2));
+count("#c12-n", 7, 10, at(12.3), 0.6);
+swap("#c12-s1", "#c12-s2", at(13.7));
+pop(".c12-alert", at(14.9), { s: 0.6 });
+// renewal
+hide(".c12-kc", at(16.8), 0.3);
+slideX(".c12-rn", at(17.0), 60);
+const RS = q(".c12-rn .c12-st");
+[18.0, 20.2, 21.8].forEach((c, i) => slideX(RS[i], at(c), 30, { d: 0.4 }));
+hide(".c12-alert", at(23.6), 0.25);
+const OU = q(".c12-out");
+pop(OU[0], at(24.0), { s: 0.7 });
+swap("#c12-n0", "#c12-n1", at(24.9));
+swap("#c12-s2", "#c12-s3", at(25.0));
+tl.to([SG[7], SG[8], SG[9]], { attr: { stroke: "#1E9E5E" }, duration: 0.3 }, at(25.0));
+pop(OU[1], at(26.9), { s: 0.7 });
+<!--SFX-->
+[[0.73,"pop",0.25],[9.27,"click-soft",0.22],[12.49,"click-soft",0.22],[15.11,"error",0.18],[22.2,"whoosh-short",0.16],[24.11,"chime",0.25],[27.03,"pop",0.2]]

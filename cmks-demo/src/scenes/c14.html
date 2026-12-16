@@ -1,0 +1,41 @@
+<!--CSS-->
+.c14-c { position: absolute; width: 830px; height: 232px; padding: 22px 26px; border-left: 10px solid var(--k); }
+.c14-c .row { gap: 16px; }
+.c14-c .icb { width: 60px; height: 60px; padding: 13px; }
+.c14-c .t-mid { font-size: 38px; }
+.c14-fl { display: flex; align-items: center; gap: 10px; margin-top: 22px; flex-wrap: nowrap; }
+.c14-s { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 12px; background: #F4F7F8; font-size: 23px; font-weight: 700; white-space: nowrap; }
+.c14-s .ic { width: 30px; height: 30px; color: var(--k); }
+.c14-a { width: 26px; height: 26px; color: #8A979C; flex: none; }
+.c14-nb { font-family: "Outfit", sans-serif; font-weight: 800; color: #0B7A6B; }
+<!--HTML-->
+<div class="card c14-c" style="left:110px;top:170px;--k:#7A4FD3"><div class="row"><div class="icb">{{i:plus}}</div><div class="t-mid">Urgence</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:alert}}Un seul bouton</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:syringe}}Soins immédiats</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag v"><span class="d"></span>Régularisation après</span></div></div>
+<div class="card c14-c" style="left:980px;top:170px;--k:#2F6FD0"><div class="row"><div class="icb">{{i:doc}}</div><div class="t-mid">Ordonnance externe</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:scan}}Scannée à l'accueil</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:transfer}}Envoyée directement au service</div></div></div>
+<div class="card c14-c" style="left:110px;top:430px;--k:#0B7A6B"><div class="row"><div class="icb">{{i:bed}}</div><div class="t-mid">Hospitalisation</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:bed}}Lit attribué</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:receipt}}Nuitées facturées : <span class="c14-nb"><span id="c14-nt">1</span> nuit(s)</span></div></div></div>
+<div class="card c14-c" style="left:980px;top:430px;--k:#0F3B45"><div class="row"><div class="icb">{{i:dumbbell}}</div><div class="t-mid">Abonnés sport</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:card}}Abonnement</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:qr}}Accès</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:user}}Coach : aptitude seule</div></div></div>
+<div class="card c14-c" style="left:110px;top:690px;--k:#A86A12"><div class="row"><div class="icb">{{i:building}}</div><div class="t-mid">Patients d'entreprise</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:doc}}Bon de prise en charge</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:receipt}}Facturé à l'entreprise</div></div></div>
+<div class="card c14-c" style="left:980px;top:690px;--k:#D9443A"><div class="row"><div class="icb">{{i:undo}}</div><div class="t-mid">Annulation · remboursement</div></div>
+  <div class="c14-fl"><div class="c14-s">{{i:doc}}Motif obligatoire</div><svg class="c14-a ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><div class="c14-s">{{i:key}}Validation d'un superviseur</div></div></div>
+<!--JS-->
+const CD = q(".c14-c");
+const cues = [[2.4, [3.5, 4.6, 6.3]], [8.5, [9.8, 10.9]], [12.9, [14.3, 15.9]], [18.5, [19.7, 21.0, 21.9]], [24.1, [25.6, 26.5]], [27.4, [29.9, 30.6]]];
+cues.forEach(([c, steps], i) => {
+  wipe([CD[i]], at(c), 0.5);
+  const parts = CD[i].querySelectorAll(".c14-fl > *");
+  let s = 0;
+  parts.forEach((p) => {
+    if (p.classList.contains("c14-a")) { fade([p], at(steps[s] - 0.15), 0.2); }
+    else { pop([p], at(steps[s]), { s: 0.7, d: 0.35 }); s++; }
+  });
+});
+count("#c14-nt", 1, 4, at(16.2), 1.4);
+// dim finished cards slightly so the newest one leads
+[[0, 8.4], [1, 12.8], [2, 18.4], [3, 24.0], [4, 27.3]].forEach(([i, t]) => tl.to(CD[i], { opacity: 0.55, duration: 0.3 }, at(t)));
+tl.to(CD, { opacity: 1, duration: 0.4 }, at(31.9));
+<!--SFX-->
+[[2.63,"pop",0.22],[8.67,"pop",0.22],[13.13,"pop",0.22],[18.66,"pop",0.22],[24.3,"pop",0.22],[27.54,"pop",0.22]]

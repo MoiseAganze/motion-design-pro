@@ -1,0 +1,134 @@
+[
+  {
+    "text": "Un",
+    "start": 0.06,
+    "end": 0.17,
+    "id": "w0"
+  },
+  {
+    "text": "patient,",
+    "start": 0.17,
+    "end": 1,
+    "id": "w1"
+  },
+  {
+    "text": "un",
+    "start": 1.01,
+    "end": 1.13,
+    "id": "w2"
+  },
+  {
+    "text": "dossier",
+    "start": 1.13,
+    "end": 1.58,
+    "id": "w3"
+  },
+  {
+    "text": "unique.",
+    "start": 1.58,
+    "end": 2,
+    "id": "w4"
+  },
+  {
+    "text": "Chaque",
+    "start": 2.06,
+    "end": 2.52,
+    "id": "w5"
+  },
+  {
+    "text": "service",
+    "start": 2.52,
+    "end": 3.12,
+    "id": "w6"
+  },
+  {
+    "text": "connecté,",
+    "start": 3.12,
+    "end": 3.93,
+    "id": "w7"
+  },
+  {
+    "text": "chaque",
+    "start": 3.93,
+    "end": 4.05,
+    "id": "w8"
+  },
+  {
+    "text": "acte",
+    "start": 4.45,
+    "end": 4.62,
+    "id": "w9"
+  },
+  {
+    "text": "tracé,",
+    "start": 4.67,
+    "end": 5.31,
+    "id": "w10"
+  },
+  {
+    "text": "chaque",
+    "start": 5.35,
+    "end": 5.66,
+    "id": "w11"
+  },
+  {
+    "text": "recette",
+    "start": 5.94,
+    "end": 6.45,
+    "id": "w12"
+  },
+  {
+    "text": "suivie.",
+    "start": 6.5,
+    "end": 7.2,
+    "id": "w13"
+  },
+  {
+    "text": "C'est",
+    "start": 7.26,
+    "end": 7.51,
+    "id": "w14"
+  },
+  {
+    "text": "ainsi",
+    "start": 7.51,
+    "end": 7.82,
+    "id": "w15"
+  },
+  {
+    "text": "que",
+    "start": 7.82,
+    "end": 7.85,
+    "id": "w16"
+  },
+  {
+    "text": "fonctionnera",
+    "start": 8.21,
+    "end": 8.76,
+    "id": "w17"
+  },
+  {
+    "text": "le",
+    "start": 8.77,
+    "end": 8.88,
+    "id": "w18"
+  },
+  {
+    "text": "logiciel",
+    "start": 8.88,
+    "end": 9.25,
+    "id": "w19"
+  },
+  {
+    "text": "du",
+    "start": 9.37,
+    "end": 9.49,
+    "id": "w20"
+  },
+  {
+    "text": "CMKS.",
+    "start": 9.62,
+    "end": 10,
+    "id": "w21"
+  }
+]

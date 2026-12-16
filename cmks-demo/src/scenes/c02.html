@@ -1,0 +1,101 @@
+<!--CSS-->
+.c02-p1, .c02-p2, .c02-p3 { position: absolute; inset: 0; }
+.c02-pat { position: absolute; left: 700px; top: 150px; width: 520px; padding: 20px 26px; display: flex; align-items: center; gap: 20px; }
+.c02-ep { position: absolute; left: 380px; top: 330px; width: 1160px; padding: 22px 26px; }
+.c02-ep .row { gap: 20px; }
+.c02-f { flex: 1; border: 2px dashed rgba(16,38,46,.2); border-radius: 14px; padding: 12px 16px; }
+.c02-f .t-xs { text-transform: none; }
+.c02-f .fv { font-family: "Outfit", sans-serif; font-weight: 600; font-size: 30px; margin-top: 2px; }
+.c02-act { position: absolute; top: 640px; width: 250px; padding: 22px 10px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.c02-act .icb { width: 84px; height: 84px; padding: 18px; }
+.c02-act .t-lbl { font-size: 30px; }
+.c02-trk { position: absolute; left: 640px; width: 1180px; }
+.c02-trk .t-lbl { margin-bottom: 16px; }
+.c02-trk .row { gap: 12px; }
+.c02-trk .tag { font-size: 25px; }
+.c02-arr { width: 30px; height: 30px; color: #8A979C; flex: none; }
+.c02-big { position: absolute; left: 110px; top: 560px; width: 400px; padding: 30px 10px; display: flex; flex-direction: column; align-items: center; gap: 18px; }
+.c02-big .icb { width: 150px; height: 150px; padding: 32px; border-radius: 30px; }
+.c02-rule { position: absolute; left: 150px; top: 170px; }
+.c02-rule .t-big { font-size: 80px; }
+.c02-gate { position: absolute; left: 900px; top: 520px; width: 26px; height: 300px; background: #10262E; border-radius: 8px; }
+.c02-bar { position: absolute; left: 900px; top: 610px; width: 330px; height: 22px; border-radius: 11px; background: repeating-linear-gradient(90deg, #D9443A 0 40px, #fff 40px 80px); border: 2px solid #10262E; }
+.c02-light { position: absolute; left: 860px; top: 440px; width: 106px; height: 64px; border-radius: 32px; background: #10262E; display: flex; gap: 10px; align-items: center; justify-content: center; }
+.c02-light span { width: 40px; height: 40px; border-radius: 50%; }
+.c02-dp { position: absolute; left: 240px; top: 600px; width: 220px; padding: 14px; display: flex; flex-direction: column; align-items: center; gap: 8px; }
+.c02-dp .icb { width: 80px; height: 80px; padding: 16px; }
+.c02-srv { position: absolute; left: 1380px; top: 560px; width: 380px; padding: 22px; display: flex; align-items: center; gap: 18px; }
+.c02-eye { position: absolute; left: 1420px; top: 760px; }
+<!--HTML-->
+<div class="c02-p1">
+  <svg class="svgl"><path class="c02-ln" d="M 960 250 L 960 330" stroke="#10262E" stroke-width="4" opacity=".3"/>
+    <path class="c02-ln2" d="M 960 520 L 960 580 L 335 580 L 335 640 M 960 580 L 645 580 L 645 640 M 960 580 L 960 640 M 960 580 L 1275 580 L 1275 640 M 960 580 L 1585 580 L 1585 640" stroke="#10262E" stroke-width="4" opacity=".3"/></svg>
+  <div class="card c02-pat"><div class="icb" style="--k:#10262E">{{i:user}}</div><div><div class="t-mid">Patient</div><div class="t-sm">Un dossier unique</div></div></div>
+  <div class="card c02-ep">
+    <div class="row" style="margin-bottom:16px"><div class="icb" style="--k:#0B7A6B;width:56px;height:56px;padding:12px">{{i:folder}}</div><div class="t-mid">Épisode de prise en charge</div></div>
+    <div class="row"><div class="c02-f"><div class="t-xs">Motif</div><div class="fv">Douleur au genou</div></div><div class="c02-f"><div class="t-xs">Couverture</div><div class="fv">Partenaire · 80 %</div></div><div class="c02-f"><div class="t-xs">Autorisation</div><div class="fv">N° d'accord</div></div></div>
+  </div>
+  <div class="card c02-act" style="left:210px"><div class="icb" style="--k:#2F6FD0">{{i:steth}}</div><div class="t-lbl">Consultation</div></div>
+  <div class="card c02-act" style="left:520px"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div><div class="t-lbl">Radio</div></div>
+  <div class="card c02-act" style="left:835px"><div class="icb" style="--k:#2F6FD0">{{i:flask}}</div><div class="t-lbl">Analyse</div></div>
+  <div class="card c02-act" style="left:1150px"><div class="icb" style="--k:#2F6FD0">{{i:kine}}</div><div class="t-lbl">Séance</div></div>
+  <div class="card c02-act" style="left:1460px"><div class="icb" style="--k:#2F6FD0">{{i:pill}}</div><div class="t-lbl">Médicament</div></div>
+</div>
+<div class="c02-p2">
+  <div class="card c02-big"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div><div class="t-mid">Un acte</div><div class="t-sm">ex. : radio du genou</div></div>
+  <div class="c02-trk" style="top:330px"><div class="t-lbl">Statut financier</div>
+    <div class="row c02-r1"><span class="tag r"><span class="d"></span>À payer</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag o"><span class="d"></span>Attente d'autorisation</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag g"><span class="d"></span>Payé / couvert</span><span class="tag v" style="margin-left:18px"><span class="d"></span>Urgence à régulariser</span></div></div>
+  <div class="c02-trk" style="top:600px"><div class="t-lbl">Statut d'exécution</div>
+    <div class="row c02-r2"><span class="tag gr"><span class="d"></span>Prescrit</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag bl"><span class="d"></span>Planifié</span><svg class="c02-arr ic" viewBox="0 0 24 24"><path d="M4 12h15M14 7l5 5-5 5"/></svg><span class="tag g"><span class="d"></span>Réalisé</span><span class="tag o" style="margin-left:18px"><span class="d"></span>Partiel</span><span class="tag gr"><span class="d"></span>Non réalisé + motif</span></div></div>
+</div>
+<div class="c02-p3">
+  <div class="c02-rule"><div class="t-big">Règle d'or</div><div class="t-mid" style="color:#3F555C;margin-top:10px">Voir tout de suite, réaliser avec le feu vert</div></div>
+  <svg class="svgl"><path id="c02-road" d="M 460 700 L 1380 700" stroke="#10262E" stroke-width="5" stroke-dasharray="4 14" opacity=".35"/><path id="c02-urg" d="M 360 600 C 420 380, 1300 380, 1460 560" stroke="#7A4FD3" stroke-width="7" stroke-dasharray="16 12"/></svg>
+  <div class="tag v abs c02-urgt" style="left:830px;top:360px;font-size:28px"><span class="d"></span>Urgence : soins immédiats</div>
+  <div class="card c02-dp" id="c02-dp"><div class="icb" style="--k:#2F6FD0">{{i:doc}}</div><div class="t-lbl" style="font-size:28px">Prescription</div></div>
+  <div class="c02-gate"></div>
+  <div class="c02-bar" id="c02-bar"></div>
+  <div class="c02-light"><span id="c02-lo" style="background:#E9821E"></span><span id="c02-lg" style="background:#1E9E5E;opacity:.18"></span></div>
+  <div class="card c02-srv"><div class="icb" style="--k:#2F6FD0">{{i:xray}}</div><div><div class="t-lbl">Prestataire</div><div class="t-sm">Imagerie</div></div></div>
+  <div class="row c02-eye"><div class="icb" style="--k:#E9821E;width:52px;height:52px;padding:11px">{{i:eye}}</div><div class="t-lbl" style="font-size:28px">Voit la demande</div></div>
+  <div class="tag g abs c02-done" style="left:1430px;top:470px;font-size:28px"><span class="d"></span>Acte réalisé</div>
+</div>
+<!--JS-->
+// part 1: hierarchy
+slideX(".c02-pat", at(-0.2), -50);
+draw(".c02-ln", at(5.6), 0.3);
+wipe(".c02-ep", at(5.8), 0.6);
+const F = q(".c02-f");
+pop(F[0], at(7.5)); pop(F[1], at(8.3)); pop(F[2], at(9.6));
+draw(".c02-ln2", at(12.2), 0.8);
+const AC = q(".c02-act");
+[13.3, 14.3, 15.0, 15.8, 16.55].forEach((c, i) => pop(AC[i], c + A, { s: 0.6 }));
+hide(".c02-p1", at(17.7), 0.35);
+// part 2: two statuses
+slideX(".c02-big", at(18.0), -60);
+const T1 = q(".c02-r1 > *"), T2 = q(".c02-r2 > *");
+show(".c02-trk:nth-of-type(2) .t-lbl", at(20.5), {});
+tl.fromTo(T1, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.12, ease: E.in }, at(20.6));
+show(".c02-trk:nth-of-type(3) .t-lbl", at(21.75), {});
+tl.fromTo(T2, { opacity: 0, x: -20 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.08, ease: E.in }, at(21.9));
+hide(".c02-p2", at(23.7), 0.3);
+// part 3: golden rule gate
+show(".c02-rule .t-big", at(23.95));
+show(".c02-rule .t-mid", at(24.6));
+fade("#c02-road", at(24.8));
+tl.set(".c02-gate, .c02-bar, .c02-light, .c02-srv", { opacity: 0 }, 0);
+fade(".c02-gate, .c02-bar, .c02-light", at(24.9), 0.3);
+slideX(".c02-srv", at(25.0), 60);
+pop("#c02-dp", at(26.4));
+tl.to("#c02-dp", { x: 320, duration: 0.8, ease: E.move }, at(26.8));
+pop(".c02-eye", at(25.9));
+tl.set("#c02-bar", { transformOrigin: "13px 11px" }, 0);
+tl.to("#c02-lo", { opacity: 0.18, duration: 0.2 }, at(30.0));
+tl.to("#c02-lg", { opacity: 1, duration: 0.2 }, at(30.0));
+tl.to("#c02-bar", { rotation: -80, duration: 0.5, ease: E.move }, at(30.2));
+tl.to("#c02-dp", { x: 860, duration: 0.7, ease: E.move }, at(30.4));
+pop(".c02-done", at(30.9));
+draw("#c02-urg", at(31.3), 0.7);
+pop(".c02-urgt", at(31.7));
+<!--SFX-->
+[[2.33,"pop",0.22],[6.33,"whoosh-short",0.18],[13.41,"click-soft",0.25],[14.34,"click-soft",0.25],[15.0,"click-soft",0.25],[15.83,"click-soft",0.25],[16.58,"click-soft",0.25],[26.4,"pop",0.22],[30.06,"ping",0.3],[31.7,"pop",0.25]]
