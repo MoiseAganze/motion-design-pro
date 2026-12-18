@@ -1,0 +1,1184 @@
+[
+  {
+    "text": "Dans",
+    "start": 0.11,
+    "end": 0.32,
+    "id": "w0"
+  },
+  {
+    "text": "nos",
+    "start": 0.32,
+    "end": 0.56,
+    "id": "w1"
+  },
+  {
+    "text": "hôpitaux,",
+    "start": 0.56,
+    "end": 1.32,
+    "id": "w2"
+  },
+  {
+    "text": "chaque",
+    "start": 1.32,
+    "end": 1.79,
+    "id": "w3"
+  },
+  {
+    "text": "minute",
+    "start": 1.79,
+    "end": 2.18,
+    "id": "w4"
+  },
+  {
+    "text": "compte.",
+    "start": 2.22,
+    "end": 2.84,
+    "id": "w5"
+  },
+  {
+    "text": "dossier",
+    "start": 2.95,
+    "end": 3.44,
+    "id": "w6"
+  },
+  {
+    "text": "papier,",
+    "start": 3.53,
+    "end": 4.13,
+    "id": "w7"
+  },
+  {
+    "text": "fil",
+    "start": 4.13,
+    "end": 4.27,
+    "id": "w8"
+  },
+  {
+    "text": "d'attente,",
+    "start": 4.33,
+    "end": 5.07,
+    "id": "w9"
+  },
+  {
+    "text": "paiement,",
+    "start": 5.07,
+    "end": 6,
+    "id": "w10"
+  },
+  {
+    "text": "urgence.",
+    "start": 6,
+    "end": 7.48,
+    "id": "w11"
+  },
+  {
+    "text": "Et",
+    "start": 7.59,
+    "end": 7.63,
+    "id": "w12"
+  },
+  {
+    "text": "si",
+    "start": 7.63,
+    "end": 7.78,
+    "id": "w13"
+  },
+  {
+    "text": "tout",
+    "start": 7.78,
+    "end": 8.08,
+    "id": "w14"
+  },
+  {
+    "text": "était",
+    "start": 8.17,
+    "end": 8.39,
+    "id": "w15"
+  },
+  {
+    "text": "enfin",
+    "start": 8.62,
+    "end": 8.87,
+    "id": "w16"
+  },
+  {
+    "text": "connecté?",
+    "start": 8.87,
+    "end": 9.56,
+    "id": "w17"
+  },
+  {
+    "text": "Voici",
+    "start": 9.67,
+    "end": 9.92,
+    "id": "w18"
+  },
+  {
+    "text": "Hospitalis,",
+    "start": 9.92,
+    "end": 10.84,
+    "id": "w19"
+  },
+  {
+    "text": "la",
+    "start": 10.84,
+    "end": 10.96,
+    "id": "w20"
+  },
+  {
+    "text": "plateforme",
+    "start": 10.96,
+    "end": 11.4,
+    "id": "w21"
+  },
+  {
+    "text": "hospitalière",
+    "start": 11.55,
+    "end": 12.31,
+    "id": "w22"
+  },
+  {
+    "text": "intelligente,",
+    "start": 12.49,
+    "end": 13.35,
+    "id": "w23"
+  },
+  {
+    "text": "pensée",
+    "start": 13.35,
+    "end": 14.17,
+    "id": "w24"
+  },
+  {
+    "text": "pour",
+    "start": 14.17,
+    "end": 14.72,
+    "id": "w25"
+  },
+  {
+    "text": "la",
+    "start": 14.72,
+    "end": 14.94,
+    "id": "w26"
+  },
+  {
+    "text": "RDC.",
+    "start": 15.12,
+    "end": 15.44,
+    "id": "w27"
+  },
+  {
+    "text": "mot",
+    "start": 15.55,
+    "end": 15.77,
+    "id": "w28"
+  },
+  {
+    "text": "de",
+    "start": 15.77,
+    "end": 15.98,
+    "id": "w29"
+  },
+  {
+    "text": "passe,",
+    "start": 15.98,
+    "end": 16.74,
+    "id": "w30"
+  },
+  {
+    "text": "reconnaissance",
+    "start": 16.74,
+    "end": 17.77,
+    "id": "w31"
+  },
+  {
+    "text": "faciale",
+    "start": 18.37,
+    "end": 18.59,
+    "id": "w32"
+  },
+  {
+    "text": "ou",
+    "start": 18.69,
+    "end": 18.79,
+    "id": "w33"
+  },
+  {
+    "text": "QR",
+    "start": 18.87,
+    "end": 18.95,
+    "id": "w34"
+  },
+  {
+    "text": "code.",
+    "start": 19.07,
+    "end": 19.44,
+    "id": "w35"
+  },
+  {
+    "text": "Chaque",
+    "start": 19.55,
+    "end": 19.88,
+    "id": "w36"
+  },
+  {
+    "text": "professionnel",
+    "start": 19.88,
+    "end": 20.85,
+    "id": "w37"
+  },
+  {
+    "text": "se",
+    "start": 20.85,
+    "end": 20.94,
+    "id": "w38"
+  },
+  {
+    "text": "connecte",
+    "start": 21,
+    "end": 21.58,
+    "id": "w39"
+  },
+  {
+    "text": "en",
+    "start": 21.59,
+    "end": 21.73,
+    "id": "w40"
+  },
+  {
+    "text": "toute",
+    "start": 21.73,
+    "end": 21.8,
+    "id": "w41"
+  },
+  {
+    "text": "sécurité,",
+    "start": 22.37,
+    "end": 22.76,
+    "id": "w42"
+  },
+  {
+    "text": "avec",
+    "start": 22.87,
+    "end": 23.18,
+    "id": "w43"
+  },
+  {
+    "text": "des",
+    "start": 23.18,
+    "end": 23.49,
+    "id": "w44"
+  },
+  {
+    "text": "accès",
+    "start": 23.49,
+    "end": 24,
+    "id": "w45"
+  },
+  {
+    "text": "adaptés",
+    "start": 24,
+    "end": 24.6,
+    "id": "w46"
+  },
+  {
+    "text": "à",
+    "start": 24.75,
+    "end": 24.82,
+    "id": "w47"
+  },
+  {
+    "text": "son",
+    "start": 24.82,
+    "end": 25.09,
+    "id": "w48"
+  },
+  {
+    "text": "rôle.",
+    "start": 25.09,
+    "end": 25.67,
+    "id": "w49"
+  },
+  {
+    "text": "Dès",
+    "start": 25.67,
+    "end": 25.8,
+    "id": "w50"
+  },
+  {
+    "text": "la",
+    "start": 25.8,
+    "end": 25.94,
+    "id": "w51"
+  },
+  {
+    "text": "connexion,",
+    "start": 25.94,
+    "end": 26.72,
+    "id": "w52"
+  },
+  {
+    "text": "une",
+    "start": 26.74,
+    "end": 26.97,
+    "id": "w53"
+  },
+  {
+    "text": "vue",
+    "start": 26.97,
+    "end": 27.22,
+    "id": "w54"
+  },
+  {
+    "text": "d'ensemble",
+    "start": 27.22,
+    "end": 27.88,
+    "id": "w55"
+  },
+  {
+    "text": "claire.",
+    "start": 28.29,
+    "end": 28.56,
+    "id": "w56"
+  },
+  {
+    "text": "Patient,",
+    "start": 28.67,
+    "end": 29.16,
+    "id": "w57"
+  },
+  {
+    "text": "rendez-vous,",
+    "start": 29.25,
+    "end": 30.28,
+    "id": "w58"
+  },
+  {
+    "text": "lit",
+    "start": 30.28,
+    "end": 30.4,
+    "id": "w59"
+  },
+  {
+    "text": "disponible,",
+    "start": 30.54,
+    "end": 31.36,
+    "id": "w60"
+  },
+  {
+    "text": "examen",
+    "start": 31.49,
+    "end": 32.07,
+    "id": "w61"
+  },
+  {
+    "text": "en",
+    "start": 32.22,
+    "end": 32.32,
+    "id": "w62"
+  },
+  {
+    "text": "attente.",
+    "start": 32.32,
+    "end": 33.29,
+    "id": "w63"
+  },
+  {
+    "text": "Chaque",
+    "start": 33.67,
+    "end": 33.98,
+    "id": "w64"
+  },
+  {
+    "text": "patient",
+    "start": 33.98,
+    "end": 34.46,
+    "id": "w65"
+  },
+  {
+    "text": "possède",
+    "start": 34.46,
+    "end": 34.96,
+    "id": "w66"
+  },
+  {
+    "text": "un",
+    "start": 34.96,
+    "end": 35.06,
+    "id": "w67"
+  },
+  {
+    "text": "dossier",
+    "start": 35.12,
+    "end": 35.4,
+    "id": "w68"
+  },
+  {
+    "text": "unique",
+    "start": 35.57,
+    "end": 35.89,
+    "id": "w69"
+  },
+  {
+    "text": "et",
+    "start": 35.89,
+    "end": 36.19,
+    "id": "w70"
+  },
+  {
+    "text": "un",
+    "start": 36.19,
+    "end": 36.49,
+    "id": "w71"
+  },
+  {
+    "text": "identifiant",
+    "start": 36.49,
+    "end": 37.34,
+    "id": "w72"
+  },
+  {
+    "text": "Hospitalis.",
+    "start": 37.34,
+    "end": 38.29,
+    "id": "w73"
+  },
+  {
+    "text": "Fini",
+    "start": 38.63,
+    "end": 38.78,
+    "id": "w74"
+  },
+  {
+    "text": "les",
+    "start": 38.78,
+    "end": 38.98,
+    "id": "w75"
+  },
+  {
+    "text": "doublons,",
+    "start": 38.98,
+    "end": 39.68,
+    "id": "w76"
+  },
+  {
+    "text": "on",
+    "start": 39.68,
+    "end": 39.78,
+    "id": "w77"
+  },
+  {
+    "text": "le",
+    "start": 39.78,
+    "end": 39.88,
+    "id": "w78"
+  },
+  {
+    "text": "retrouve",
+    "start": 39.88,
+    "end": 40.32,
+    "id": "w79"
+  },
+  {
+    "text": "en",
+    "start": 40.32,
+    "end": 40.36,
+    "id": "w80"
+  },
+  {
+    "text": "un",
+    "start": 40.36,
+    "end": 40.54,
+    "id": "w81"
+  },
+  {
+    "text": "instant",
+    "start": 40.54,
+    "end": 40.85,
+    "id": "w82"
+  },
+  {
+    "text": "par",
+    "start": 40.85,
+    "end": 41.08,
+    "id": "w83"
+  },
+  {
+    "text": "son",
+    "start": 41.08,
+    "end": 41.28,
+    "id": "w84"
+  },
+  {
+    "text": "visage,",
+    "start": 41.45,
+    "end": 41.84,
+    "id": "w85"
+  },
+  {
+    "text": "son",
+    "start": 41.84,
+    "end": 42.03,
+    "id": "w86"
+  },
+  {
+    "text": "QR",
+    "start": 42.18,
+    "end": 42.34,
+    "id": "w87"
+  },
+  {
+    "text": "code",
+    "start": 42.34,
+    "end": 42.76,
+    "id": "w88"
+  },
+  {
+    "text": "ou",
+    "start": 42.76,
+    "end": 42.98,
+    "id": "w89"
+  },
+  {
+    "text": "son",
+    "start": 43.09,
+    "end": 43.25,
+    "id": "w90"
+  },
+  {
+    "text": "identifiant.",
+    "start": 43.58,
+    "end": 44.9,
+    "id": "w91"
+  },
+  {
+    "text": "En",
+    "start": 45.35,
+    "end": 45.4,
+    "id": "w92"
+  },
+  {
+    "text": "consultation,",
+    "start": 45.4,
+    "end": 46.57,
+    "id": "w93"
+  },
+  {
+    "text": "l'assistant",
+    "start": 46.57,
+    "end": 47.41,
+    "id": "w94"
+  },
+  {
+    "text": "IA",
+    "start": 47.46,
+    "end": 47.59,
+    "id": "w95"
+  },
+  {
+    "text": "prépare",
+    "start": 47.89,
+    "end": 48.22,
+    "id": "w96"
+  },
+  {
+    "text": "la",
+    "start": 48.22,
+    "end": 48.38,
+    "id": "w97"
+  },
+  {
+    "text": "synthèse",
+    "start": 48.38,
+    "end": 49.11,
+    "id": "w98"
+  },
+  {
+    "text": "et",
+    "start": 49.23,
+    "end": 49.25,
+    "id": "w99"
+  },
+  {
+    "text": "le",
+    "start": 49.25,
+    "end": 49.38,
+    "id": "w100"
+  },
+  {
+    "text": "système",
+    "start": 49.38,
+    "end": 49.85,
+    "id": "w101"
+  },
+  {
+    "text": "détecte",
+    "start": 49.85,
+    "end": 50.31,
+    "id": "w102"
+  },
+  {
+    "text": "automatiquement",
+    "start": 50.31,
+    "end": 51.29,
+    "id": "w103"
+  },
+  {
+    "text": "les",
+    "start": 51.34,
+    "end": 51.45,
+    "id": "w104"
+  },
+  {
+    "text": "allergies",
+    "start": 52.03,
+    "end": 52.16,
+    "id": "w105"
+  },
+  {
+    "text": "et",
+    "start": 52.16,
+    "end": 52.29,
+    "id": "w106"
+  },
+  {
+    "text": "les",
+    "start": 52.37,
+    "end": 52.47,
+    "id": "w107"
+  },
+  {
+    "text": "interactions",
+    "start": 52.55,
+    "end": 52.99,
+    "id": "w108"
+  },
+  {
+    "text": "médicamenteuses.",
+    "start": 53.31,
+    "end": 54.44,
+    "id": "w109"
+  },
+  {
+    "text": "Le",
+    "start": 54.55,
+    "end": 54.61,
+    "id": "w110"
+  },
+  {
+    "text": "médecin",
+    "start": 54.61,
+    "end": 55.2,
+    "id": "w111"
+  },
+  {
+    "text": "garde",
+    "start": 55.2,
+    "end": 55.35,
+    "id": "w112"
+  },
+  {
+    "text": "toujours",
+    "start": 55.62,
+    "end": 56.28,
+    "id": "w113"
+  },
+  {
+    "text": "la",
+    "start": 56.28,
+    "end": 56.46,
+    "id": "w114"
+  },
+  {
+    "text": "décision.",
+    "start": 56.46,
+    "end": 57.44,
+    "id": "w115"
+  },
+  {
+    "text": "Rendez-vous,",
+    "start": 57.55,
+    "end": 58.69,
+    "id": "w116"
+  },
+  {
+    "text": "lit,",
+    "start": 58.69,
+    "end": 59.17,
+    "id": "w117"
+  },
+  {
+    "text": "laboratoire,",
+    "start": 59.17,
+    "end": 60.43,
+    "id": "w118"
+  },
+  {
+    "text": "pharmacie.",
+    "start": 60.43,
+    "end": 61.36,
+    "id": "w119"
+  },
+  {
+    "text": "Tous",
+    "start": 61.47,
+    "end": 61.69,
+    "id": "w120"
+  },
+  {
+    "text": "les",
+    "start": 61.69,
+    "end": 61.93,
+    "id": "w121"
+  },
+  {
+    "text": "services",
+    "start": 61.93,
+    "end": 62.59,
+    "id": "w122"
+  },
+  {
+    "text": "travaillent",
+    "start": 62.59,
+    "end": 63.49,
+    "id": "w123"
+  },
+  {
+    "text": "sur",
+    "start": 63.49,
+    "end": 63.69,
+    "id": "w124"
+  },
+  {
+    "text": "la",
+    "start": 63.69,
+    "end": 63.995,
+    "id": "w125"
+  },
+  {
+    "text": "même",
+    "start": 63.995,
+    "end": 64.3,
+    "id": "w126"
+  },
+  {
+    "text": "information",
+    "start": 64.3,
+    "end": 65.12,
+    "id": "w127"
+  },
+  {
+    "text": "en",
+    "start": 65.12,
+    "end": 65.23,
+    "id": "w128"
+  },
+  {
+    "text": "temps",
+    "start": 65.54,
+    "end": 65.69,
+    "id": "w129"
+  },
+  {
+    "text": "réel.",
+    "start": 65.69,
+    "end": 66.09,
+    "id": "w130"
+  },
+  {
+    "text": "Le",
+    "start": 66.43,
+    "end": 66.46,
+    "id": "w131"
+  },
+  {
+    "text": "paiement",
+    "start": 66.46,
+    "end": 66.92,
+    "id": "w132"
+  },
+  {
+    "text": "se",
+    "start": 67.02,
+    "end": 67.14,
+    "id": "w133"
+  },
+  {
+    "text": "fait",
+    "start": 67.14,
+    "end": 67.23,
+    "id": "w134"
+  },
+  {
+    "text": "par",
+    "start": 67.46,
+    "end": 67.63,
+    "id": "w135"
+  },
+  {
+    "text": "mobile",
+    "start": 67.63,
+    "end": 68.04,
+    "id": "w136"
+  },
+  {
+    "text": "monnaie",
+    "start": 68.04,
+    "end": 68.55,
+    "id": "w137"
+  },
+  {
+    "text": "ou",
+    "start": 68.55,
+    "end": 68.65,
+    "id": "w138"
+  },
+  {
+    "text": "par",
+    "start": 68.65,
+    "end": 69.25,
+    "id": "w139"
+  },
+  {
+    "text": "carte,",
+    "start": 69.25,
+    "end": 69.67,
+    "id": "w140"
+  },
+  {
+    "text": "avec",
+    "start": 69.67,
+    "end": 70.06,
+    "id": "w141"
+  },
+  {
+    "text": "un",
+    "start": 70.06,
+    "end": 70.19,
+    "id": "w142"
+  },
+  {
+    "text": "reçu",
+    "start": 70.44,
+    "end": 70.63,
+    "id": "w143"
+  },
+  {
+    "text": "électronique",
+    "start": 70.63,
+    "end": 71.7,
+    "id": "w144"
+  },
+  {
+    "text": "instantané.",
+    "start": 72.04,
+    "end": 72.8,
+    "id": "w145"
+  },
+  {
+    "text": "Fil",
+    "start": 72.91,
+    "end": 72.99,
+    "id": "w146"
+  },
+  {
+    "text": "d'attente",
+    "start": 72.99,
+    "end": 73.55,
+    "id": "w147"
+  },
+  {
+    "text": "intelligente,",
+    "start": 73.55,
+    "end": 74.43,
+    "id": "w148"
+  },
+  {
+    "text": "alerte",
+    "start": 74.43,
+    "end": 74.8,
+    "id": "w149"
+  },
+  {
+    "text": "d'urgence",
+    "start": 74.8,
+    "end": 75.13,
+    "id": "w150"
+  },
+  {
+    "text": "avec",
+    "start": 75.13,
+    "end": 75.73,
+    "id": "w151"
+  },
+  {
+    "text": "escalade",
+    "start": 75.73,
+    "end": 76.11,
+    "id": "w152"
+  },
+  {
+    "text": "automatique,",
+    "start": 76.11,
+    "end": 76.88,
+    "id": "w153"
+  },
+  {
+    "text": "suivi",
+    "start": 76.99,
+    "end": 77.28,
+    "id": "w154"
+  },
+  {
+    "text": "des",
+    "start": 77.28,
+    "end": 77.48,
+    "id": "w155"
+  },
+  {
+    "text": "patients",
+    "start": 77.58,
+    "end": 78.19,
+    "id": "w156"
+  },
+  {
+    "text": "à",
+    "start": 78.19,
+    "end": 78.27,
+    "id": "w157"
+  },
+  {
+    "text": "distance,",
+    "start": 78.27,
+    "end": 79.11,
+    "id": "w158"
+  },
+  {
+    "text": "prévision.",
+    "start": 79.11,
+    "end": 81.32,
+    "id": "w159"
+  },
+  {
+    "text": "Et",
+    "start": 81.43,
+    "end": 81.48,
+    "id": "w160"
+  },
+  {
+    "text": "même",
+    "start": 81.48,
+    "end": 81.79,
+    "id": "w161"
+  },
+  {
+    "text": "sans",
+    "start": 81.87,
+    "end": 82.14,
+    "id": "w162"
+  },
+  {
+    "text": "Internet,",
+    "start": 82.14,
+    "end": 82.96,
+    "id": "w163"
+  },
+  {
+    "text": "Hospitalis",
+    "start": 82.96,
+    "end": 83.67,
+    "id": "w164"
+  },
+  {
+    "text": "continue",
+    "start": 84.25,
+    "end": 84.44,
+    "id": "w165"
+  },
+  {
+    "text": "de",
+    "start": 84.44,
+    "end": 84.57,
+    "id": "w166"
+  },
+  {
+    "text": "fonctionner.",
+    "start": 84.6,
+    "end": 85.56,
+    "id": "w167"
+  },
+  {
+    "text": "Et",
+    "start": 85.67,
+    "end": 85.7,
+    "id": "w168"
+  },
+  {
+    "text": "le",
+    "start": 85.7,
+    "end": 85.84,
+    "id": "w169"
+  },
+  {
+    "text": "patient",
+    "start": 85.84,
+    "end": 86.35,
+    "id": "w170"
+  },
+  {
+    "text": "aussi,",
+    "start": 86.35,
+    "end": 86.85,
+    "id": "w171"
+  },
+  {
+    "text": "à",
+    "start": 86.85,
+    "end": 86.92,
+    "id": "w172"
+  },
+  {
+    "text": "son",
+    "start": 86.92,
+    "end": 87.14,
+    "id": "w173"
+  },
+  {
+    "text": "espace,",
+    "start": 87.14,
+    "end": 87.74,
+    "id": "w174"
+  },
+  {
+    "text": "rendez-vous,",
+    "start": 87.78,
+    "end": 88.68,
+    "id": "w175"
+  },
+  {
+    "text": "paiement,",
+    "start": 88.68,
+    "end": 89.35,
+    "id": "w176"
+  },
+  {
+    "text": "résultat,",
+    "start": 89.35,
+    "end": 90.02,
+    "id": "w177"
+  },
+  {
+    "text": "écarné",
+    "start": 90.19,
+    "end": 90.52,
+    "id": "w178"
+  },
+  {
+    "text": "de",
+    "start": 90.52,
+    "end": 90.67,
+    "id": "w179"
+  },
+  {
+    "text": "santé,",
+    "start": 90.67,
+    "end": 91.2,
+    "id": "w180"
+  },
+  {
+    "text": "toujours",
+    "start": 91.26,
+    "end": 91.8,
+    "id": "w181"
+  },
+  {
+    "text": "à",
+    "start": 91.8,
+    "end": 91.87,
+    "id": "w182"
+  },
+  {
+    "text": "portée",
+    "start": 91.87,
+    "end": 92.31,
+    "id": "w183"
+  },
+  {
+    "text": "demain,",
+    "start": 92.31,
+    "end": 92.92,
+    "id": "w184"
+  },
+  {
+    "text": "Hospitalis.",
+    "start": 93.01,
+    "end": 93.95,
+    "id": "w185"
+  },
+  {
+    "text": "Une",
+    "start": 94.07,
+    "end": 94.15,
+    "id": "w186"
+  },
+  {
+    "text": "gestion",
+    "start": 94.15,
+    "end": 94.56,
+    "id": "w187"
+  },
+  {
+    "text": "hospitalière",
+    "start": 94.65,
+    "end": 95.33,
+    "id": "w188"
+  },
+  {
+    "text": "intelligente,",
+    "start": 95.33,
+    "end": 96.24,
+    "id": "w189"
+  },
+  {
+    "text": "connectée",
+    "start": 96.24,
+    "end": 97.07,
+    "id": "w190"
+  },
+  {
+    "text": "et",
+    "start": 97.07,
+    "end": 97.25,
+    "id": "w191"
+  },
+  {
+    "text": "sécurisée.",
+    "start": 97.25,
+    "end": 98.4,
+    "id": "w192"
+  },
+  {
+    "text": "Soignez",
+    "start": 98.51,
+    "end": 98.76,
+    "id": "w193"
+  },
+  {
+    "text": "aujourd'hui,",
+    "start": 98.79,
+    "end": 99.53,
+    "id": "w194"
+  },
+  {
+    "text": "mieux",
+    "start": 99.54,
+    "end": 99.82,
+    "id": "w195"
+  },
+  {
+    "text": "demain.",
+    "start": 99.82,
+    "end": 100.24,
+    "id": "w196"
+  }
+]

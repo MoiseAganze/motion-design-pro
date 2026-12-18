@@ -1,0 +1,9 @@
+node_modules/
+renders/work-*/
+renders/.*
+snapshots/
+tools/_src_music.wav
+__pycache__/
+.hyperframes/cache/
+.hyperframes/preview/
+.hyperframes/*-lock

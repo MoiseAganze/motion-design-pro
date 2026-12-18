@@ -1,0 +1,135 @@
+<template>
+<style>
+
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/PlusJakartaSans.woff2') format('woff2');font-weight:200 800;font-style:normal}
+@font-face{font-family:'Plus Jakarta Sans';src:url('assets/fonts/PlusJakartaSans-Italic.woff2') format('woff2');font-weight:200 800;font-style:italic}
+
+#root{position:absolute;inset:0;overflow:hidden;font-family:'Plus Jakarta Sans',sans-serif;color:#fff}
+.cam{position:absolute;inset:0;transform-origin:960px 540px}
+.persp{position:absolute;inset:0;perspective:2600px;perspective-origin:960px 300px;transform-style:preserve-3d}
+.halo{position:absolute;left:160px;top:-130px;width:1600px;height:1200px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(31,79,224,.30),rgba(31,79,224,.10) 55%,rgba(31,79,224,0) 100%)}
+.floor{position:absolute;left:260px;top:780px;width:1400px;height:260px;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(150,175,255,.16),rgba(150,175,255,0))}
+.lap{position:absolute;left:240px;top:20px;width:1440px;height:900px;transform-style:preserve-3d;transform-origin:50% 50%}
+.deck{position:absolute;left:-150px;top:923px;width:1740px;height:720px;transform-origin:50% 0;transform:rotateX(90deg);
+  border-radius:0 0 46px 46px;background:linear-gradient(180deg,#868d9b 0%,#b8bec9 18%,#d3d7df 60%,#e2e5ea 100%);
+  box-shadow:0 0 140px 40px rgba(0,0,0,.55)}
+.deck .kb{position:absolute;left:200px;top:70px;width:1340px;height:430px;border-radius:20px;background:#262a33;
+  box-shadow:inset 0 0 0 2px #1a1d24}
+.deck .kb i{position:absolute;inset:14px;border-radius:12px;
+  background:repeating-linear-gradient(90deg,#3a3f4a 0 84px,#262a33 84px 92px),#3a3f4a;opacity:.55}
+.deck .tp{position:absolute;left:610px;top:525px;width:520px;height:170px;border-radius:18px;background:rgba(0,0,0,.07);
+  box-shadow:inset 0 0 0 2px rgba(0,0,0,.10)}
+.hinge{position:absolute;left:-12px;top:916px;width:1464px;height:16px;border-radius:0 0 8px 8px;background:linear-gradient(#3a3f4a,#11141a)}
+.lid{position:absolute;left:-24px;top:-30px;width:1488px;height:953px;border-radius:34px;background:#06080d;
+  box-shadow:0 0 0 3px #c7ccd6,0 0 0 5px #8d94a3,0 30px 90px rgba(0,0,0,.5)}
+.lid .cam-dot{position:absolute;left:739px;top:10px;width:10px;height:10px;border-radius:50%;background:#1b2130;box-shadow:inset 0 0 0 2px #2b3346}
+.screen{position:absolute;left:24px;top:30px;width:1440px;height:900px;overflow:hidden;background:#000;border-radius:4px}
+.screen img.st,.screen video{position:absolute;left:0;top:0;width:1440px;height:900px;object-fit:cover}
+.screen .vw{position:absolute;inset:0}
+.screen .glare{position:absolute;inset:0;background:linear-gradient(112deg,rgba(255,255,255,.075) 0%,rgba(255,255,255,.02) 34%,rgba(255,255,255,0) 46%)}
+.screen .dark{position:absolute;inset:0;background:#000}
+.cur{position:absolute;left:0;top:0;width:40px;height:50px}
+.cur svg{position:absolute;left:-3px;top:-2px;width:40px;height:50px;overflow:visible;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35))}
+.ring{position:absolute;width:96px;height:96px;margin:-48px 0 0 -48px;border-radius:50%;border:5px solid #1F4FE0;
+  box-shadow:0 0 0 3px rgba(255,255,255,.55),0 0 24px rgba(31,79,224,.55);opacity:0}
+.ttl{position:absolute;width:760px;z-index:20}
+.ttl .kick{overflow:hidden;font-size:28px;font-weight:600;letter-spacing:.14em;color:rgba(201,214,255,.85);text-transform:uppercase}
+.ttl .kick span,.ttl .tline span{display:inline-block}
+.ttl .tline{overflow:hidden;margin-top:10px;font-size:72px;line-height:1.06;font-weight:800;letter-spacing:-.02em;padding-bottom:6px}
+.ttl .bar{width:120px;height:7px;border-radius:4px;background:#E0242D;margin-top:22px;transform-origin:0 50%}
+.lbl{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;z-index:20}
+.lbl svg{position:absolute;left:0;top:0;width:1920px;height:1080px;overflow:visible}
+.pill{position:absolute;display:flex;align-items:center;gap:14px;white-space:nowrap;padding:14px 24px 14px 18px;border-radius:999px;
+  background:rgba(12,37,102,.93);border:1px solid rgba(255,255,255,.16);font-size:28px;font-weight:600;color:#fff;
+  box-shadow:0 14px 36px rgba(2,8,30,.45)}
+.pill i{display:block;width:14px;height:14px;border-radius:50%;background:#1F4FE0;box-shadow:0 0 0 3px rgba(255,255,255,.9)}
+.pill.red i{background:#E0242D}
+.chip{position:absolute;left:150px;top:112px}
+.leak{position:absolute;inset:0;mix-blend-mode:screen;opacity:0}
+.leak b{position:absolute;border-radius:50%;display:block}
+
+.cap{position:absolute;left:0;top:934px;width:1920px;text-align:center}
+    .cap span{display:inline-block;max-width:1500px;padding:9px 24px 11px;border-radius:14px;background:rgba(4,10,31,.62);
+      font-size:34px;line-height:1.3;font-weight:600;color:#fff;letter-spacing:.005em}
+</style>
+<div id="root" data-composition-id="captions" data-width="1920" data-height="1080" data-layout-allow-overflow data-layout-allow-overlap>
+<div class="clip cap" id="cap0" data-start="2.53" data-duration="2.8"><span id="cap0-s">Dans nos hôpitaux, chaque minute compte.</span></div>
+<div class="clip cap" id="cap1" data-start="5.37" data-duration="4.6"><span id="cap1-s">Dossiers papier, files d’attente, paiements, urgences…</span></div>
+<div class="clip cap" id="cap2" data-start="10.01" data-duration="2.04"><span id="cap2-s">Et si tout était enfin connecté ?</span></div>
+<div class="clip cap" id="cap3" data-start="12.09" data-duration="3.64"><span id="cap3-s">Voici HOSPITALIS, la plateforme hospitalière intelligente,</span></div>
+<div class="clip cap" id="cap4" data-start="15.77" data-duration="1.47"><span id="cap4-s">pensée pour la RDC.</span></div>
+<div class="clip cap" id="cap5" data-start="20.02" data-duration="3.98"><span id="cap5-s">Mot de passe, reconnaissance faciale ou QR Code :</span></div>
+<div class="clip cap" id="cap6" data-start="24.04" data-duration="3.28"><span id="cap6-s">chaque professionnel se connecte en toute sécurité,</span></div>
+<div class="clip cap" id="cap7" data-start="27.36" data-duration="2.28"><span id="cap7-s">avec des accès adaptés à son rôle.</span></div>
+<div class="clip cap" id="cap8" data-start="35.72" data-duration="2.96"><span id="cap8-s">Dès la connexion, une vue d’ensemble claire :</span></div>
+<div class="clip cap" id="cap9" data-start="38.72" data-duration="4.3"><span id="cap9-s">patients, rendez-vous, lits disponibles, examens en attente.</span></div>
+<div class="clip cap" id="cap10" data-start="52.4" data-duration="2.22"><span id="cap10-s">Chaque patient possède un dossier unique</span></div>
+<div class="clip cap" id="cap11" data-start="54.66" data-duration="2.7"><span id="cap11-s">et un identifiant HOSPITALIS.</span></div>
+<div class="clip cap" id="cap12" data-start="57.4" data-duration="2.18"><span id="cap12-s">Fini les doublons : on le retrouve en un instant,</span></div>
+<div class="clip cap" id="cap13" data-start="59.62" data-duration="3.33"><span id="cap13-s">par son visage, son QR Code ou son identifiant.</span></div>
+<div class="clip cap" id="cap14" data-start="70.94" data-duration="3.84"><span id="cap14-s">En consultation, l’assistant IA prépare la synthèse,</span></div>
+<div class="clip cap" id="cap15" data-start="74.82" data-duration="2.89"><span id="cap15-s">et le système détecte automatiquement les allergies</span></div>
+<div class="clip cap" id="cap16" data-start="77.75" data-duration="2.35"><span id="cap16-s">et les interactions médicamenteuses.</span></div>
+<div class="clip cap" id="cap17" data-start="80.14" data-duration="2.3"><span id="cap17-s">Le médecin garde toujours la décision.</span></div>
+<div class="clip cap" id="cap18" data-start="87.95" data-duration="3.88"><span id="cap18-s">Rendez-vous, lits, laboratoire, pharmacie :</span></div>
+<div class="clip cap" id="cap19" data-start="91.87" data-duration="3.89"><span id="cap19-s">tous les services travaillent sur la même information, en temps réel.</span></div>
+<div class="clip cap" id="cap20" data-start="108.76" data-duration="3.2"><span id="cap20-s">Le paiement se fait par Mobile Money ou par carte,</span></div>
+<div class="clip cap" id="cap21" data-start="112" data-duration="2.65"><span id="cap21-s">avec un reçu électronique instantané.</span></div>
+<div class="clip cap" id="cap22" data-start="118.92" data-duration="1.59"><span id="cap22-s">File d’attente intelligente,</span></div>
+<div class="clip cap" id="cap23" data-start="124.52" data-duration="2.69"><span id="cap23-s">alertes d’urgence avec escalade automatique,</span></div>
+<div class="clip cap" id="cap24" data-start="130.12" data-duration="2.03"><span id="cap24-s">suivi des patients à distance,</span></div>
+<div class="clip cap" id="cap25" data-start="134.22" data-duration="1.1"><span id="cap25-s">prévisions…</span></div>
+<div class="clip cap" id="cap26" data-start="137.52" data-duration="1.53"><span id="cap26-s">Et même sans Internet,</span></div>
+<div class="clip cap" id="cap27" data-start="139.09" data-duration="2.08"><span id="cap27-s">HOSPITALIS continue de fonctionner.</span></div>
+<div class="clip cap" id="cap28" data-start="145.96" data-duration="2.07"><span id="cap28-s">Et le patient aussi a son espace :</span></div>
+<div class="clip cap" id="cap29" data-start="148.07" data-duration="3.44"><span id="cap29-s">rendez-vous, paiements, résultats et carnet de santé,</span></div>
+<div class="clip cap" id="cap30" data-start="151.55" data-duration="1.6"><span id="cap30-s">toujours à portée de main.</span></div>
+<div class="clip cap" id="cap31" data-start="162.92" data-duration="1.22"><span id="cap31-s">HOSPITALIS.</span></div>
+<div class="clip cap" id="cap32" data-start="164.31" data-duration="4.15"><span id="cap32-s">Une gestion hospitalière intelligente, connectée et sécurisée.</span></div>
+<div class="clip cap" id="cap33" data-start="168.75" data-duration="2.32"><span id="cap33-s">Soigner aujourd’hui, mieux demain.</span></div>
+</div>
+<script>
+(function(){
+  window.__timelines = window.__timelines || {};
+  const tl = gsap.timeline({ paused: true });
+  tl.fromTo("#cap0-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},2.53);
+  tl.fromTo("#cap1-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},5.37);
+  tl.fromTo("#cap2-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},10.01);
+  tl.fromTo("#cap3-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},12.09);
+  tl.fromTo("#cap4-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},15.77);
+  tl.fromTo("#cap5-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},20.02);
+  tl.fromTo("#cap6-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},24.04);
+  tl.fromTo("#cap7-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},27.36);
+  tl.fromTo("#cap8-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},35.72);
+  tl.fromTo("#cap9-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},38.72);
+  tl.fromTo("#cap10-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},52.4);
+  tl.fromTo("#cap11-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},54.66);
+  tl.fromTo("#cap12-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},57.4);
+  tl.fromTo("#cap13-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},59.62);
+  tl.fromTo("#cap14-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},70.94);
+  tl.fromTo("#cap15-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},74.82);
+  tl.fromTo("#cap16-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},77.75);
+  tl.fromTo("#cap17-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},80.14);
+  tl.fromTo("#cap18-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},87.95);
+  tl.fromTo("#cap19-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},91.87);
+  tl.fromTo("#cap20-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},108.76);
+  tl.fromTo("#cap21-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},112);
+  tl.fromTo("#cap22-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},118.92);
+  tl.fromTo("#cap23-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},124.52);
+  tl.fromTo("#cap24-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},130.12);
+  tl.fromTo("#cap25-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},134.22);
+  tl.fromTo("#cap26-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},137.52);
+  tl.fromTo("#cap27-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},139.09);
+  tl.fromTo("#cap28-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},145.96);
+  tl.fromTo("#cap29-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},148.07);
+  tl.fromTo("#cap30-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},151.55);
+  tl.fromTo("#cap31-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},162.92);
+  tl.fromTo("#cap32-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},164.31);
+  tl.fromTo("#cap33-s",{opacity:0},{opacity:1,duration:.15,ease:"none"},168.75);
+  tl.set({}, {}, 176.2);
+  window.__timelines["captions"] = tl;
+})();
+</script>
+</template>

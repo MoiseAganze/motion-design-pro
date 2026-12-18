@@ -1,0 +1,1986 @@
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 58,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "composition_heavy_overlay_count_high",
+        "severity": "warning",
+        "message": "This composition has 48 elements carrying \"heavy overlay\" CSS (filter:blur, radial-gradient, or clip-path). Field signal: a composition with ~40 such elements (including opacity:0 / visibility:hidden ones) captures solid-black for the first ~half of the render, recovering near the end. Reproduces identically via drawElement, forced screenshot capture, and snapshot, so the capture layer itself is the offender (not encoder/mux). Independent of duration. Presence alone matters; only display:none elements are excluded here.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Split coherent scenes / transitions into separate .html files under compositions/ and concat the pieces (FFmpeg or the runtime's slideshow) so each capture only sees a small subset of heavy overlays at once. Even hidden overlays (opacity:0 / visibility:hidden) contribute: either remove truly unused ones from the source or scope them into their own per-transition sub-composition. If an overlay is genuinely inert for the whole clip, use display:none so it never enters the render tree. Field ref ts=1784040753 (#hyperframes-cli-feedback)."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"fadeup\"> is a timeline element that contains nested <div id=\"fadeup-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#fadeup",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"fadeup\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "nested_structure_needs_subcomposition",
+        "severity": "warning",
+        "message": "<div id=\"fade\"> is a timeline element that contains nested <div id=\"fade-in\">. The timeline shows one row per top-level element, and the root composition is built only from sub-compositions.",
+        "selector": "#fade",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move <div id=\"fade\"> and its contents into a sub-composition file and mount it with data-composition-src."
+      },
+      {
+        "code": "timeline_track_too_dense",
+        "severity": "warning",
+        "message": "This HTML file has 34 timed elements. Smaller sub-compositions keep timelines easier to read, iterate on, and diff.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/captions.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Move coherent scene groups into smaller .html files and mount them from the parent with data-composition-src so the timeline stays easier to inspect, revise, and validate."
+      },
+      {
+        "code": "svg_round_cap_hidden_dash",
+        "severity": "warning",
+        "message": "<path> is hidden with stroke-dasharray 100 and stroke-dashoffset 100 on pathLength 100, but its round cap can still paint a dot at the end of the path (Chrome rounds the zero-length dash differently per curve).",
+        "selector": "#s01-ecgp",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Make the gap longer than the path (stroke-dasharray \"100 120\" with stroke-dashoffset 110), or keep the element visibility:hidden until its draw tween starts."
+      },
+      {
+        "code": "svg_round_cap_hidden_dash",
+        "severity": "warning",
+        "message": "<path> is hidden with stroke-dasharray 100 and stroke-dashoffset 100 on pathLength 100, but its round cap can still paint a dot at the end of the path (Chrome rounds the zero-length dash differently per curve).",
+        "selector": "#s01-mk-ecg",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s01.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Make the gap longer than the path (stroke-dasharray \"100 120\" with stroke-dashoffset 110), or keep the element visibility:hidden until its draw tween starts."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s02-v2\"> has data-start=\"7.45\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s02-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"7.45\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s02-v3\"> has data-start=\"9.38\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s02-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"9.38\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s02-v4\"> has data-start=\"11.1\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s02-v4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"11.1\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s02-scr-cur\" for x, y between 9.21s and 9.35s.",
+        "selector": "#s02-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "9 tl.fromTo() calls target \"#s02-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s02-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s02.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.131s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "4 tl.fromTo() calls target \"proxy (unresolved DOM association)\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "proxy (unresolved DOM association)",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s03.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 3.9s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s04-v2\"> has data-start=\"7.64\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s04-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"7.64\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s04-v3\"> has data-start=\"10.56\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s04-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"10.56\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "6 tl.fromTo() calls target \"#s04-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s04-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s04.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 10.478s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s05-v2\"> has data-start=\"9.19\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s05-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"9.19\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s05-v3\"> has data-start=\"14.57\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s05-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"14.57\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s05-scr-cur\" for x, y between 9.19s and 9.36s.",
+        "selector": "#s05-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "10 tl.fromTo() calls target \"#s05-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s05-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s05.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.881s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s06-v1\"> has data-start=\"6.6\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s06-v1",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"6.6\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s06-v4\"> has data-start=\"5.94\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s06-v4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"5.94\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s06-v8\"> has data-start=\"6.68\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s06-v8",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"6.68\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s06-v13\"> has data-start=\"8.81\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s06-v13",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"8.81\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "2 tl.fromTo() calls target \"#s06-scr1-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-scr1-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 6.925s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s06-scr2-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-scr2-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 7.792s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "3 tl.fromTo() calls target \"#s06-scr3-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s06-scr3-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s06.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 9.711s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s07-v2\"> has data-start=\"7\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s07-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"7\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s07-v3\"> has data-start=\"9\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s07-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"9\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "4 tl.fromTo() calls target \"#s07-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s07-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s07.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 1.032s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v2\"> has data-start=\"4.75\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"4.75\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v3\"> has data-start=\"6.15\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"6.15\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v4\"> has data-start=\"9.65\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"9.65\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v5\"> has data-start=\"11.65\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v5",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"11.65\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v6\"> has data-start=\"15.85\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v6",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"15.85\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s08-v7\"> has data-start=\"19.31\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s08-v7",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"19.31\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s08-scr-cur\" for x, y between 4.75s and 4.93s.",
+        "selector": "#s08-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s08-scr-cur\" for x, y between 6.16s and 6.33s.",
+        "selector": "#s08-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s08-scr-cur\" for x, y between 11.71s and 11.82s.",
+        "selector": "#s08-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s08-scr-cur\" for x, y between 15.99s and 16.02s.",
+        "selector": "#s08-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s08-scr-cur\" for x, y between 19.47s and 19.48s.",
+        "selector": "#s08-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "13 tl.fromTo() calls target \"#s08-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s08-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s08.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.543s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s09-v2\"> has data-start=\"5.5\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s09-v2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"5.5\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "nested_media_start_basis_ambiguous",
+        "severity": "warning",
+        "message": "<video id=\"s09-v3\"> has data-start=\"8.9\" inside a sub-composition. Nested media timing is local to its composition by default; a nonzero value can be confused with a legacy root-global timestamp.",
+        "selector": "#s09-v3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Keep data-start=\"8.9\" if it is composition-local. If this is a legacy root-global timestamp, add data-hf-media-start-basis=\"global\"; otherwise convert it to local time by subtracting the host start."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s09-scr-cur\" for x, y between 8.72s and 9.07s.",
+        "selector": "#s09-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s09-scr-cur\" for x, y between 9.05s and 9.20s.",
+        "selector": "#s09-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s09-scr-cur\" for x, y between 9.05s and 9.07s.",
+        "selector": "#s09-scr-cur",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s09-lk12\" for opacity between 0.61s and 0.81s.",
+        "selector": "#s09-lk12",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "gsap_repeated_fromto_without_baseline",
+        "severity": "warning",
+        "message": "8 tl.fromTo() calls target \"#s09-scr-cur-in\" with no stable baseline. The last-authored fromTo \"from\" values become the element's resting state for any seek before the first tween actually runs, because GSAP applies fromTo from-values at authoring time (immediateRender), not at tween position.",
+        "selector": "#s09-scr-cur-in",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s09.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Add `immediateRender: false` to every fromTo except the earliest-positioned one (at 0.111s), so pre-first-tween seeks keep its \"from\" values. A hiding `tl.set(..., 0)` baseline trips gsap_timeline_set_initial_hide, and a `gsap.set` authored before the fromTo calls is overwritten by them."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c0\" for y between 4.15s and 4.20s.",
+        "selector": "#s10-c0",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c1\" for y between 4.18s and 4.25s.",
+        "selector": "#s10-c1",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c2\" for y between 4.21s and 4.30s.",
+        "selector": "#s10-c2",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c3\" for y between 4.24s and 4.35s.",
+        "selector": "#s10-c3",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c4\" for y between 2.80s and 2.92s.",
+        "selector": "#s10-c4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c4\" for y between 4.27s and 4.40s.",
+        "selector": "#s10-c4",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c5\" for y between 2.85s and 3.10s.",
+        "selector": "#s10-c5",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "overlapping_gsap_tweens",
+        "severity": "warning",
+        "message": "GSAP tweens overlap on \"#s10-c5\" for y between 4.30s and 4.45s.",
+        "selector": "#s10-c5",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Shorten the earlier tween, move the later tween, or add `overwrite: \"auto\"`."
+      },
+      {
+        "code": "svg_round_cap_hidden_dash",
+        "severity": "warning",
+        "message": "<path> is hidden with stroke-dasharray 100 and stroke-dashoffset 100 on pathLength 100, but its round cap can still paint a dot at the end of the path (Chrome rounds the zero-length dash differently per curve).",
+        "selector": "#s10-ecgp",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Make the gap longer than the path (stroke-dasharray \"100 120\" with stroke-dashoffset 110), or keep the element visibility:hidden until its draw tween starts."
+      },
+      {
+        "code": "svg_round_cap_hidden_dash",
+        "severity": "warning",
+        "message": "<path> is hidden with stroke-dasharray 100 and stroke-dashoffset 100 on pathLength 100, but its round cap can still paint a dot at the end of the path (Chrome rounds the zero-length dash differently per curve).",
+        "selector": "#s10-mk-ecg",
+        "dataAttributes": {},
+        "sourceFile": "/home/user/motion-design-pro/hospitalis-video/compositions/s10.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0,
+        "fixHint": "Make the gap longer than the path (stroke-dasharray \"100 120\" with stroke-dashoffset 110), or keep the element visibility:hidden until its draw tween starts."
+      }
+    ],
+    "filesScanned": 15
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "gsap_tween_tail",
+        "severity": "warning",
+        "message": "In timeline \"main\", a tween on x, y of #s09-scr-cur ends at 152.995 s, 0.125 s after a later tween on x, y ends at 152.870 s. For that tail the earlier tween takes x, y back and leaves its own end value on screen, so the later tween's end never shows. End the earlier tween by 152.520 s, or add overwrite: \"auto\" to the later tween.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "176.2",
+          "data-width": "1920",
+          "data-height": "1080"
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1920,
+          "height": 1080
+        },
+        "time": 152.87
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 176.2,
+    "samples": [
+      9.789,
+      29.367,
+      48.944,
+      68.522,
+      88.1,
+      107.678,
+      127.256,
+      146.833,
+      166.411
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 4,
+      "faces": 1
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      9.789,
+      48.944,
+      88.1,
+      127.256,
+      166.411
+    ],
+    "checked": 10,
+    "passed": 10
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 14,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Dans nos hôpitaux\" renders at 22 px for 2.06 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Dans nos hôpitaux",
+        "selector": "#s01-t1-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s01.html",
+        "bbox": {
+          "x": 150,
+          "y": 362.94,
+          "width": 282.03,
+          "height": 25.06
+        },
+        "time": 3.824,
+        "times": [
+          3.824
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.059,
+        "elements": [
+          {
+            "selector": "#s01-t1-k",
+            "text": "Dans nos hôpitaux",
+            "fontPx": 22,
+            "time": 3.824,
+            "seconds": 2.059
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 5 text elements stay under it for 0.5 s or more, the smallest \"Accès sécurisé\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Accès sécurisé",
+        "selector": "#s02-t14-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s02.html",
+        "bbox": {
+          "x": 150,
+          "y": 371.51,
+          "width": 231.23,
+          "height": 26.49
+        },
+        "time": 19.709,
+        "times": [
+          19.709,
+          23.827,
+          27.651,
+          29.416,
+          32.063
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.353,
+        "elements": [
+          {
+            "selector": "#s02-t14-k",
+            "text": "Accès sécurisé",
+            "fontPx": 22,
+            "time": 19.709,
+            "seconds": 2.353
+          },
+          {
+            "selector": "#s02-l17-p > span:nth-of-type(1)",
+            "text": "Hospitalis ID",
+            "fontPx": 24.8,
+            "time": 29.416,
+            "seconds": 0.882
+          },
+          {
+            "selector": "#s02-l15-p > span:nth-of-type(1)",
+            "text": "Reconnaissance faciale",
+            "fontPx": 26,
+            "time": 23.827,
+            "seconds": 2.647
+          },
+          {
+            "selector": "#s02-l16-p > span:nth-of-type(1)",
+            "text": "QR Code personnel",
+            "fontPx": 26,
+            "time": 27.651,
+            "seconds": 0.882
+          },
+          {
+            "selector": "#s02-l18-p > span:nth-of-type(1)",
+            "text": "Accès selon le rôle : médecin",
+            "fontPx": 26,
+            "time": 32.063,
+            "seconds": 2.353
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 8 text elements stay under it for 0.5 s or more, the smallest \"Vue d’ensemble\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Vue d’ensemble",
+        "selector": "#s03-t2-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s03.html",
+        "bbox": {
+          "x": 1150,
+          "y": 374.46,
+          "width": 230.86,
+          "height": 23.54
+        },
+        "time": 35.593,
+        "times": [
+          35.593,
+          39.123,
+          39.711,
+          40.594,
+          41.77,
+          46.477,
+          46.771,
+          47.065
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.353,
+        "elements": [
+          {
+            "selector": "#s03-t2-k",
+            "text": "Vue d’ensemble",
+            "fontPx": 22,
+            "time": 35.593,
+            "seconds": 2.353
+          },
+          {
+            "selector": "#s03-k0 > div:nth-of-type(2)",
+            "text": "patients enregistrés",
+            "fontPx": 24,
+            "time": 39.123,
+            "seconds": 4.118
+          },
+          {
+            "selector": "#s03-k1 > div:nth-of-type(2)",
+            "text": "rendez-vous du jour",
+            "fontPx": 24,
+            "time": 39.711,
+            "seconds": 3.53
+          },
+          {
+            "selector": "#s03-k2 > div:nth-of-type(2)",
+            "text": "lits disponibles",
+            "fontPx": 24,
+            "time": 40.594,
+            "seconds": 2.647
+          },
+          {
+            "selector": "#s03-k3 > div:nth-of-type(2)",
+            "text": "examens en attente",
+            "fontPx": 24,
+            "time": 41.77,
+            "seconds": 1.471
+          },
+          {
+            "selector": "#s03-l5-p > span:nth-of-type(1)",
+            "text": "Activités récentes",
+            "fontPx": 25.45,
+            "time": 47.065,
+            "seconds": 1.177
+          },
+          {
+            "selector": "#s03-l3-p > span:nth-of-type(1)",
+            "text": "Activité de l’hôpital",
+            "fontPx": 26,
+            "time": 46.477,
+            "seconds": 1.765
+          },
+          {
+            "selector": "#s03-l4-p > span:nth-of-type(1)",
+            "text": "Accès rapides",
+            "fontPx": 26,
+            "time": 46.771,
+            "seconds": 1.471
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Patients\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Patients",
+        "selector": "#s04-t10-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04.html",
+        "bbox": {
+          "x": 150,
+          "y": 369.8,
+          "width": 124.77,
+          "height": 18.2
+        },
+        "time": 49.418,
+        "times": [
+          49.418,
+          53.537,
+          55.302,
+          60.596,
+          61.185,
+          62.067,
+          67.068
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.648,
+        "elements": [
+          {
+            "selector": "#s04-t10-k",
+            "text": "Patients",
+            "fontPx": 22,
+            "time": 49.418,
+            "seconds": 2.648
+          },
+          {
+            "selector": "#s04-l12-p > span:nth-of-type(1)",
+            "text": "Carte HOSPITALIS ID + QR",
+            "fontPx": 24.8,
+            "time": 55.302,
+            "seconds": 1.47
+          },
+          {
+            "selector": "#s04-l16-p > span:nth-of-type(1)",
+            "text": "Patient retrouvé — aucun doublon",
+            "fontPx": 25.16,
+            "time": 67.068,
+            "seconds": 1.176
+          },
+          {
+            "selector": "#s04-l15-p > span:nth-of-type(1)",
+            "text": "Identifiant",
+            "fontPx": 25.65,
+            "time": 62.067,
+            "seconds": 2.647
+          },
+          {
+            "selector": "#s04-l14-p > span:nth-of-type(1)",
+            "text": "QR Code",
+            "fontPx": 25.78,
+            "time": 61.185,
+            "seconds": 3.529
+          },
+          {
+            "selector": "#s04-l11-p > span:nth-of-type(1)",
+            "text": "Parcours patient",
+            "fontPx": 26,
+            "time": 53.537,
+            "seconds": 1.176
+          },
+          {
+            "selector": "#s04-l13-p > span:nth-of-type(1)",
+            "text": "Visage",
+            "fontPx": 26,
+            "time": 60.596,
+            "seconds": 4.118
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Patient retrouvé — aucun doublon\" (4 words) is on screen 0.96 s (±0.01 s), under its 1.27 s floor: hold it about 0.5 s + 0.3 s a word (1.70 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Patient retrouvé — aucun doublon",
+        "selector": "#s04-l16-p > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s04.html",
+        "bbox": {
+          "x": 964.58,
+          "y": 163.86,
+          "width": 408.22000000000014,
+          "height": 31.930000000000007
+        },
+        "time": 67.05,
+        "words": 4,
+        "seconds": 0.956,
+        "floorSeconds": 1.275,
+        "measured": [
+          {
+            "time": 66.185,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 66.479,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 66.774,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 67.068,
+            "opacity": 0.78,
+            "heightPx": 32
+          },
+          {
+            "time": 67.362,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 67.656,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 67.95,
+            "opacity": 0.72,
+            "heightPx": 33
+          },
+          {
+            "time": 68.244,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 68.539,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 68.833,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Soins\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Soins",
+        "selector": "#s05-t14-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s05.html",
+        "bbox": {
+          "x": 150,
+          "y": 362.94,
+          "width": 85.44,
+          "height": 25.06
+        },
+        "time": 68.833,
+        "times": [
+          68.833,
+          75.304,
+          80.599,
+          83.835
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.647,
+        "elements": [
+          {
+            "selector": "#s05-t14-k",
+            "text": "Soins",
+            "fontPx": 22,
+            "time": 68.833,
+            "seconds": 2.647
+          },
+          {
+            "selector": "#s05-l15-p > span:nth-of-type(1)",
+            "text": "Synthèse préparée par l’IA",
+            "fontPx": 24.8,
+            "time": 75.304,
+            "seconds": 2.059
+          },
+          {
+            "selector": "#s05-l16-p > span:nth-of-type(1)",
+            "text": "Allergie détectée : Pénicilline",
+            "fontPx": 26,
+            "time": 80.599,
+            "seconds": 2.059
+          },
+          {
+            "selector": "#s05-l17-p > span:nth-of-type(1)",
+            "text": "Demandes d’examens",
+            "fontPx": 26,
+            "time": 83.835,
+            "seconds": 2.059
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 8 text elements stay under it for 0.5 s or more, the smallest \"Lits\" at 25 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Lits",
+        "selector": "#s06-l7-p > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 1061.31,
+          "y": 128.56,
+          "width": 42.19,
+          "height": 31.47
+        },
+        "time": 89.424,
+        "times": [
+          88.247,
+          89.424,
+          90.012,
+          91.189,
+          96.189,
+          97.954,
+          99.719,
+          101.19
+        ],
+        "fontPx": 24.8,
+        "floorPx": 28,
+        "seconds": 6.177,
+        "elements": [
+          {
+            "selector": "#s06-l7-p > span:nth-of-type(1)",
+            "text": "Lits",
+            "fontPx": 24.8,
+            "time": 89.424,
+            "seconds": 6.177
+          },
+          {
+            "selector": "#s06-l3-p > span:nth-of-type(1)",
+            "text": "Rendez-vous",
+            "fontPx": 24.87,
+            "time": 88.247,
+            "seconds": 7.354
+          },
+          {
+            "selector": "#s06-l17-p > span:nth-of-type(1)",
+            "text": "Pharmacie",
+            "fontPx": 25.51,
+            "time": 91.189,
+            "seconds": 4.412
+          },
+          {
+            "selector": "#s06-l18-p > span:nth-of-type(1)",
+            "text": "Planning de la semaine",
+            "fontPx": 25.51,
+            "time": 96.189,
+            "seconds": 1.765
+          },
+          {
+            "selector": "#s06-l12-p > span:nth-of-type(1)",
+            "text": "Laboratoire",
+            "fontPx": 26,
+            "time": 90.012,
+            "seconds": 5.589
+          },
+          {
+            "selector": "#s06-l19-p > span:nth-of-type(1)",
+            "text": "Occupation des lits en temps réel",
+            "fontPx": 26,
+            "time": 97.954,
+            "seconds": 1.471
+          },
+          {
+            "selector": "#s06-l20-p > span:nth-of-type(1)",
+            "text": "Résultat validé et publié",
+            "fontPx": 26,
+            "time": 99.719,
+            "seconds": 1.471
+          },
+          {
+            "selector": "#s06-l21-p > span:nth-of-type(1)",
+            "text": "Ordonnance délivrée",
+            "fontPx": 26,
+            "time": 101.19,
+            "seconds": 1.176
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"Occupation des lits en temps réel\" (6 words) is on screen 1.47 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "Occupation des lits en temps réel",
+        "selector": "#s06-l19-p > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s06.html",
+        "bbox": {
+          "x": 195.76,
+          "y": 883.9,
+          "width": 419.1700000000001,
+          "height": 33.200000000000045
+        },
+        "time": 97.844,
+        "words": 6,
+        "seconds": 1.471,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 97.072,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.366,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.66,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 97.954,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 98.248,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 98.543,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 98.837,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 99.131,
+            "opacity": 0.99,
+            "heightPx": 33
+          },
+          {
+            "time": 99.425,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 99.719,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 100.013,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 4 text elements stay under it for 0.5 s or more, the smallest \"Paiement\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Paiement",
+        "selector": "#s07-t8-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07.html",
+        "bbox": {
+          "x": 1150,
+          "y": 363.63,
+          "width": 132.38,
+          "height": 24.37
+        },
+        "time": 103.543,
+        "times": [
+          103.543,
+          106.779,
+          110.897,
+          115.604
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.353,
+        "elements": [
+          {
+            "selector": "#s07-t8-k",
+            "text": "Paiement",
+            "fontPx": 22,
+            "time": 103.543,
+            "seconds": 2.353
+          },
+          {
+            "selector": "#s07-l9-p > span:nth-of-type(1)",
+            "text": "M-Pesa · Airtel Money · Orange Money",
+            "fontPx": 26,
+            "time": 106.779,
+            "seconds": 1.176
+          },
+          {
+            "selector": "#s07-l10-p > span:nth-of-type(1)",
+            "text": "Validation sur le téléphone",
+            "fontPx": 26,
+            "time": 110.897,
+            "seconds": 2.059
+          },
+          {
+            "selector": "#s07-l11-p > span:nth-of-type(1)",
+            "text": "Reçu électronique + QR",
+            "fontPx": 26,
+            "time": 115.604,
+            "seconds": 2.059
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "\"M-Pesa · Airtel Money · Orange Money\" (6 words) is on screen 1.29 s (±0.01 s), under its 1.72 s floor: hold it about 0.5 s + 0.3 s a word (2.30 s here) before it leaves or changes; see references/motion.md.",
+        "text": "M-Pesa · Airtel Money · Orange Money",
+        "selector": "#s07-l9-p > span:nth-of-type(1)",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s07.html",
+        "bbox": {
+          "x": 472.63,
+          "y": 205.83,
+          "width": 481.66999999999996,
+          "height": 33.34
+        },
+        "time": 106.614,
+        "words": 6,
+        "seconds": 1.287,
+        "floorSeconds": 1.725,
+        "measured": [
+          {
+            "time": 105.896,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 106.191,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 106.485,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 106.779,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 107.073,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 107.367,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 107.661,
+            "opacity": 1,
+            "heightPx": 33
+          },
+          {
+            "time": 107.956,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 108.25,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 108.544,
+            "opacity": null,
+            "heightPx": null
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 7 text elements stay under it for 0.5 s or more, the smallest \"Innovations\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Innovations",
+        "selector": "#s08-t21-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s08.html",
+        "bbox": {
+          "x": 150,
+          "y": 360.42,
+          "width": 186.78,
+          "height": 27.58
+        },
+        "time": 118.545,
+        "times": [
+          118.545,
+          120.604,
+          124.723,
+          130.017,
+          134.43,
+          137.665,
+          140.901
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 1.765,
+        "elements": [
+          {
+            "selector": "#s08-t21-k",
+            "text": "Innovations",
+            "fontPx": 22,
+            "time": 118.545,
+            "seconds": 1.765
+          },
+          {
+            "selector": "#s08-l26-p > span:nth-of-type(1)",
+            "text": "Mode hors ligne",
+            "fontPx": 24.87,
+            "time": 137.665,
+            "seconds": 2.942
+          },
+          {
+            "selector": "#s08-l24-p > span:nth-of-type(1)",
+            "text": "Suivi à distance — valeur hors seuil",
+            "fontPx": 25.22,
+            "time": 130.017,
+            "seconds": 4.118
+          },
+          {
+            "selector": "#s08-l22-p > span:nth-of-type(1)",
+            "text": "Smart Queue — ticket et écran d’appel",
+            "fontPx": 26,
+            "time": 120.604,
+            "seconds": 3.824
+          },
+          {
+            "selector": "#s08-l23-p > span:nth-of-type(1)",
+            "text": "Alerte d’urgence — escalade automatique",
+            "fontPx": 26,
+            "time": 124.723,
+            "seconds": 5
+          },
+          {
+            "selector": "#s08-l25-p > span:nth-of-type(1)",
+            "text": "Rapports — analyse prédictive",
+            "fontPx": 26,
+            "time": 134.43,
+            "seconds": 2.941
+          },
+          {
+            "selector": "#s08-l27-p > span:nth-of-type(1)",
+            "text": "Retour en ligne — synchronisation",
+            "fontPx": 26,
+            "time": 140.901,
+            "seconds": 2.059
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and 6 text elements stay under it for 0.5 s or more, the smallest \"Pour les patients\" at 22 px: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Pour les patients",
+        "selector": "#s09-t13-k",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s09.html",
+        "bbox": {
+          "x": 1150,
+          "y": 371.89,
+          "width": 263.08,
+          "height": 26.11
+        },
+        "time": 143.549,
+        "times": [
+          143.549,
+          149.432,
+          150.314,
+          150.608,
+          151.491,
+          156.786
+        ],
+        "fontPx": 22,
+        "floorPx": 28,
+        "seconds": 2.353,
+        "elements": [
+          {
+            "selector": "#s09-t13-k",
+            "text": "Pour les patients",
+            "fontPx": 22,
+            "time": 143.549,
+            "seconds": 2.353
+          },
+          {
+            "selector": "#s09-l16-p > span:nth-of-type(1)",
+            "text": "Résultats",
+            "fontPx": 24.8,
+            "time": 150.608,
+            "seconds": 2.353
+          },
+          {
+            "selector": "#s09-l18-p > span:nth-of-type(1)",
+            "text": "Résumé partageable MY HEALTH",
+            "fontPx": 25.16,
+            "time": 156.786,
+            "seconds": 1.47
+          },
+          {
+            "selector": "#s09-l14-p > span:nth-of-type(1)",
+            "text": "Rendez-vous",
+            "fontPx": 25.7,
+            "time": 149.432,
+            "seconds": 3.529
+          },
+          {
+            "selector": "#s09-l15-p > span:nth-of-type(1)",
+            "text": "Paiements",
+            "fontPx": 26,
+            "time": 150.314,
+            "seconds": 2.647
+          },
+          {
+            "selector": "#s09-l17-p > span:nth-of-type(1)",
+            "text": "Carnet de santé",
+            "fontPx": 26,
+            "time": 151.491,
+            "seconds": 1.47
+          }
+        ]
+      },
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"Musique : « Heart of the Nile » — Geoff Harvey (Purple Pl...\" (21 words) is on screen 4.97 s (±0.01 s), under the 5.10 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "Musique : « Heart of the Nile » — Geoff Harvey (Purple Planet Music) · CC BY 4.0 Voix : ElevenLabs · Interface : prototype HOSPITALIS (données de démonstration)",
+        "selector": "#s10-cred",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10.html",
+        "bbox": {
+          "x": 556.2,
+          "y": 962,
+          "width": 807.6000000000001,
+          "height": 58.5
+        },
+        "time": 171.236,
+        "words": 21,
+        "seconds": 4.973,
+        "floorSeconds": 5.1,
+        "measured": [
+          {
+            "time": 170.611,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 170.905,
+            "opacity": null,
+            "heightPx": null
+          },
+          {
+            "time": 171.199,
+            "opacity": 0.37,
+            "heightPx": 59
+          },
+          {
+            "time": 171.493,
+            "opacity": 0.83,
+            "heightPx": 59
+          },
+          {
+            "time": 171.788,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 172.082,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 172.376,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 175.023,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 175.318,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 175.612,
+            "opacity": 1,
+            "heightPx": 59
+          },
+          {
+            "time": 175.906,
+            "opacity": 1,
+            "heightPx": 59
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 28 px (2.6% of the 1080 px short side, what a phone can read) and \"Musique : « Heart of the Nile » — Geoff Harve...\" renders at 21 px for 4.71 s: set reading text to at least 28 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "Musique : « Heart of the Nile » — Geoff Harvey (Purple Planet Music) · CC BY 4.0Voix : ElevenLabs · Interface : prototype HOSPITALIS (données de démonstration)",
+        "selector": "#s10-cred",
+        "dataAttributes": {},
+        "sourceFile": "compositions/s10.html",
+        "bbox": {
+          "x": 556.2,
+          "y": 962,
+          "width": 807.6,
+          "height": 58.5
+        },
+        "time": 171.493,
+        "times": [
+          171.493
+        ],
+        "fontPx": 21,
+        "floorPx": 28,
+        "seconds": 4.707,
+        "elements": [
+          {
+            "selector": "#s10-cred",
+            "text": "Musique : « Heart of the Nile » — Geoff Harvey (Purple Planet Music) · CC BY 4.0Voix : ElevenLabs · Interface : prototype HOSPITALIS (données de démonstration)",
+            "fontPx": 21,
+            "time": 171.493,
+            "seconds": 4.707
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.2940000000000005,
+    "samples": 599
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": []
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  }
+}

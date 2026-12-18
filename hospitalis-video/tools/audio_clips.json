@@ -1,0 +1,18 @@
+[
+ "<audio id=\"v01\" class=\"clip\" src=\"assets/audio/vo/v01.flac\" data-start=\"2.540\" data-duration=\"14.700\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v02\" class=\"clip\" src=\"assets/audio/vo/v02.flac\" data-start=\"20.030\" data-duration=\"9.610\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v03\" class=\"clip\" src=\"assets/audio/vo/v03.flac\" data-start=\"35.730\" data-duration=\"7.290\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v04\" class=\"clip\" src=\"assets/audio/vo/v04.flac\" data-start=\"52.410\" data-duration=\"10.540\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v05\" class=\"clip\" src=\"assets/audio/vo/v05.flac\" data-start=\"70.930\" data-duration=\"11.510\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v06\" class=\"clip\" src=\"assets/audio/vo/v06.flac\" data-start=\"87.930\" data-duration=\"7.830\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v07\" class=\"clip\" src=\"assets/audio/vo/v07.flac\" data-start=\"108.730\" data-duration=\"5.920\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v08\" class=\"clip\" src=\"assets/audio/vo/v08.flac\" data-start=\"118.930\" data-duration=\"1.440\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v09\" class=\"clip\" src=\"assets/audio/vo/v09.flac\" data-start=\"124.530\" data-duration=\"2.680\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v10\" class=\"clip\" src=\"assets/audio/vo/v10.flac\" data-start=\"130.130\" data-duration=\"2.020\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v11\" class=\"clip\" src=\"assets/audio/vo/v11.flac\" data-start=\"134.230\" data-duration=\"1.530\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v12\" class=\"clip\" src=\"assets/audio/vo/v12.flac\" data-start=\"137.530\" data-duration=\"3.640\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v13\" class=\"clip\" src=\"assets/audio/vo/v13.flac\" data-start=\"145.930\" data-duration=\"7.050\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"v14\" class=\"clip\" src=\"assets/audio/vo/v14.flac\" data-start=\"162.930\" data-duration=\"8.140\" data-track-index=\"4\" data-volume=\"1\"></audio>",
+ "<audio id=\"music\" class=\"clip\" src=\"assets/audio/music_mix.flac\" data-start=\"0\" data-duration=\"176.200\" data-track-index=\"5\" data-volume=\"1\"></audio>",
+ "<audio id=\"sfx\" class=\"clip\" src=\"assets/audio/sfx_bed.flac\" data-start=\"0\" data-duration=\"176.200\" data-track-index=\"6\" data-volume=\"1\"></audio>"
+]
