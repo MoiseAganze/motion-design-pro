@@ -1,7 +1,7 @@
 {
   "version": 1,
   "historyId": "9e80b9b3-2808-423f-b38b-3a31519903c3",
-  "currentRevision": "be6c650a-a5eb-4267-aa13-e4732fba3079",
+  "currentRevision": "60ed7af1-298c-44d1-8e48-84d4ec4a8325",
   "pendingChanges": false,
   "files": {
     "AGENTS.md": {
@@ -401,8 +401,8 @@
       "content": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/25/25831bf4cc24935972ca84c5d07b24991f402514fd28c07cefab65ecba174aed"
     },
     "REVIEW.md": {
-      "hash": "3b9277c0a1e0c032d3bb67d97afd3022e17ecf3da35d7fdb595b1e1514e9ab57",
-      "content": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/3b/3b9277c0a1e0c032d3bb67d97afd3022e17ecf3da35d7fdb595b1e1514e9ab57"
+      "hash": "8c1146eb41c09898f096423d81002ab209a6bea931ebbc672ca62476bd351942",
+      "content": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/8c/8c1146eb41c09898f096423d81002ab209a6bea931ebbc672ca62476bd351942"
     }
   },
   "revisions": {
@@ -707,6 +707,21 @@
         "REVIEW.md": {
           "before": null,
           "after": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/3b/3b9277c0a1e0c032d3bb67d97afd3022e17ecf3da35d7fdb595b1e1514e9ab57"
+        }
+      }
+    },
+    "60ed7af1-298c-44d1-8e48-84d4ec4a8325": {
+      "actor": {
+        "kind": "outside",
+        "name": "Outside"
+      },
+      "label": "Changed outside the app",
+      "startedAt": 1797601135717,
+      "endedAt": 1797601137719,
+      "files": {
+        "REVIEW.md": {
+          "before": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/3b/3b9277c0a1e0c032d3bb67d97afd3022e17ecf3da35d7fdb595b1e1514e9ab57",
+          "after": "/root/.cache/hyperframes/history/9e80b9b3-2808-423f-b38b-3a31519903c3/blobs/8c/8c1146eb41c09898f096423d81002ab209a6bea931ebbc672ca62476bd351942"
         }
       }
     }
