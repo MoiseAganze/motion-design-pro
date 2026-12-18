@@ -12,7 +12,8 @@ Passe de revue après `check` (ok, 0 erreur) et planches `snapshot` de 2 s à 17
 | Texte le plus petit | 28 px (kickers, étiquettes, crédits) ; titres 72 px ; sous-titres 34 px |
 | Temps de lecture | chaque sous-titre ≥ 1,1 s et calé sur la phrase ; chaque étiquette ≥ 1,6 s |
 | Clignotements | aucun : toutes les apparitions sont des fondus ≥ 0,3 s, pas d’alternance rapide |
-| Son (rendu de test 19–25 s) | −17,2 LUFS, crête −3,6 dB ; mix de référence complet −17,7 LUFS, TP −0,9 dB |
+| Fichier final | `renders/hospitalis_presentation_1080p60.mp4` · H.264 1920×1080 · 60 i/s (10 572 images) · AAC 48 kHz stéréo · 176,2 s · 110,8 Mo |
+| Son du fichier final | −17,8 LUFS intégré, crête vraie −1,0 dBFS, LRA 10,6 LU |
 
 ## Lecture des plans clés (comme un inconnu)
 

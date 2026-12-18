@@ -2651,5 +2651,16 @@
       ]
     },
     "unversioned": []
-  }
+  },
+  "renders": {
+    "latest": {
+      "id": "ee820725-1637-4b37-8156-3fcd8f00d0a7",
+      "completedAt": 1797601098156,
+      "output": "/home/user/motion-design-pro/hospitalis-video/renders/hospitalis_presentation_1080p60.mp4",
+      "status": "completed",
+      "revision": null
+    },
+    "retainedRevisions": []
+  },
+  "pendingArtifactCleanup": []
 }
