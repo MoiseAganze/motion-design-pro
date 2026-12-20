@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; overflow: hidden; }
+
+  </style>
+  <div id="root" data-composition-id="s3" data-width="1920" data-height="1080">
+    <div class="copy" id="s3-copy" data-layout-allow-overlap>
+      <div class="num" id="s3-num" data-layout-ignore>02</div>
+      <div class="chap" id="s3-chap"><span class="bar"></span><span>Projets</span><span class="dim">· Moïse</span></div>
+      <h2 id="s3-h">Semer un projet<br><span class="acc">à Kijimba</span></h2>
+      <div class="items"><div class="it" id="s3-i0" style="top:0px"><span class="ck"><svg viewBox="0 0 44 44"><path d="M22 3C34 9 40 18 38 30 35 38 27 41 22 41 17 41 9 38 6 30 4 18 10 9 22 3z" fill="#2f8f3a"/><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Champs-écoles de maïs</span></div><div class="it" id="s3-i1" style="top:76px"><span class="ck"><svg viewBox="0 0 44 44"><path d="M22 3C34 9 40 18 38 30 35 38 27 41 22 41 17 41 9 38 6 30 4 18 10 9 22 3z" fill="#2f8f3a"/><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>120 ménages agricoles</span></div><div class="it" id="s3-i2" style="top:152px"><span class="ck"><svg viewBox="0 0 44 44"><path d="M22 3C34 9 40 18 38 30 35 38 27 41 22 41 17 41 9 38 6 30 4 18 10 9 22 3z" fill="#2f8f3a"/><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Objectif et calendrier</span></div><div class="it" id="s3-i3" style="top:228px"><span class="ck"><svg viewBox="0 0 44 44"><path d="M22 3C34 9 40 18 38 30 35 38 27 41 22 41 17 41 9 38 6 30 4 18 10 9 22 3z" fill="#2f8f3a"/><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Équipe du projet</span></div><div class="it" id="s3-i4" style="top:304px"><span class="ck"><svg viewBox="0 0 44 44"><path d="M22 3C34 9 40 18 38 30 35 38 27 41 22 41 17 41 9 38 6 30 4 18 10 9 22 3z" fill="#2f8f3a"/><path d="M14 22.5l5.5 5.5L30 17" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span>Trois tâches, trois responsables</span></div></div>
+    </div>
+    <div class="cam" id="s3-cam" data-layout-allow-overflow><div class="phone" id="s3-ph"><div class="scr">
+      <div class="sbar" data-layout-ignore><span class="tm">09:41</span><svg class="ics" viewBox="0 0 64 24"><rect x="0" y="15" width="6" height="9" rx="1.5" fill="#fff"/><rect x="9" y="10" width="6" height="14" rx="1.5" fill="#fff"/><rect x="18" y="5" width="6" height="19" rx="1.5" fill="#fff"/><rect x="27" y="0" width="6" height="24" rx="1.5" fill="#fff"/><rect x="40" y="2" width="22" height="20" rx="5" fill="none" stroke="#fff" stroke-width="2.4"/><rect x="43" y="5" width="15" height="14" rx="3" fill="#fff"/></svg></div><div class="island"></div>
+      <video id="s3-vid" class="clip" src="assets/clips/s3.mp4" data-start="0" data-duration="22.5" data-track-index="1" muted playsinline></video>
+      <div class="veil" id="s3-veil" style="position:absolute;left:0;top:53px;width:442px;height:861px;background:#ffffff"></div>
+      <div class="bbar" data-layout-ignore><div class="up"><svg viewBox="0 0 24 24" fill="none" stroke="#16a34a" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg><span>iniadev.cd/membres</span></div><div class="home"></div></div>
+    </div></div></div>
+
+  </div>
+  <script>
+    (function () {
+      var tl = gsap.timeline({ paused: true });
+      var $ = function (s) { return document.getElementById(s); };
+      tl.fromTo("#s3-veil", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power2.out" }, 0);
+      tl.fromTo("#s3-num", { opacity: 0, x: -40 }, { opacity: 1, x: 0, duration: 0.9, ease: "expo.out" }, 0.05);
+      tl.fromTo("#s3-chap", { opacity: 0, x: -24 }, { opacity: 1, x: 0, duration: 0.45, ease: "power3.out" }, 0.1);
+      FX.titleIn(tl, $("s3-h"), 0.25, 0.07);
+      tl.fromTo("#s3-i0", { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 1.6);
+      tl.fromTo("#s3-i0 .ck", { scale: 0.3, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 1.6);
+      tl.fromTo("#s3-i1", { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 4.4);
+      tl.fromTo("#s3-i1 .ck", { scale: 0.3, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 4.4);
+      tl.fromTo("#s3-i2", { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 6.2);
+      tl.fromTo("#s3-i2 .ck", { scale: 0.3, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 6.2);
+      tl.fromTo("#s3-i3", { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 8.2);
+      tl.fromTo("#s3-i3 .ck", { scale: 0.3, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 8.2);
+      tl.fromTo("#s3-i4", { opacity: 0, x: -20, filter: "blur(6px)" }, { opacity: 1, x: 0, filter: "blur(0px)", duration: 0.35, ease: "power3.out" }, 11.6);
+      tl.fromTo("#s3-i4 .ck", { scale: 0.3, rotation: -25 }, { scale: 1, rotation: 0, duration: 0.5, ease: "back.out(2.2)" }, 11.6);
+      FX.punch(tl, "#s3-cam", 320, 1.2, 5.9, 0.8);
+      FX.punch(tl, "#s3-cam", 0, 1, 9.4, 0.7);
+      tl.to("#s3-copy", { opacity: 0, filter: "blur(8px)", duration: 0.3, ease: "power3.in" }, 22.1);
+      window.__timelines["s3"] = tl;
+    })();
+  </script>
+</template>
